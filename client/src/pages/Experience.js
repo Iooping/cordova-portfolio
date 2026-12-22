@@ -372,6 +372,71 @@ export default function Experience() {
 
             <motion.section
               {...fadeUp}
+              transition={{ duration: 0.55, delay: 0.24 }}
+              className="glass rounded-[2rem] border-white/10 p-7 md:p-8"
+            >
+              <h2 className="mb-2 flex items-center gap-3 text-xl font-black text-white">
+                <Sparkles size={20} className="text-[#d4af37]" /> Commendations &amp; recognition
+              </h2>
+              <p className="mb-6 text-sm leading-relaxed text-gray-400">
+                Kind words from the people I’ve worked for — and the awards that came with them.
+              </p>
+              <div className="space-y-4">
+                {[
+                  {
+                    quote: 'I do love your talent Joshua… GREAT JOB!',
+                    name: 'Dr. James “Jamie” Huysman',
+                    role: 'Founder & Executive Director, STAR Network — on the STAR CRUISE funnel',
+                  },
+                  {
+                    quote:
+                      'That is great Josh… any and all activities that play to your expertise and professional background. That is a huge need for our organization. Stay Gold.',
+                    name: 'Dr. James “Jamie” Huysman',
+                    role: 'STAR Network — 19 email templates + 3 workflow automations delivered',
+                  },
+                  {
+                    quote:
+                      'What a rockstar!!! Great job on knocking out all of those emails and workflow so quickly, you’re awesome.',
+                    name: 'Cat Lopez',
+                    role: 'STAR Network core team',
+                  },
+                  {
+                    quote:
+                      'Without reservation, I wholeheartedly recommend Mr. Joshua Cordova… I am confident that he will represent our university with integrity.',
+                    name: 'Engr. Joe Marie D. Dormido, DIT',
+                    role: 'Dean, College of Computer Studies, CHMSU',
+                  },
+                ].map((item) => (
+                  <figure
+                    key={item.quote}
+                    className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-all duration-300 hover:border-[#d4af37]/35"
+                  >
+                    <blockquote className="text-sm italic leading-relaxed text-gray-200">
+                      “{item.quote}”
+                    </blockquote>
+                    <figcaption className="mt-3">
+                      <span className="block text-sm font-black text-[#f3cf7a]">{item.name}</span>
+                      <span className="block text-xs text-gray-400">{item.role}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {['Top Agent — Q4, Panasiatic', 'Top 5% WFM Performer, Pro5.ai', 'TOEIC 935, ETS'].map(
+                  (badge) => (
+                    <span
+                      key={badge}
+                      className="flex items-center gap-1.5 rounded-lg bg-[#d4af37]/10 px-2.5 py-1 text-[11px] font-semibold text-[#f3cf7a]"
+                    >
+                      <Award size={11} /> {badge}
+                    </span>
+                  )
+                )}
+              </div>
+            </motion.section>
+
+            <motion.section
+              {...fadeUp}
               transition={{ duration: 0.55, delay: 0.26 }}
               className="relative overflow-hidden rounded-[2rem] border border-blue-400/20 bg-gradient-to-br from-[#071120] via-[#0a0a0a] to-[#141005] p-7 md:p-8"
             >
