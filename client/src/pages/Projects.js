@@ -1,12 +1,46 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, Shield, Zap, ExternalLink, Code2, X, MonitorCloud, ArrowUpRight } from 'lucide-react';
+import { Bot, Shield, Zap, ExternalLink, Code2, X, MonitorCloud, ArrowUpRight, FolderOpen, GraduationCap } from 'lucide-react';
 import { AmbientBackground, PageHeader, StatRow } from '../components/PageChrome';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   const projects = [
+    {
+      id: "SYS-06",
+      title: "File Assistant",
+      category: "Personal Software / Desktop",
+      icon: <FolderOpen className="text-sky-400" size={28} />,
+      status: "Shipped · Public Source",
+      description: "A Windows desktop app that tames messy folders — smart sorting, storage analytics, and external-drive organization with undo.",
+      extendedDetails: [
+        "File Assistant is personal software I built for my own laptop and now use daily. It classifies files into documents, images, videos, audio, archives, installers, and code, then routes them into contextual subfolders instead of one giant unsorted pile.",
+        "A Temporary Sorting Box acts as a drag-and-drop staging area for files headed to chosen target folders, while the storage analytics tab shows which categories, ages, and drives are consuming space. External and USB drives are first-class scan scopes, not an afterthought.",
+        "Safety was a design requirement: previews and metadata inspection happen before anything moves, deletes go to the Recycle Bin, and every organizing run is recorded so it can be undone. The full source is public on GitHub."
+      ],
+      features: ["Smart Sorting", "Storage Analytics", "Undo History", "External Drives"],
+      tech: ["Python", "CustomTkinter", "watchdog", "PyInstaller"],
+      github: "https://github.com/Iooping/FileAssistant",
+      showSource: true
+    },
+    {
+      id: "SYS-07",
+      title: "Study Buddy",
+      category: "Personal Software / EdTech",
+      icon: <GraduationCap className="text-violet-400" size={28} />,
+      status: "Shipped · Public Source",
+      description: "A Windows study companion that turns class files into organized notes, AI flashcards and quizzes, with Mandarin practice tools.",
+      extendedDetails: [
+        "Study Buddy is the study system I built for my own degree journey in Taiwan. Notes are organized by semester and notebook in a local SQLite database, and class files — PDF, Word, PowerPoint, Excel, and text — are ingested and arranged into structured daily notes.",
+        "From those notes it generates flashcards with SM-2 spaced repetition and quizzes for active recall, renders rich tabbed lesson notes from Markdown and Excel study guides, and exports any note as a printable PDF.",
+        "Because I am learning Mandarin alongside semiconductors, it also includes Pinyin breakdowns and Mandarin text-to-speech practice. AI features use my own API key from a local .env file; no key is bundled, and the full source is public on GitHub."
+      ],
+      features: ["AI Flashcards & Quizzes", "SM-2 Repetition", "Mandarin TTS", "PDF Export"],
+      tech: ["Python", "CustomTkinter", "SQLite", "OpenAI API", "PyInstaller"],
+      github: "https://github.com/Iooping/StudyBuddy",
+      showSource: true
+    },
     {
       id: "SYS-01",
       title: "ESP32-CAM Security Protocol",
@@ -104,17 +138,17 @@ export default function Projects() {
           eyebrow="Projects // 專案"
           title="Things I’ve"
           accent="built & shipped"
-          chips={['AIoT Hardware', 'Generative AI', 'Engineering Research', 'Enterprise Systems']}
+          chips={['Personal Software', 'AIoT Hardware', 'Generative AI', 'Engineering Research', 'Enterprise Systems']}
         >
-          Hardware prototypes, AI agents, and enterprise systems — each one built to solve a
+          Personal desktop software, hardware prototypes, AI agents, and enterprise systems — each one built to solve a
           real problem. Click any project to open its full story, tech stack, and key features.
         </PageHeader>
 
         <StatRow
           stats={[
-            { value: '4', label: 'Projects', detail: 'Hardware, AI, and enterprise' },
+            { value: '6', label: 'Projects', detail: 'Software, hardware, AI, enterprise' },
             { value: '10', label: 'Interns led', detail: 'Signage & PA controller team' },
-            { value: '3', label: 'Domains', detail: 'AIoT · GenAI · Full-stack' },
+            { value: '4', label: 'Domains', detail: 'Desktop · AIoT · GenAI · Full-stack' },
             { value: '2025–26', label: 'Built across', detail: 'Bacolod → Kaohsiung chapter' },
           ]}
         />
