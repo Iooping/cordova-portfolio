@@ -139,7 +139,7 @@ export default function Contact() {
           </a>
 
           {/* Download Resume Button */}
-          <a href="/Joshua_Cordova_Resume.pdf" target="_blank" rel="noopener noreferrer" 
+          <a href="/resume" 
             className="bg-[#d4af37] text-black flex items-center justify-center gap-3 px-6 py-5 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-white transition-all shadow-lg shadow-[#d4af37]/20 hover:-translate-y-1">
             <FileText size={18} /> Check Resume
           </a>

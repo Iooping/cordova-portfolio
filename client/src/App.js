@@ -10,6 +10,7 @@ import Projects from './pages/Projects';
 import Experience from './pages/Experience';
 import Contact from './pages/Contact';
 import Gallery from './pages/Gallery';
+import Resume from './pages/Resume';
 
 function App() {
   const [isOpen, setIsOpen] = useState(false);
@@ -97,6 +98,7 @@ function App() {
             <Route path="/experience" element={<Experience />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/gallery" element={<Gallery />} />
+            <Route path="/resume" element={<Resume />} />
             <Route
               path="*"
               element={
