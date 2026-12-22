@@ -5,31 +5,42 @@ import { Send, CheckCircle, AlertCircle, Activity, FileText } from 'lucide-react
 export default function Contact() {
   const [status, setStatus] = useState('idle');
 
+  const CONTACT_EMAIL = 'joshuacondezcordova29@gmail.com';
+
+  const openMailClient = (formData) => {
+    const subject = encodeURIComponent(formData.subject || 'Hello Joshua');
+    const body = encodeURIComponent(
+      `Hi Joshua,\n\n${formData.message}\n\n— ${formData.name} (${formData.email})`
+    );
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus('sending');
-    
+    const form = e.target;
     const formData = {
-      name: e.target.name.value,
-      email: e.target.email.value,
-      subject: e.target.subject.value,
-      message: e.target.message.value,
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      subject: form.subject.value.trim(),
+      message: form.message.value.trim(),
     };
 
+    // If a contact-server API is configured, try it first.
+    // Otherwise (the current production setup), open the visitor's
+    // email app addressed to Joshua with everything pre-filled.
+    const API_URL =
+      process.env.REACT_APP_API_URL ||
+      (process.env.NODE_ENV === 'development' ? 'http://localhost:5000' : '');
+
+    if (!API_URL) {
+      setStatus('opening');
+      openMailClient(formData);
+      setTimeout(() => setStatus('idle'), 4000);
+      return;
+    }
+
+    setStatus('sending');
     try {
-      // Create React App env vars must start with REACT_APP_.
-      // Set REACT_APP_API_URL in Vercel to the deployed contact-server URL.
-      // Localhost is only a sensible fallback during local development.
-      const API_URL =
-        process.env.REACT_APP_API_URL ||
-        (process.env.NODE_ENV === 'development' ? 'http://localhost:5000' : '');
-
-      if (!API_URL) {
-        setStatus('error');
-        return;
-      }
-
-      // 2. Corrected Fetch call
       const response = await fetch(`${API_URL}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -38,15 +49,20 @@ export default function Contact() {
 
       if (response.ok) {
         setStatus('success');
-        e.target.reset();
-        // Optional: Reset to idle after 5 seconds
+        form.reset();
         setTimeout(() => setStatus('idle'), 5000);
       } else {
-        setStatus('error');
+        // API failed — fall back to the visitor's email app so the
+        // message is never lost.
+        setStatus('opening');
+        openMailClient(formData);
+        setTimeout(() => setStatus('idle'), 4000);
       }
     } catch (error) {
       console.error("Connection Error:", error);
-      setStatus('error');
+      setStatus('opening');
+      openMailClient(formData);
+      setTimeout(() => setStatus('idle'), 4000);
     }
   };
 
@@ -68,7 +84,7 @@ export default function Contact() {
             Contact <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] via-[#f3cf7a] to-[#d4af37] gold-glow">Channel</span>
           </h1>
           <p className="text-gray-400 font-mono text-xs md:text-sm mt-4 tracking-wide">
-            Awaiting transmission protocol...
+            Based in Kaohsiung, Taiwan. Send a message below — it opens your email app addressed to me, ready to send.
           </p>
         </div>
 
@@ -99,13 +115,15 @@ export default function Contact() {
             {status === 'idle' && <><Send size={18} /> Transmit Signal</>}
             {status === 'sending' && <span className="animate-pulse">Broadcasting...</span>}
             {status === 'success' && <><CheckCircle size={18} /> Signal Delivered</>}
+            {status === 'opening' && <><CheckCircle size={18} /> Opening Your Email App…</>}
             {status === 'error' && <><AlertCircle size={18} /> Connection Failed — Try Again</>}
           </button>
 
-          {status === 'error' && (
+          {status === 'opening' && (
             <p role="status" className="text-center text-xs font-mono text-gray-400">
-              Your message could not be sent right now. You can also reach me through
-              LinkedIn or GitHub below.
+              Your email app should open with your message addressed to {CONTACT_EMAIL} —
+              just press send there. No email app? Write to me directly at that address, or
+              reach me through LinkedIn or GitHub below.
             </p>
           )}
         </motion.form>
@@ -144,6 +162,16 @@ export default function Contact() {
             <FileText size={18} /> Check Resume
           </a>
         </motion.div>
+
+        <p className="mb-8 text-center text-xs font-mono text-gray-500">
+          Prefer email directly?{' '}
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="text-[#f3cf7a] underline decoration-[#d4af37]/40 underline-offset-4 hover:text-white"
+          >
+            {CONTACT_EMAIL}
+          </a>
+        </p>
       </div>
     </div>
   );
