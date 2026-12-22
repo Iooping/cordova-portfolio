@@ -370,10 +370,61 @@ export default function Experience() {
               </div>
             </motion.section>
 
+
+            <motion.section
+              {...fadeUp}
+              transition={{ duration: 0.55, delay: 0.26 }}
+              className="relative overflow-hidden rounded-[2rem] border border-blue-400/20 bg-gradient-to-br from-[#071120] via-[#0a0a0a] to-[#141005] p-7 md:p-8"
+            >
+              <h2 className="mb-2 text-xl font-black text-white">Threads through it all</h2>
+              <p className="mb-6 text-sm leading-relaxed text-gray-400">
+                Different industries, same habits — the ones I’m bringing into semiconductor
+                equipment engineering:
+              </p>
+              <div className="space-y-4">
+                {threads.map((thread) => (
+                  <div
+                    key={thread.title}
+                    className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-all duration-300 hover:border-[#d4af37]/35"
+                  >
+                    <h3 className="text-sm font-black text-[#f3cf7a]">{thread.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-gray-400">{thread.text}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.section>
+
+            <motion.section
+              {...fadeUp}
+              transition={{ duration: 0.55, delay: 0.3 }}
+              className="glass rounded-[2rem] border-white/10 p-7 md:p-8"
+            >
+              <h2 className="mb-3 text-xl font-black text-white">Want the proof?</h2>
+              <p className="text-sm leading-relaxed text-gray-400">
+                The projects page shows what I’ve built; the gallery shows the journey behind
+                it — from Bacolod community events to relocating to Taiwan.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  to="/projects"
+                  className="flex items-center gap-2 rounded-xl bg-[#d4af37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-black transition-all hover:bg-white"
+                >
+                  See projects <ArrowRight size={15} />
+                </Link>
+                <Link
+                  to="/contact"
+                  className="glass flex items-center gap-2 rounded-xl border-white/15 px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-gray-200 transition-all hover:border-[#d4af37]/40 hover:text-[#f3cf7a]"
+                >
+                  Let’s connect <ArrowRight size={15} />
+                </Link>
+              </div>
+            </motion.section>
+          </div>
+        </div>
             <motion.section
               {...fadeUp}
               transition={{ duration: 0.55, delay: 0.24 }}
-              className="glass rounded-[2rem] border-white/10 p-7 md:p-8"
+              className="glass mt-6 rounded-[2rem] border-white/10 p-7 md:p-8"
             >
               <h2 className="mb-2 flex items-center gap-3 text-xl font-black text-white">
                 <Sparkles size={20} className="text-[#d4af37]" /> Commendations &amp; recognition
@@ -381,7 +432,7 @@ export default function Experience() {
               <p className="mb-6 text-sm leading-relaxed text-gray-400">
                 Kind words from the people I’ve worked for — and the awards that came with them.
               </p>
-              <div className="space-y-4">
+              <div className="grid gap-4 md:grid-cols-2">
                 {[
                   {
                     quote: 'I do love your talent Joshua… GREAT JOB!',
@@ -434,57 +485,6 @@ export default function Experience() {
                 )}
               </div>
             </motion.section>
-
-            <motion.section
-              {...fadeUp}
-              transition={{ duration: 0.55, delay: 0.26 }}
-              className="relative overflow-hidden rounded-[2rem] border border-blue-400/20 bg-gradient-to-br from-[#071120] via-[#0a0a0a] to-[#141005] p-7 md:p-8"
-            >
-              <h2 className="mb-2 text-xl font-black text-white">Threads through it all</h2>
-              <p className="mb-6 text-sm leading-relaxed text-gray-400">
-                Different industries, same habits — the ones I’m bringing into semiconductor
-                equipment engineering:
-              </p>
-              <div className="space-y-4">
-                {threads.map((thread) => (
-                  <div
-                    key={thread.title}
-                    className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-all duration-300 hover:border-[#d4af37]/35"
-                  >
-                    <h3 className="text-sm font-black text-[#f3cf7a]">{thread.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-gray-400">{thread.text}</p>
-                  </div>
-                ))}
-              </div>
-            </motion.section>
-
-            <motion.section
-              {...fadeUp}
-              transition={{ duration: 0.55, delay: 0.3 }}
-              className="glass rounded-[2rem] border-white/10 p-7 md:p-8"
-            >
-              <h2 className="mb-3 text-xl font-black text-white">Want the proof?</h2>
-              <p className="text-sm leading-relaxed text-gray-400">
-                The projects page shows what I’ve built; the gallery shows the journey behind
-                it — from Bacolod community events to relocating to Taiwan.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link
-                  to="/projects"
-                  className="flex items-center gap-2 rounded-xl bg-[#d4af37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-black transition-all hover:bg-white"
-                >
-                  See projects <ArrowRight size={15} />
-                </Link>
-                <Link
-                  to="/contact"
-                  className="glass flex items-center gap-2 rounded-xl border-white/15 px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-gray-200 transition-all hover:border-[#d4af37]/40 hover:text-[#f3cf7a]"
-                >
-                  Let’s connect <ArrowRight size={15} />
-                </Link>
-              </div>
-            </motion.section>
-          </div>
-        </div>
       </div>
     </div>
   );
