@@ -42,13 +42,24 @@ const experiences = [
   {
     role: 'Digital Marketing & Operations Specialist',
     entity: 'STAR Network Foundation (via Doneverse)',
-    date: 'Oct 2025 – Present',
+    date: 'Oct 2025 – Apr 2026',
     location: 'Remote',
     icon: <Network size={20} className="text-blue-400" />,
     description:
       'Operational backbone for the Reaching & Rooted team: guardian of the Monday.com system of record, technical builds for funnels and order forms in GoHighLevel and Kajabi, and SOPs that turn complex processes into repeatable, scalable workflows.',
     highlights: ['Workflow architecture', 'CRM automation', 'SOP development'],
     tags: ['GoHighLevel', 'Kajabi', 'Monday.com', 'CRM Automation'],
+  },
+  {
+    role: 'Digital Marketing Virtual Assistant (DMVA)',
+    entity: 'Doneverse (formerly Outsourced Doers)',
+    date: 'Sep 2025 – Aug 2026',
+    location: 'Remote',
+    icon: <Network size={20} className="text-cyan-400" />,
+    description:
+      'Technical builds for marketing funnels in GoHighLevel and Kajabi — order forms, upsell pages, and backend CRM automation — plus end-to-end email campaigns, cold outreach, LinkedIn SEO, and social scheduling that drive lead capture and brand visibility.',
+    highlights: ['Funnel engineering', 'CRM automation', 'Email campaigns'],
+    tags: ['GoHighLevel', 'Kajabi', 'SEO', 'Automation'],
   },
   {
     role: 'WFM Real-Time Analyst',
@@ -79,7 +90,7 @@ const experiences = [
     location: 'Philippines',
     icon: <Headset size={20} className="text-purple-400" />,
     description:
-      'Awarded Top Agent for Q4. Provided technical troubleshooting for mobile hardware, network connectivity, and provisioning failures, managing high-tension accounts under strict PCI-DSS standards. This is where the systems mindset started.',
+      'Awarded Top Agent for Q4 at Panasiatic (Tracfone / PagePlus / Total Wireless) and supported METRO by T-Mobile customers at iQor. Provided technical troubleshooting for mobile hardware, network connectivity, and provisioning failures, managing high-tension accounts under strict PCI-DSS standards. This is where the systems mindset started.',
     highlights: ['Top Agent — Q4', 'PCI-DSS', 'Hardware diagnostics'],
     tags: ['Tech Diagnostics', 'Telecommunications', 'Customer Operations'],
   },
@@ -104,7 +115,7 @@ const education = [
     title: 'Google Professional Certificates',
     entity: 'Google',
     date: 'Completed',
-    text: 'UX Design, Cybersecurity, IT Support, and Business Intelligence — plus Top 5% Performer recognition as a Workforce Manager via Pro5.ai.',
+    text: 'UX Design, Cybersecurity, IT Support, and Business Intelligence — plus TOEIC Listening & Reading 935 (ETS, Mar 2026), EF SET English C1 Advanced, Cisco Networking Basics, MATLAB Data Analysis, LinkedIn Learning project-management certificates, and Top 5% Performer recognition as a Workforce Manager via Pro5.ai. GDG Bacolod: DevFest 2023–2025, Build with AI 2025–2026, I/O Extended 2025.',
     tags: ['UX Design', 'Cybersecurity', 'IT Support', 'Business Intelligence'],
   },
 ];

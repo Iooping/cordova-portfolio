@@ -41,10 +41,19 @@ const sections = [
       {
         role: 'Digital Marketing & Operations Support Specialist',
         org: 'STAR Network Foundation (via Doneverse) — Remote',
-        date: 'Oct 2025 – Present',
+        date: 'Oct 2025 – Apr 2026',
         bullets: [
           'Guardian of the Monday.com system of record; technical builds for funnels, order forms, and CRM automation in GoHighLevel and Kajabi.',
           'SOPs, surveys, and first-pass copy for lead magnets and email nurture sequences.',
+        ],
+      },
+      {
+        role: 'Digital Marketing Virtual Assistant (DMVA)',
+        org: 'Doneverse (formerly Outsourced Doers) — Remote',
+        date: 'Sep 2025 – Aug 2026',
+        bullets: [
+          'Technical builds for marketing funnels in GoHighLevel and Kajabi: order forms, upsell pages, backend CRM automation workflows.',
+          'End-to-end email campaigns and cold outreach, LinkedIn SEO management, and social media scheduling.',
         ],
       },
       {
@@ -242,14 +251,13 @@ export default function Resume() {
               Certifications &amp; Development
             </h3>
             <p className="mt-3 text-[15px] leading-relaxed">
-              Workforce Manager Certificate — Top 5% Performer, Pro5.ai (Sep 2024) · Google
+              TOEIC Listening &amp; Reading — 935, ETS (Mar 2026) · Workforce Manager Certificate — Top 5% Performer, Pro5.ai (Sep 2024) · Google
               Professional Certificates: UX Design, IT Support, Business Intelligence,
               Cybersecurity (2025) · EF SET English C1 Advanced, 70/100 (Aug 2025) · Cisco
               Networking Basics (Aug 2025) · MATLAB Data Analysis, MathWorks (Nov 2024)
             </p>
             <p className="mt-2 text-[15px] leading-relaxed text-gray-600">
-              GDG Bacolod: DevFest 2023–2025; Build with AI (May 2025); Google I/O Extended
-              (Aug 2025).
+              GDG Bacolod: DevFest 2023–2025; Build with AI (2025–2026); Google I/O Extended (Aug 2025) · LinkedIn Learning: Project Management Foundations, Stakeholder Management, Building Team Trust (Jan 2026) · Safety Officer I, DOLE (Nov 2025).
             </p>
           </section>
 
@@ -258,7 +266,7 @@ export default function Resume() {
               Languages
             </h3>
             <p className="mt-3 text-[15px] leading-relaxed">
-              English — C1 Advanced (EF SET) · Filipino — native · Mandarin Chinese — beginner
+              English — TOEIC 935 · C1 Advanced (EF SET) · Filipino — native · Mandarin Chinese — beginner
               (華語文一, learning)
             </p>
           </section>
