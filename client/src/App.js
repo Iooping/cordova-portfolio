@@ -123,10 +123,16 @@ function App() {
         {/* System Status Footer */}
         <footer className="fixed bottom-0 w-full p-4 px-8 border-t border-white/5 bg-[#050505]/80 backdrop-blur-sm flex justify-between items-center text-[10px] font-mono tracking-widest text-gray-500 uppercase z-[90]">
           <div className="flex items-center gap-4">
-            <span className="flex items-center gap-2">
+            <span className="hidden items-center gap-2 sm:flex">
               <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
               Status: Online
             </span>
+            <nav aria-label="Social media" className="flex items-center gap-4">
+              <a href="https://www.linkedin.com/in/joshua-cordova-445442247" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#f3cf7a]">LinkedIn</a>
+              <a href="https://github.com/Iooping" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#f3cf7a]">GitHub</a>
+              <a href="https://www.instagram.com/orins.juice/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#f3cf7a]">Instagram</a>
+              <a href="https://www.facebook.com/joshua.cordova29/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#f3cf7a]">Facebook</a>
+            </nav>
           </div>
           <div className="hidden sm:block">
             © 2026 Joshua Cordova 柯亞哲 // Kaohsiung, Taiwan
