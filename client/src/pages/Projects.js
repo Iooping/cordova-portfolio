@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, Shield, Zap, ExternalLink, Code2, Activity, X, MonitorCloud } from 'lucide-react';
+import { Bot, Shield, Zap, ExternalLink, Code2, X, MonitorCloud, ArrowUpRight } from 'lucide-react';
+import { AmbientBackground, PageHeader, StatRow } from '../components/PageChrome';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -95,30 +96,31 @@ export default function Projects() {
   }, [selectedProject]);
 
   return (
-    <div className="relative min-h-[90vh] py-10 overflow-hidden">
-      
-      {/* Background Glows */}
-      <div className="absolute top-20 left-10 w-[400px] h-[400px] bg-[#d4af37]/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[300px] h-[300px] bg-blue-500/10 rounded-full blur-[150px] pointer-events-none" />
+    <div className="relative overflow-hidden py-4 md:py-6">
+      <AmbientBackground />
 
-      <div className="max-w-7xl mx-auto relative z-10 px-4 md:px-6">
-        
-        {/* Header Section */}
-        <div className="mb-16 border-l-4 border-[#d4af37] pl-6 md:pl-8">
-          <div className="flex items-center gap-3 mb-2">
-            <Activity size={16} className="text-[#d4af37] animate-pulse" />
-            <span className="text-[#d4af37] font-mono text-xs tracking-[0.3em] uppercase">Execution Environment</span>
-          </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase">
-            Project <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] via-[#f3cf7a] to-[#d4af37] gold-glow">Repository</span>
-          </h1>
-          <p className="text-gray-400 font-mono text-xs md:text-sm mt-4 tracking-wide">
-            Retrieving active modules from /var/www/hardware_and_ai...
-          </p>
-        </div>
+      <div className="relative z-10 mx-auto max-w-7xl px-1 md:px-2">
+        <PageHeader
+          eyebrow="Projects // 專案"
+          title="Things I’ve"
+          accent="built & shipped"
+          chips={['AIoT Hardware', 'Generative AI', 'Engineering Research', 'Enterprise Systems']}
+        >
+          Hardware prototypes, AI agents, and enterprise systems — each one built to solve a
+          real problem. Click any project to open its full story, tech stack, and key features.
+        </PageHeader>
+
+        <StatRow
+          stats={[
+            { value: '4', label: 'Projects', detail: 'Hardware, AI, and enterprise' },
+            { value: '10', label: 'Interns led', detail: 'Signage & PA controller team' },
+            { value: '3', label: 'Domains', detail: 'AIoT · GenAI · Full-stack' },
+            { value: '2025–26', label: 'Built across', detail: 'Bacolod → Kaohsiung chapter' },
+          ]}
+        />
 
         {/* Project Grid */}
-        <motion.div variants={containerVariants} initial="hidden" animate="visible" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div variants={containerVariants} initial="hidden" animate="visible" className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
           {projects.map((project, index) => (
             <motion.div 
               key={index} 
@@ -142,14 +144,25 @@ export default function Projects() {
                   <Code2 size={12} /> {project.category}
                 </p>
                 <h3 className="text-2xl font-black mb-4 text-white group-hover:text-[#f3cf7a] transition-colors leading-tight">{project.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed mb-6">
+                <p className="text-gray-400 text-sm leading-relaxed mb-5">
                   {project.description}
                 </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {project.tech.slice(0, 4).map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-md border border-white/10 bg-[#050505]/50 px-2 py-1 font-mono text-[10px] text-gray-300"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
 
               <div className="mt-auto pt-6 border-t border-white/10 relative z-10">
-                <p className="text-xs text-gray-500 font-mono text-center group-hover:text-[#d4af37] transition-colors">
-                  [ Click to Initialize Data Sequence ]
+                <p className="flex items-center justify-between text-xs font-mono text-gray-400 transition-colors group-hover:text-[#d4af37]">
+                  <span>Read the story</span>
+                  <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </p>
               </div>
             </motion.div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, CheckCircle, AlertCircle, Activity, FileText } from 'lucide-react';
+import { Send, CheckCircle, FileText, Factory, Cpu, Languages, MapPin } from 'lucide-react';
+import { AmbientBackground, PageHeader } from '../components/PageChrome';
 
 export default function Contact() {
   const [status, setStatus] = useState('idle');
@@ -67,27 +68,23 @@ export default function Contact() {
   };
 
   return (
-    <div className="relative min-h-[90vh] py-10 overflow-hidden">
-      {/* 🟢 Background Ambient Glows */}
-      <div className="absolute top-1/4 left-10 w-[400px] h-[400px] bg-[#d4af37]/10 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[300px] h-[300px] bg-blue-500/10 rounded-full blur-[150px] pointer-events-none" />
+    <div className="relative overflow-hidden py-4 md:py-6">
+      <AmbientBackground />
 
-      <div className="max-w-4xl mx-auto relative z-10 px-4 md:px-6">
-        
-        {/* Header Section */}
-        <div className="mb-12 border-l-4 border-[#d4af37] pl-6 md:pl-8">
-          <div className="flex items-center gap-3 mb-2">
-            <Activity size={16} className="text-[#d4af37] animate-pulse" />
-            <span className="text-[#d4af37] font-mono text-xs tracking-[0.3em] uppercase">Secure Uplink</span>
-          </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase">
-            Contact <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] via-[#f3cf7a] to-[#d4af37] gold-glow">Channel</span>
-          </h1>
-          <p className="text-gray-400 font-mono text-xs md:text-sm mt-4 tracking-wide">
-            Based in Kaohsiung, Taiwan. Send a message below — it opens your email app addressed to me, ready to send.
-          </p>
-        </div>
+      <div className="relative z-10 mx-auto max-w-7xl px-1 md:px-2">
+        <PageHeader
+          eyebrow="Contact // 聯絡"
+          title="Let’s"
+          accent="connect"
+          chips={['Kaohsiung, Taiwan', 'Equipment Engineering', 'AIoT & Automation']}
+        >
+          Based in Kaohsiung, Taiwan. Send a message below — it opens your email app addressed
+          to me, ready to send. I’m especially happy to talk semiconductor equipment, AIoT
+          systems, automation, and life in Taiwan.
+        </PageHeader>
 
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
         {/* Contact Form */}
         <motion.form 
           initial={{ opacity: 0, y: 10 }} 
@@ -127,13 +124,62 @@ export default function Contact() {
             </p>
           )}
         </motion.form>
+          </div>
+
+          <motion.aside
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.5 }}
+            className="flex flex-col gap-5 lg:col-span-5"
+          >
+            <div className="relative overflow-hidden rounded-[2rem] border border-[#d4af37]/25 bg-gradient-to-br from-[#1a1405] via-[#0d0d0d] to-[#071120] p-7">
+              <span className="inline-flex items-center gap-2 rounded-full border border-green-400/30 bg-green-400/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-green-300">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-400" />
+                In Taiwan · Studying & Building
+              </span>
+              <h2 className="mt-4 text-xl font-black text-white">What to reach out about</h2>
+              <ul className="mt-4 space-y-3.5 text-sm leading-relaxed text-gray-300">
+                <li className="flex items-start gap-3">
+                  <Factory size={16} className="mt-0.5 shrink-0 text-[#d4af37]" />
+                  Semiconductor equipment, packaging, and process engineering
+                </li>
+                <li className="flex items-start gap-3">
+                  <Cpu size={16} className="mt-0.5 shrink-0 text-[#d4af37]" />
+                  AIoT hardware, embedded systems, and automation projects
+                </li>
+                <li className="flex items-start gap-3">
+                  <Languages size={16} className="mt-0.5 shrink-0 text-[#d4af37]" />
+                  Mandarin practice, INTENSE Program, and life in Kaohsiung
+                </li>
+              </ul>
+              <p className="mt-5 flex items-center gap-2 border-t border-white/10 pt-4 text-sm text-gray-400">
+                <MapPin size={15} className="text-[#d4af37]" /> Kaohsiung, Taiwan — originally
+                Bacolod City, Philippines
+              </p>
+            </div>
+
+            <div className="glass rounded-[2rem] border-white/10 p-7">
+              <h2 className="text-lg font-black text-white">Prefer a direct line?</h2>
+              <p className="mt-2 text-sm leading-relaxed text-gray-400">
+                Email is best for anything detailed. LinkedIn and GitHub are below, along with
+                my updated resume.
+              </p>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="mt-4 inline-block break-all rounded-xl bg-[#d4af37] px-5 py-3 text-xs font-black uppercase tracking-widest text-black transition-all hover:bg-white"
+              >
+                {CONTACT_EMAIL}
+              </a>
+            </div>
+          </motion.aside>
+        </div>
 
         {/* Action Buttons (Socials & Resume) */}
         <motion.div 
           initial={{ opacity: 0, y: 10 }} 
           animate={{ opacity: 1, y: 0 }} 
           transition={{ duration: 0.5 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 mt-12"
+          className="mb-6 mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
           {/* LinkedIn */}
           <a href="https://www.linkedin.com/in/joshua-cordova-445442247" target="_blank" rel="noopener noreferrer" 

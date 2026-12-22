@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Camera, MapPin, Calendar, Tag, X, ArrowUpRight, Image as ImageIcon } from 'lucide-react';
+import { MapPin, Calendar, Tag, X, ArrowUpRight, Image as ImageIcon } from 'lucide-react';
 import { galleryCategories, galleryEntries } from '../data/galleryData';
+import { AmbientBackground, PageHeader, StatRow } from '../components/PageChrome';
 
 function GalleryImage({ src, alt, className }) {
   const [hasError, setHasError] = useState(false);
@@ -50,30 +51,31 @@ export default function Gallery() {
   }, [selectedEntry]);
 
   return (
-    <div className="relative min-h-[90vh] py-10 overflow-hidden">
-      {/* Ambient Background Glows */}
-      <div className="absolute top-20 right-10 w-[400px] h-[400px] bg-[#d4af37]/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-[300px] h-[300px] bg-blue-500/10 rounded-full blur-[150px] pointer-events-none" />
+    <div className="relative overflow-hidden py-4 md:py-6">
+      <AmbientBackground />
 
-      <div className="max-w-7xl mx-auto relative z-10 px-4 md:px-6">
-        {/* Header Section */}
-        <div className="mb-12 border-l-4 border-[#d4af37] pl-6 md:pl-8">
-          <div className="flex items-center gap-3 mb-2">
-            <Camera size={16} className="text-[#d4af37] animate-pulse" />
-            <span className="text-[#d4af37] font-mono text-xs tracking-[0.3em] uppercase">
-              Visual Chronicles // Field Logs
-            </span>
-          </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase">
-            Journey <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] via-[#f3cf7a] to-[#d4af37] gold-glow">Gallery</span>
-          </h1>
-          <p className="text-gray-400 font-mono text-xs md:text-sm mt-4 tracking-wide">
-            Archiving milestones across engineering, community events, career, and travels...
-          </p>
-        </div>
+      <div className="relative z-10 mx-auto max-w-7xl px-1 md:px-2">
+        <PageHeader
+          eyebrow="Gallery // 相簿"
+          title="Journey"
+          accent="field logs"
+          chips={['Career & Awards', 'Events & Seminars', 'Academic & R&D', 'Travels']}
+        >
+          Milestones across engineering, community, career, and travels — from Bacolod
+          community events to relocating to Taiwan. Open any card to read the full story.
+        </PageHeader>
+
+        <StatRow
+          stats={[
+            { value: '5', label: 'Field logs', detail: 'Stories behind the milestones' },
+            { value: '2', label: 'Countries', detail: 'Philippines → Taiwan' },
+            { value: '2025–26', label: 'Seasons covered', detail: 'DevFest to INTENSE relocation' },
+            { value: '4', label: 'Categories', detail: 'Career, events, research, travels' },
+          ]}
+        />
 
         {/* Category Filter Tabs */}
-        <div className="flex flex-wrap gap-3 mb-12">
+        <div className="mb-7 flex flex-wrap gap-3">
           {galleryCategories.map((category) => {
             const isActive = activeCategory === category;
             return (
