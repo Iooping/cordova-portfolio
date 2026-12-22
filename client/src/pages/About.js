@@ -51,7 +51,7 @@ const journey = [
     text: 'At Carlos Hilado Memorial State University, I built the hardware and software side: embedded systems, AIoT prototypes, full-stack tools, and a capstone pedestrian-safety system using Raspberry Pi vision and dynamic illumination.',
   },
   {
-    period: 'January – March 2026',
+    period: 'February – April 2026',
     title: 'Systems Engineering Internship — iReply',
     text: 'I led a 10-member intern team as Project Manager, building a centralized digital signage and public-address controller that connects a React CMS, a Node.js/Firebase backend, and Raspberry Pi endpoints.',
   },

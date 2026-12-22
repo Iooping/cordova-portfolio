@@ -31,7 +31,7 @@ const experiences = [
   {
     role: 'Systems Engineering Intern — Project Manager & Team Lead',
     entity: 'iReply Back Office Services Inc.',
-    date: 'Jan – Mar 2026',
+    date: 'Feb – Apr 2026',
     location: 'Bacolod City, PH',
     icon: <Terminal size={20} className="text-[#d4af37]" />,
     description:

@@ -31,7 +31,7 @@ const sections = [
       {
         role: 'Systems Engineering Intern — Project Manager & Team Lead',
         org: 'iReply Back Office Services Inc. — Bacolod City, Philippines',
-        date: 'Jan – Mar 2026',
+        date: 'Feb – Apr 2026',
         bullets: [
           'Led a 10-member intern team through a 300-hour mentorship, architecting a Remote Digital Signage & Public Address (PA) Controller.',
           'Integrated a React CMS, Node.js/Firebase backend, and Raspberry Pi edge players for synchronized content and real-time emergency PA interrupts.',

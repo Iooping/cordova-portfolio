@@ -39,7 +39,7 @@ export const galleryEntries = [
     id: "LOG-03",
     title: "300-Hour System Engineering Internship at iReply",
     category: "Career & Awards",
-    date: "January – March 2026",
+    date: "February – April 2026",
     location: "Bacolod City, PH",
     coverImage: "/gallery/ireply-ojt.jpg",
     excerpt: "Leading a 10-member intern team as Project Manager to architect a centralized Digital Signage & PA Controller.",
