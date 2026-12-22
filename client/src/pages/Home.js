@@ -48,9 +48,9 @@ export default function Home() {
         <div className="flex flex-col md:flex-row gap-8 items-start mb-12">
           <p className="max-w-3xl text-gray-300 text-lg md:text-2xl leading-relaxed border-l-4 border-[#d4af37]/40 pl-8">
             I am <span className="text-white font-bold underline decoration-[#d4af37]/40 underline-offset-4">Joshua Cordova 柯亞哲</span>, 
-            a Computer Engineer currently advancing my journey in <span className="text-gold-primary">Equipment Engineering</span> in Taiwan—bridging 
-            <span className="text-gold-primary"> Semiconductor & AIoT Hardware</span> with 
-            <span className="text-gold-primary"> Enterprise Automation</span>.
+            a Computer Engineer currently advancing my journey in <span className="text-[#f3cf7a] font-semibold">Equipment Engineering</span> in Taiwan—bridging 
+            <span className="text-[#f3cf7a] font-semibold"> Semiconductor & AIoT Hardware</span> with 
+            <span className="text-[#f3cf7a] font-semibold"> Enterprise Automation</span>.
           </p>
         </div>
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, NavLink } from 'react-router-dom';
 import { Menu, X, Cpu } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -32,20 +32,29 @@ function App() {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2 text-[#d4af37] font-bold tracking-tighter text-xl gold-glow">
               <Cpu size={20} />
-              <span> Joshua C. Cordova CPE</span>
+              <span> Joshua C. Cordova CpE</span>
             </Link>
 
             {/* Desktop Links (Hidden on Mobile) */}
             <div className="hidden md:flex gap-8 text-[10px] font-medium uppercase tracking-[0.2em]">
               {navLinks.map((link) => (
-                <Link key={link.path} to={link.path} className="hover:text-[#d4af37] transition-all">
+                <NavLink
+                  key={link.path}
+                  to={link.path}
+                  className={({ isActive }) =>
+                    isActive
+                      ? 'text-[#d4af37] border-b border-[#d4af37]/60 pb-1 transition-all'
+                      : 'hover:text-[#d4af37] transition-all'
+                  }
+                >
                   {link.name}
-                </Link>
+                </NavLink>
               ))}
             </div>
 
             {/* Mobile Toggle Button */}
-            <button 
+            <button
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
               className="md:hidden text-white p-2" 
               onClick={() => setIsOpen(!isOpen)}
             >
@@ -88,6 +97,24 @@ function App() {
             <Route path="/experience" element={<Experience />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/gallery" element={<Gallery />} />
+            <Route
+              path="*"
+              element={
+                <div className="glass mx-auto max-w-2xl rounded-[2rem] border-white/10 p-10 text-center">
+                  <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#d4af37]">404</p>
+                  <h1 className="mt-3 text-3xl font-black text-white">This page drifted off course</h1>
+                  <p className="mt-3 text-sm leading-relaxed text-gray-400">
+                    The page you’re looking for doesn’t exist — but the journey continues back home.
+                  </p>
+                  <Link
+                    to="/"
+                    className="mt-6 inline-block rounded-xl bg-[#d4af37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-black transition-all hover:bg-white"
+                  >
+                    Back to Home
+                  </Link>
+                </div>
+              }
+            />
           </Routes>
         </main>
 
@@ -100,7 +127,7 @@ function App() {
             </span>
           </div>
           <div className="hidden sm:block">
-            © 2026 Joshua Cordova // CHMSU CpE
+            © 2026 Joshua Cordova 柯亞哲 // Kaohsiung, Taiwan
           </div>
         </footer>
       </div>
