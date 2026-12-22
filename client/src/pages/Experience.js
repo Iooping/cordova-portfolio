@@ -1,177 +1,413 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Terminal, Network, Activity, ShieldAlert, Headset, GraduationCap, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import {
+  Activity,
+  ArrowRight,
+  Award,
+  Factory,
+  GraduationCap,
+  Headset,
+  MapPin,
+  Network,
+  ShieldAlert,
+  Sparkles,
+  Terminal,
+} from 'lucide-react';
+
+const fadeUp = {
+  initial: { opacity: 0, y: 18 },
+  animate: { opacity: 1, y: 0 },
+};
+
+const stats = [
+  { value: '5+', label: 'Years working', detail: 'Since Grade 12, alongside studies' },
+  { value: '2,000+', label: 'Employees supported', detail: 'Across 17 lines of business' },
+  { value: '10', label: 'Interns led', detail: 'As Project Manager at iReply' },
+  { value: 'Top 5%', label: 'WFM performer', detail: 'Recognized via Pro5.ai' },
+];
+
+const experiences = [
+  {
+    role: 'Systems Engineering Intern — Project Manager & Team Lead',
+    entity: 'iReply Back Office Services Inc.',
+    date: 'Jan – Mar 2026',
+    location: 'Bacolod City, PH',
+    icon: <Terminal size={20} className="text-[#d4af37]" />,
+    description:
+      'Led a 10-member intern team through a 300-hour software development mentorship. We architected a Remote Digital Signage & PA Controller — a React CMS, Node.js/Firebase state backend, and Raspberry Pi edge players capable of real-time emergency public-address interrupts.',
+    highlights: ['10-person team', '300-hour internship', 'Hardware + full-stack'],
+    tags: ['React / CMS', 'Node.js', 'Firebase', 'Raspberry Pi', 'AIoT'],
+  },
+  {
+    role: 'Digital Marketing & Operations Specialist',
+    entity: 'STAR Network Foundation (via Doneverse)',
+    date: 'Oct 2025 – Present',
+    location: 'Remote',
+    icon: <Network size={20} className="text-blue-400" />,
+    description:
+      'Operational backbone for the Reaching & Rooted team: guardian of the Monday.com system of record, technical builds for funnels and order forms in GoHighLevel and Kajabi, and SOPs that turn complex processes into repeatable, scalable workflows.',
+    highlights: ['Workflow architecture', 'CRM automation', 'SOP development'],
+    tags: ['GoHighLevel', 'Kajabi', 'Monday.com', 'CRM Automation'],
+  },
+  {
+    role: 'WFM Real-Time Analyst',
+    entity: 'Ubiquity — Client: OURO',
+    date: 'Apr 2024 – Apr 2025',
+    location: 'Philippines / El Salvador operations',
+    icon: <Activity size={20} className="text-green-400" />,
+    description:
+      'Managed real-time adherence, call volume, and service levels for 2,000+ employees across 17 business lines for a major US fintech client, producing performance reports for executive leadership in the Philippines and El Salvador.',
+    highlights: ['2,000+ employees', '17 business lines', 'Executive reporting'],
+    tags: ['Workforce Management', 'Data Analytics', 'Forecasting'],
+  },
+  {
+    role: 'Risk Operations Analyst',
+    entity: 'Ubiquity — Client: CHIME',
+    date: 'May 2022 – Apr 2024',
+    location: 'Philippines',
+    icon: <ShieldAlert size={20} className="text-red-400" />,
+    description:
+      'Handled high-risk financial transactions, VISA/STAR chargeback disputes, and fraud detection. Delivered weekly risk-analysis presentations to executive stakeholders and helped standardize fraud-prevention procedures.',
+    highlights: ['Fraud detection', 'Chargeback disputes', 'Compliance'],
+    tags: ['Risk Analysis', 'Fintech Compliance', 'Anomaly Detection'],
+  },
+  {
+    role: 'Tier 1 Technical Support',
+    entity: 'iQor & Panasiatic Solutions',
+    date: 'Apr 2021 – May 2022',
+    location: 'Philippines',
+    icon: <Headset size={20} className="text-purple-400" />,
+    description:
+      'Awarded Top Agent for Q4. Provided technical troubleshooting for mobile hardware, network connectivity, and provisioning failures, managing high-tension accounts under strict PCI-DSS standards. This is where the systems mindset started.',
+    highlights: ['Top Agent — Q4', 'PCI-DSS', 'Hardware diagnostics'],
+    tags: ['Tech Diagnostics', 'Telecommunications', 'Customer Operations'],
+  },
+];
+
+const education = [
+  {
+    title: 'Post-Baccalaureate Equipment Engineering',
+    entity: 'Cheng Shiu University — Kaohsiung, Taiwan',
+    date: 'Sep 2026 – Present',
+    text: 'INTENSE Program scholar backed by Taiwan’s Ministry of Education and ASE. Coursework across semiconductor packaging and processing, electronics circuits, embedded systems, and Taiwanese Mandarin (華語文一).',
+    tags: ['INTENSE', 'ASE', 'Semiconductor', 'Mandarin'],
+  },
+  {
+    title: 'BS Computer Engineering',
+    entity: 'Carlos Hilado Memorial State University',
+    date: '2022 – 2026',
+    text: 'Capstone: “Pedestrian Lane with Dynamic Line-by-Line Illumination for Night-Time Safety” — Raspberry Pi 4, NoIR night vision, and a custom YOLO11n detection model, defended May 2026.',
+    tags: ['Embedded Systems', 'Computer Vision', 'AIoT'],
+  },
+  {
+    title: 'Google Professional Certificates',
+    entity: 'Google',
+    date: 'Completed',
+    text: 'UX Design, Cybersecurity, IT Support, and Business Intelligence — plus Top 5% Performer recognition as a Workforce Manager via Pro5.ai.',
+    tags: ['UX Design', 'Cybersecurity', 'IT Support', 'Business Intelligence'],
+  },
+];
+
+const threads = [
+  {
+    title: 'Systems at scale',
+    text: 'From 2,000-person operations to fab equipment, I care about how the whole system behaves — not just one part.',
+  },
+  {
+    title: 'Data under pressure',
+    text: 'Real-time analytics and risk work taught me to spot anomalies early and decide with evidence.',
+  },
+  {
+    title: 'Hardware + software',
+    text: 'Embedded prototypes, edge devices, and full-stack tools — I build across the boundary.',
+  },
+  {
+    title: 'Leading people',
+    text: 'Project-managing a 10-person team showed me that clear systems make good teams faster.',
+  },
+];
 
 export default function Experience() {
-  const experiences = [
-    {
-      id: "LOG-06",
-      role: "Software Dev Intern & Team Lead",
-      entity: "iReply Back Office Services Inc.",
-      date: "Feb 2026 - Present",
-      type: "work",
-      icon: <Terminal size={20} className="text-[#d4af37]" />,
-      description: "Appointed Team Leader for the Software Development Mentorship. Architecting full-stack infrastructure for a Remote Digital Signage Controller using a MERN, AIoT, and Firebase stack. Integrated a React-based CMS with a Node.js server and Raspberry Pi edge player.",
-      tags: ["MERN Stack", "AIoT", "Node.js", "React / CMS"]
-    },
-    {
-      id: "LOG-05",
-      role: "Digital Marketing & Ops Specialist",
-      entity: "STAR Network Foundation",
-      date: "Oct 2025 - Present",
-      type: "work",
-      icon: <Network size={20} className="text-blue-400" />,
-      description: "Executing technical builds for marketing funnels and CRM automation using GoHighLevel and Kajabi. Maintaining project compliance via Monday.com and building internal SOPs to streamline administrative systems and scale team capacity.",
-      tags: ["GoHighLevel", "Kajabi", "CRM Automation", "SOPs"]
-    },
-    {
-      id: "LOG-04",
-      role: "WFM Real-Time Analyst",
-      entity: "Ubiquity (Client: OURO)",
-      date: "Apr 2024 - Apr 2025",
-      type: "work",
-      icon: <Activity size={20} className="text-green-400" />,
-      description: "Managed real-time adherence, call volume, and service levels for 2,000+ employees across 17 business lines for a major US fintech client. Produced rigorous performance reports for executive leadership in the Philippines and El Salvador.",
-      tags: ["Workforce Management", "Data Analytics", "Forecasting"]
-    },
-    {
-      id: "LOG-03",
-      role: "Risk Operations Analyst",
-      entity: "Ubiquity (Client: CHIME)",
-      date: "May 2022 - Apr 2024",
-      type: "work",
-      icon: <ShieldAlert size={20} className="text-red-400" />,
-      description: "Handled high-risk financial transactions, dispute investigations, and fraud detection. Delivered weekly presentations to executive stakeholders on risk analysis results and developed standardized procedures for fraud prevention.",
-      tags: ["Fraud Detection", "Risk Analysis", "Fintech Compliance"]
-    },
-    {
-      id: "LOG-02",
-      role: "Tier 1 Technical Support",
-      entity: "iQor & Panasiatic Solutions",
-      date: "Apr 2021 - May 2022",
-      type: "work",
-      icon: <Headset size={20} className="text-purple-400" />,
-      description: "Awarded Top Agent for Q4. Provided comprehensive technical troubleshooting for mobile hardware, network connectivity, and provisioning failures. Managed high-tension accounts while strictly adhering to PCI-DSS standards.",
-      tags: ["Tech Diagnostics", "Telecommunications", "PCI-DSS"]
-    },
-    {
-      id: "EDU-01",
-      role: "Computer Engineering & Certifications",
-      entity: "CHMSU & Google",
-      date: "2022 - Present",
-      type: "education",
-      icon: <GraduationCap size={20} className="text-[#d4af37]" />,
-      description: "4th-year Computer Engineering student. Achieved Top 5% Performer as a Workforce Manager via Pro5.ai. Earned multiple Google Professional Certificates including UX Design, Cybersecurity, IT Support, and Business Intelligence.",
-      tags: ["Embedded Systems", "Google UX / CyberSec", "Top 5% WFM"]
-    }
-  ];
-
-  // Animation Variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.2 } }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, x: -30 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" } }
-  };
-
   return (
-    <div className="relative min-h-[90vh] py-10 overflow-hidden">
-      
-      {/* 🟢 Background Ambient Glows */}
-      <div className="absolute top-40 left-0 w-[500px] h-[500px] bg-[#d4af37]/5 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-20 right-0 w-[400px] h-[400px] bg-blue-500/5 rounded-full blur-[150px] pointer-events-none" />
+    <div className="relative overflow-hidden py-4 md:py-6">
+      {/* Warm ambient background, matching About */}
+      <div className="pointer-events-none absolute -top-24 left-0 h-[420px] w-[420px] rounded-full bg-[#d4af37]/15 blur-[110px]" />
+      <div className="pointer-events-none absolute top-1/3 -right-24 h-[380px] w-[380px] rounded-full bg-blue-500/15 blur-[120px]" />
+      <div className="pointer-events-none absolute bottom-0 left-1/4 h-[320px] w-[320px] rounded-full bg-orange-400/10 blur-[130px]" />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+        style={{
+          backgroundImage:
+            'radial-gradient(rgba(212,175,55,0.14) 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
+          maskImage:
+            'linear-gradient(to bottom, black 0%, transparent 40%, transparent 75%, black 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, black 0%, transparent 40%, transparent 75%, black 100%)',
+        }}
+      />
 
-      <div className="max-w-4xl mx-auto relative z-10 px-4 md:px-6">
-        
-        {/* Header Section */}
-        <div className="mb-20 border-l-4 border-[#d4af37] pl-6 md:pl-8">
-          <div className="flex items-center gap-3 mb-2">
-            <Activity size={16} className="text-[#d4af37] animate-pulse" />
-            <span className="text-[#d4af37] font-mono text-xs tracking-[0.3em] uppercase">
-              Operational History
+      <div className="relative z-10 mx-auto max-w-7xl px-1 md:px-2">
+        {/* Header */}
+        <motion.div {...fadeUp} transition={{ duration: 0.55 }} className="mb-8">
+          <div className="mb-3 flex items-center gap-3">
+            <Sparkles size={16} className="text-[#d4af37]" />
+            <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#d4af37]">
+              Experience // 經歷
             </span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase">
-            Experience <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] via-[#f3cf7a] to-[#d4af37] gold-glow">Logs</span>
+          <h1 className="text-4xl font-black leading-[0.95] tracking-tighter md:text-6xl">
+            From support queues{' '}
+            <span className="gold-glow bg-gradient-to-r from-[#d4af37] via-[#f3cf7a] to-[#d4af37] bg-clip-text text-transparent">
+              to semiconductor equipment
+            </span>
           </h1>
-          <p className="text-gray-400 font-mono text-xs md:text-sm mt-4 tracking-wide">
-            Parsing chronological system events and deployment history...
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-300 md:text-lg">
+            Five years of operations, analytics, and engineering — starting in Bacolod City,
+            now continuing in <span className="font-bold text-white">Kaohsiung, Taiwan</span>.
+            Every role taught me something I still use.
           </p>
-        </div>
+        </motion.div>
 
-        {/* 🟢 The Glowing Timeline */}
-        <div className="relative">
-          {/* Main Vertical Line */}
-          <div className="absolute left-[27px] md:left-[39px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#d4af37] via-white/10 to-transparent" />
-
-          <motion.div 
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="flex flex-col gap-12"
-          >
-            {experiences.map((exp, index) => (
-              <motion.div 
-                key={index} 
-                variants={itemVariants}
-                className="relative flex gap-6 md:gap-10 group cursor-default"
-              >
-                {/* Timeline Node / Icon */}
-                <div className="relative z-10 flex flex-col items-center">
-                  <div className="w-14 h-14 md:w-20 md:h-20 rounded-2xl bg-[#050505] border-2 border-white/10 flex items-center justify-center group-hover:border-[#d4af37] group-hover:shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all duration-500 z-10 relative">
-                    {exp.icon}
-                  </div>
-                  {/* Glowing dot behind the icon */}
-                  <div className="absolute inset-0 bg-[#d4af37] blur-md opacity-0 group-hover:opacity-20 transition-opacity duration-500 rounded-2xl" />
-                </div>
-
-                {/* Glass Content Card */}
-                <div className="flex-1 glass p-6 md:p-8 rounded-[2rem] border-white/10 group-hover:border-[#d4af37]/30 transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-[#d4af37]/10 relative overflow-hidden">
-                  
-                  {/* Subtle Inner Glow */}
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 blur-3xl rounded-full group-hover:bg-[#d4af37]/10 transition-colors duration-500" />
-
-                  {/* Header */}
-                  <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-4 relative z-10">
-                    <div>
-                      <h3 className="text-xl md:text-2xl font-black text-white group-hover:text-[#f3cf7a] transition-colors">
-                        {exp.role}
-                      </h3>
-                      <p className="text-gray-400 font-bold uppercase tracking-widest text-[10px] md:text-xs mt-1">
-                        {exp.entity}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <span className="text-[#d4af37] text-[10px] font-mono tracking-widest whitespace-nowrap">
-                        {exp.date}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-sm text-gray-400 leading-relaxed mb-6 relative z-10">
-                    {exp.description}
+        {/* Featured: current chapter */}
+        <motion.section
+          {...fadeUp}
+          transition={{ duration: 0.55, delay: 0.08 }}
+          className="relative mb-6 overflow-hidden rounded-[2rem] border border-[#d4af37]/30 bg-gradient-to-br from-[#1a1405] via-[#0d0d0d] to-[#071120] p-7 md:p-9"
+        >
+          <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#d4af37]/15 blur-3xl" />
+          <div className="relative grid grid-cols-1 gap-7 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <span className="inline-flex items-center gap-2 rounded-full border border-green-400/30 bg-green-400/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-green-300">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-400" />
+                Current chapter · Sep 2026 – Present
+              </span>
+              <h2 className="mt-4 flex items-start gap-3 text-2xl font-black leading-tight text-white md:text-3xl">
+                <Factory size={28} className="mt-1 shrink-0 text-[#f3cf7a]" />
+                INTENSE Scholar — Equipment Engineering in Taiwan
+              </h2>
+              <p className="mt-3 max-w-2xl leading-relaxed text-gray-300">
+                Post-baccalaureate Equipment Engineering at{' '}
+                <span className="font-semibold text-white">Cheng Shiu University</span>, backed
+                by Taiwan’s Ministry of Education and{' '}
+                <span className="font-semibold text-white">ASE</span> through the INTENSE
+                Program. I’m transitioning from software and embedded systems into
+                semiconductor manufacturing — learning how chips are packaged, processed, and
+                tested, while adapting to life and Mandarin studies in Kaohsiung.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {[
+                  'Photolithography',
+                  'PVD / CVD Thin Films',
+                  'Plasma Etching',
+                  'Ion Implantation',
+                  'Electronic Packaging',
+                  'Mandarin 華語文一',
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#f3cf7a]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-col justify-center gap-3 lg:col-span-4">
+              {[
+                ['Program', 'INTENSE — MOE × ASE'],
+                ['School', 'Cheng Shiu University'],
+                ['Base', 'Kaohsiung, Taiwan'],
+                ['Focus', 'Equipment · Packaging · Process'],
+              ].map(([label, value]) => (
+                <div
+                  key={label}
+                  className="rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-3.5"
+                >
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#d4af37]">
+                    {label}
                   </p>
-
-                  {/* Footer / Tags */}
-                  <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-white/5 relative z-10">
-                    <span className="text-[10px] font-mono text-gray-500 mr-2 flex items-center gap-1">
-                      <ChevronRight size={12} /> LOG_TAGS:
-                    </span>
-                    {exp.tags.map((tag, i) => (
-                      <span key={i} className="text-[10px] font-mono border border-white/10 px-3 py-1 rounded-md bg-[#050505]/50 text-gray-300 group-hover:border-[#d4af37]/20 transition-colors">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
+                  <p className="mt-0.5 text-sm font-bold text-white">{value}</p>
                 </div>
-              </motion.div>
-            ))}
-          </motion.div>
+              ))}
+            </div>
+          </div>
+        </motion.section>
+
+        {/* Stats */}
+        <motion.section
+          {...fadeUp}
+          transition={{ duration: 0.55, delay: 0.14 }}
+          className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4"
+          aria-label="Experience highlights"
+        >
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="glass rounded-3xl border-white/10 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#d4af37]/35 md:p-6"
+            >
+              <p className="gold-glow text-3xl font-black tracking-tight text-[#f3cf7a] md:text-4xl">
+                {stat.value}
+              </p>
+              <p className="mt-1.5 text-sm font-bold text-white">{stat.label}</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-gray-400">{stat.detail}</p>
+            </div>
+          ))}
+        </motion.section>
+
+        {/* Timeline + sidebar */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <motion.section
+            {...fadeUp}
+            transition={{ duration: 0.55, delay: 0.18 }}
+            className="lg:col-span-7"
+          >
+            <h2 className="mb-5 font-mono text-sm uppercase tracking-[0.25em] text-gray-400">
+              Work history
+            </h2>
+            <div className="relative">
+              <div className="absolute bottom-4 left-[27px] top-4 w-[2px] bg-gradient-to-b from-[#d4af37] via-white/15 to-transparent" />
+              <div className="flex flex-col gap-5">
+                {experiences.map((exp) => (
+                  <article key={exp.role} className="group relative flex gap-5 md:gap-7">
+                    <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-white/10 bg-[#0a0a0a] transition-all duration-500 group-hover:border-[#d4af37] group-hover:shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+                      {exp.icon}
+                    </div>
+                    <div className="glass relative flex-1 overflow-hidden rounded-[1.75rem] border-white/10 p-6 transition-all duration-500 group-hover:-translate-y-1 group-hover:border-[#d4af37]/30 md:p-7">
+                      <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/5 blur-3xl transition-colors duration-500 group-hover:bg-[#d4af37]/10" />
+                      <div className="relative">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <h3 className="max-w-md text-lg font-black leading-snug text-white transition-colors group-hover:text-[#f3cf7a] md:text-xl">
+                            {exp.role}
+                          </h3>
+                          <span className="whitespace-nowrap rounded-full border border-[#d4af37]/25 bg-[#d4af37]/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-[#f3cf7a]">
+                            {exp.date}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold uppercase tracking-widest text-gray-400">
+                          {exp.entity}
+                          <span className="flex items-center gap-1 font-mono text-[10px] normal-case tracking-normal text-gray-500">
+                            <MapPin size={11} className="text-[#d4af37]" /> {exp.location}
+                          </span>
+                        </p>
+                        <p className="mt-3.5 text-sm leading-relaxed text-gray-400">
+                          {exp.description}
+                        </p>
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {exp.highlights.map((highlight) => (
+                            <span
+                              key={highlight}
+                              className="flex items-center gap-1.5 rounded-lg bg-[#d4af37]/10 px-2.5 py-1 text-[11px] font-semibold text-[#f3cf7a]"
+                            >
+                              <Award size={11} /> {highlight}
+                            </span>
+                          ))}
+                        </div>
+                        <div className="mt-4 flex flex-wrap gap-2 border-t border-white/5 pt-4">
+                          {exp.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-md border border-white/10 bg-[#050505]/50 px-2.5 py-1 font-mono text-[10px] text-gray-300"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </motion.section>
+
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <motion.section
+              {...fadeUp}
+              transition={{ duration: 0.55, delay: 0.22 }}
+              className="glass rounded-[2rem] border-white/10 p-7 md:p-8"
+            >
+              <h2 className="mb-6 flex items-center gap-3 text-xl font-black text-white">
+                <GraduationCap size={20} className="text-[#d4af37]" /> Education & credentials
+              </h2>
+              <div className="space-y-6">
+                {education.map((item) => (
+                  <div key={item.title} className="border-b border-white/5 pb-6 last:border-0 last:pb-0">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <h3 className="font-black leading-snug text-white">{item.title}</h3>
+                      <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-widest text-[#d4af37]">
+                        {item.date}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs font-bold uppercase tracking-widest text-gray-400">
+                      {item.entity}
+                    </p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-gray-400">{item.text}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-md border border-white/10 bg-[#050505]/50 px-2.5 py-1 font-mono text-[10px] text-gray-300"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.section>
+
+            <motion.section
+              {...fadeUp}
+              transition={{ duration: 0.55, delay: 0.26 }}
+              className="relative overflow-hidden rounded-[2rem] border border-blue-400/20 bg-gradient-to-br from-[#071120] via-[#0a0a0a] to-[#141005] p-7 md:p-8"
+            >
+              <h2 className="mb-2 text-xl font-black text-white">Threads through it all</h2>
+              <p className="mb-6 text-sm leading-relaxed text-gray-400">
+                Different industries, same habits — the ones I’m bringing into semiconductor
+                equipment engineering:
+              </p>
+              <div className="space-y-4">
+                {threads.map((thread) => (
+                  <div
+                    key={thread.title}
+                    className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-all duration-300 hover:border-[#d4af37]/35"
+                  >
+                    <h3 className="text-sm font-black text-[#f3cf7a]">{thread.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-gray-400">{thread.text}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.section>
+
+            <motion.section
+              {...fadeUp}
+              transition={{ duration: 0.55, delay: 0.3 }}
+              className="glass rounded-[2rem] border-white/10 p-7 md:p-8"
+            >
+              <h2 className="mb-3 text-xl font-black text-white">Want the proof?</h2>
+              <p className="text-sm leading-relaxed text-gray-400">
+                The projects page shows what I’ve built; the gallery shows the journey behind
+                it — from Bacolod community events to relocating to Taiwan.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  to="/projects"
+                  className="flex items-center gap-2 rounded-xl bg-[#d4af37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-black transition-all hover:bg-white"
+                >
+                  See projects <ArrowRight size={15} />
+                </Link>
+                <Link
+                  to="/contact"
+                  className="glass flex items-center gap-2 rounded-xl border-white/15 px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-gray-200 transition-all hover:border-[#d4af37]/40 hover:text-[#f3cf7a]"
+                >
+                  Let’s connect <ArrowRight size={15} />
+                </Link>
+              </div>
+            </motion.section>
+          </div>
         </div>
       </div>
     </div>
