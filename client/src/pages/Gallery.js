@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Camera, MapPin, Calendar, Tag, X, ArrowUpRight, Image as ImageIcon } from 'lucide-react';
 import { galleryCategories, galleryEntries } from '../data/galleryData';
@@ -8,10 +8,14 @@ function GalleryImage({ src, alt, className }) {
 
   if (hasError || !src) {
     return (
-      <div className={`flex flex-col items-center justify-center bg-[#0a0a0a] border-b border-white/10 text-gray-600 ${className}`}>
-        <ImageIcon size={32} className="text-[#d4af37]/40 mb-2" />
+      <div
+        role="img"
+        aria-label={alt}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#141005] via-[#0a0a0a] to-[#050a14] border-b border-white/10 text-gray-600 ${className}`}
+      >
+        <ImageIcon size={32} className="text-[#d4af37]/50 mb-2" />
         <span className="text-[10px] font-mono uppercase tracking-widest text-gray-500">
-          Add Photo to /public{src || '/gallery/'}
+          Field Log
         </span>
       </div>
     );
@@ -21,6 +25,8 @@ function GalleryImage({ src, alt, className }) {
     <img
       src={src}
       alt={alt}
+      loading="lazy"
+      decoding="async"
       onError={() => setHasError(true)}
       className={className}
     />
@@ -36,11 +42,12 @@ export default function Gallery() {
       ? galleryEntries
       : galleryEntries.filter((entry) => entry.category === activeCategory);
 
-  if (selectedEntry) {
-    document.body.style.overflow = 'hidden';
-  } else {
-    document.body.style.overflow = 'unset';
-  }
+  useEffect(() => {
+    document.body.style.overflow = selectedEntry ? 'hidden' : 'unset';
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [selectedEntry]);
 
   return (
     <div className="relative min-h-[90vh] py-10 overflow-hidden">

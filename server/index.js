@@ -7,17 +7,33 @@ const app = express();
 
 // 1. Middleware (Secured for Production)
 app.use(cors({
-  // Replace the second link with your live Vercel frontend URL later
-  origin: ['http://localhost:5173', 'https://cordova-portfolio.vercel.app'], 
+  origin: [
+    'http://localhost:3000',
+    'http://localhost:5173',
+    'https://cordova-portfolio.vercel.app',
+  ],
   methods: ['POST', 'GET'],
-  credentials: true
 }));
-app.use(express.json());
+app.use(express.json({ limit: '10kb' }));
 
 // 2. The Specific Route (Contact Form)
 app.post('/api/contact', async (req, res) => {
-  const { name, email, subject, message } = req.body;
-  console.log("📥 Received Signal from:", name);
+  const { name, email, subject, message } = req.body || {};
+
+  const isValidEmail = typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (
+    !name || !subject || !message || !isValidEmail ||
+    String(name).length > 100 ||
+    String(subject).length > 200 ||
+    String(message).length > 5000
+  ) {
+    return res.status(400).json({ status: "Error", message: "Invalid contact form submission." });
+  }
+
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+    console.error("Contact form is not configured: EMAIL_USER/EMAIL_PASS missing.");
+    return res.status(503).json({ status: "Error", message: "Contact form is temporarily unavailable." });
+  }
 
   const transporter = nodemailer.createTransport({
     service: 'gmail',
@@ -28,7 +44,8 @@ app.post('/api/contact', async (req, res) => {
   });
 
   const mailOptions = {
-    from: email,
+    from: process.env.EMAIL_USER,
+    replyTo: email,
     to: process.env.EMAIL_USER,
     subject: `Portfolio: ${subject}`,
     text: `From: ${name} <${email}>\n\nMessage:\n${message}`,
@@ -40,7 +57,7 @@ app.post('/api/contact', async (req, res) => {
     res.status(200).json({ status: "Success" });
   } catch (error) {
     console.error("❌ Mail Error:", error);
-    res.status(500).json({ status: "Error", message: error.message });
+    res.status(500).json({ status: "Error", message: "Failed to send message." });
   }
 });
 

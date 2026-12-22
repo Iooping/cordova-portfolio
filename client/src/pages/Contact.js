@@ -17,8 +17,17 @@ export default function Contact() {
     };
 
     try {
-      // 1. Define the dynamic URL (Uses Vercel env variable or localhost)
-      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      // Create React App env vars must start with REACT_APP_.
+      // Set REACT_APP_API_URL in Vercel to the deployed contact-server URL.
+      // Localhost is only a sensible fallback during local development.
+      const API_URL =
+        process.env.REACT_APP_API_URL ||
+        (process.env.NODE_ENV === 'development' ? 'http://localhost:5000' : '');
+
+      if (!API_URL) {
+        setStatus('error');
+        return;
+      }
 
       // 2. Corrected Fetch call
       const response = await fetch(`${API_URL}/api/contact`, {
@@ -72,11 +81,11 @@ export default function Contact() {
           className="glass p-8 md:p-10 rounded-[2.5rem] border-white/10 shadow-2xl space-y-5"
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <input name="name" type="text" placeholder="Designation / Name" required className="w-full bg-[#050505]/80 border border-white/10 p-5 rounded-2xl focus:border-[#d4af37] outline-none transition-all text-sm font-mono text-white" />
-            <input name="email" type="email" placeholder="Return Address (Email)" required className="w-full bg-[#050505]/80 border border-white/10 p-5 rounded-2xl focus:border-[#d4af37] outline-none transition-all text-sm font-mono text-white" />
+            <input name="name" type="text" aria-label="Your name" placeholder="Designation / Name" required className="w-full bg-[#050505]/80 border border-white/10 p-5 rounded-2xl focus:border-[#d4af37] outline-none transition-all text-sm font-mono text-white" />
+            <input name="email" type="email" aria-label="Your email" placeholder="Return Address (Email)" required className="w-full bg-[#050505]/80 border border-white/10 p-5 rounded-2xl focus:border-[#d4af37] outline-none transition-all text-sm font-mono text-white" />
           </div>
-          <input name="subject" type="text" placeholder="Transmission Subject" required className="w-full bg-[#050505]/80 border border-white/10 p-5 rounded-2xl focus:border-[#d4af37] outline-none transition-all text-sm font-mono text-white" />
-          <textarea name="message" rows="6" placeholder="Initialize message sequence here..." required className="w-full bg-[#050505]/80 border border-white/10 p-5 rounded-2xl focus:border-[#d4af37] outline-none transition-all text-sm font-mono text-white resize-none"></textarea>
+          <input name="subject" type="text" aria-label="Subject" placeholder="Transmission Subject" required className="w-full bg-[#050505]/80 border border-white/10 p-5 rounded-2xl focus:border-[#d4af37] outline-none transition-all text-sm font-mono text-white" />
+          <textarea name="message" rows="6" aria-label="Message" placeholder="Initialize message sequence here..." required className="w-full bg-[#050505]/80 border border-white/10 p-5 rounded-2xl focus:border-[#d4af37] outline-none transition-all text-sm font-mono text-white resize-none"></textarea>
 
           <button 
             type="submit" 
@@ -90,8 +99,15 @@ export default function Contact() {
             {status === 'idle' && <><Send size={18} /> Transmit Signal</>}
             {status === 'sending' && <span className="animate-pulse">Broadcasting...</span>}
             {status === 'success' && <><CheckCircle size={18} /> Signal Delivered</>}
-            {status === 'error' && <><AlertCircle size={18} /> Connection Failed</>}
+            {status === 'error' && <><AlertCircle size={18} /> Connection Failed — Try Again</>}
           </button>
+
+          {status === 'error' && (
+            <p role="status" className="text-center text-xs font-mono text-gray-400">
+              Your message could not be sent right now. You can also reach me through
+              LinkedIn or GitHub below.
+            </p>
+          )}
         </motion.form>
 
         {/* Action Buttons (Socials & Resume) */}
@@ -99,7 +115,7 @@ export default function Contact() {
           initial={{ opacity: 0, y: 10 }} 
           animate={{ opacity: 1, y: 0 }} 
           transition={{ duration: 0.5 }}
-          className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 mt-12"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 mt-12"
         >
           {/* LinkedIn */}
           <a href="https://www.linkedin.com/in/joshua-cordova-445442247" target="_blank" rel="noopener noreferrer" 
@@ -108,6 +124,13 @@ export default function Contact() {
             LinkedIn
           </a>
           
+          {/* GitHub */}
+          <a href="https://github.com/Iooping" target="_blank" rel="noopener noreferrer"
+            className="glass flex items-center justify-center gap-3 px-6 py-5 rounded-2xl text-xs font-bold uppercase tracking-widest text-gray-300 hover:text-[#d4af37] hover:border-[#d4af37]/30 hover:bg-[#d4af37]/5 transition-all shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+            GitHub
+          </a>
+
           {/* Instagram */}
           <a href="https://www.instagram.com/orins.juice/" target="_blank" rel="noopener noreferrer" 
             className="glass flex items-center justify-center gap-3 px-6 py-5 rounded-2xl text-xs font-bold uppercase tracking-widest text-gray-300 hover:text-[#d4af37] hover:border-[#d4af37]/30 hover:bg-[#d4af37]/5 transition-all shadow-lg">
