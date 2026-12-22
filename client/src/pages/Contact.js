@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, CheckCircle, FileText, Factory, Cpu, Languages, MapPin } from 'lucide-react';
+import { Send, CheckCircle, AlertCircle, FileText, Factory, Cpu, Languages, MapPin } from 'lucide-react';
 import { AmbientBackground, PageHeader } from '../components/PageChrome';
 
 export default function Contact() {
