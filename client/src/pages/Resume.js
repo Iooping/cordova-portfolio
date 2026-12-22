@@ -88,11 +88,19 @@ const sections = [
     title: 'Selected Projects',
     items: [
       {
-        role: 'Die-to-Package & Die-to-Die Interconnects — Electronic Packaging Term Report (T03A04E)',
-        org: 'Cheng Shiu University — Kaohsiung, Taiwan',
+        role: 'File Assistant & Study Buddy — Personal Windows Software',
+        org: 'Open source — github.com/Iooping/FileAssistant · github.com/Iooping/StudyBuddy',
         date: 'Dec 2026',
         bullets: [
-          'Evolution from gold wire bonding through C4 flip-chip and micro-bumps/TSVs to bumpless Cu–Cu hybrid bonding; 17-slide, 15-minute presentation with peer-reviewed ECTC/IEDM references.',
+          'File Assistant: smart file sorting, storage analytics, and external-drive support. Study Buddy: notes with AI flashcards/quizzes, PDF export, Mandarin practice tools, and free offline lecture transcription (faster-whisper). Python/CustomTkinter, shipped as Windows apps.',
+        ],
+      },
+      {
+        role: 'Pedestrian Lane with Dynamic Line-by-Line Illumination — Capstone Thesis',
+        org: 'CHMSU — defended May 2026',
+        date: '2025 – 2026',
+        bullets: [
+          'Night-time pedestrian safety system: Raspberry Pi 4, NoIR night-vision imaging, custom YOLO11n detection, and line-by-line LED illumination that follows the pedestrian.',
         ],
       },
       {
