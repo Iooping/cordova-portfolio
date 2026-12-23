@@ -140,14 +140,27 @@ const threads = [
   },
 ];
 
+function SectionHeader({ eyebrow, title, text }) {
+  return (
+    <div className="mb-10 md:mb-12">
+      <div className="flex items-center gap-4">
+        <span className="font-mono text-xs font-black uppercase tracking-[0.35em] text-[#d4af37]">{eyebrow}</span>
+        <span className="h-px flex-1 bg-gradient-to-r from-[#d4af37]/50 via-white/15 to-transparent" />
+      </div>
+      <h2 className="mt-4 text-3xl font-black tracking-tight text-white md:text-4xl">{title}</h2>
+      {text ? <p className="mt-3 max-w-2xl leading-relaxed text-gray-400">{text}</p> : null}
+    </div>
+  );
+}
+
 export default function Experience() {
   return (
-    <div className="relative overflow-hidden py-4 md:py-6">
+    <div className="relative overflow-hidden py-8 md:py-12">
       <AmbientBackground />
 
       <div className="relative z-10 mx-auto max-w-7xl px-1 md:px-2">
         {/* Header */}
-        <motion.div {...fadeUp} transition={{ duration: 0.55 }} className="mb-8">
+        <motion.div {...fadeUp} transition={{ duration: 0.55 }} className="mb-14 md:mb-16">
           <div className="mb-3 flex items-center gap-3">
             <Sparkles size={16} className="text-[#d4af37]" />
             <span className="animate-pulse-ring rounded-full bg-[#d4af37] px-3 py-1 font-mono text-[10px] font-black uppercase tracking-widest text-black">Chapter 03</span>
@@ -172,7 +185,7 @@ export default function Experience() {
         <motion.section
           {...fadeUp}
           transition={{ duration: 0.55, delay: 0.08 }}
-          className="relative mb-6 overflow-hidden rounded-[2rem] border border-[#d4af37]/30 bg-gradient-to-br from-[#1a1405] via-[#0d0d0d] to-[#071120] p-7 md:p-9"
+          className="relative mb-10 overflow-hidden rounded-[2rem] border border-[#d4af37]/30 bg-gradient-to-br from-[#1a1405] via-[#0d0d0d] to-[#071120] p-8 md:p-12"
         >
           <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#d4af37]/15 blur-3xl" />
           <div className="relative grid grid-cols-1 gap-7 lg:grid-cols-12">
@@ -237,7 +250,7 @@ export default function Experience() {
         <motion.section
           {...fadeUp}
           transition={{ duration: 0.55, delay: 0.14 }}
-          className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4"
+          className="mb-24 grid grid-cols-2 gap-5 md:gap-6 lg:grid-cols-4"
           aria-label="Experience highlights"
         >
           {stats.map((stat) => (
@@ -254,25 +267,23 @@ export default function Experience() {
           ))}
         </motion.section>
 
-        {/* Timeline + sidebar */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* Professional experience */}
+        <section aria-label="Professional experience" className="mb-24 md:mb-28">
+          <SectionHeader eyebrow="03A · Professional" title="Professional experience" text="The work itself — five years of operations, analytics, marketing systems, and engineering leadership." />
           <motion.section
             {...fadeUp}
             transition={{ duration: 0.55, delay: 0.18 }}
-            className="lg:col-span-7"
+            className="mx-auto max-w-4xl"
           >
-            <h2 className="mb-5 font-mono text-sm uppercase tracking-[0.25em] text-gray-400">
-              Work history
-            </h2>
             <div className="relative">
               <div className="absolute bottom-4 left-[27px] top-4 w-[2px] bg-gradient-to-b from-[#d4af37] via-white/15 to-transparent" />
-              <div className="flex flex-col gap-5">
+              <div className="flex flex-col gap-8">
                 {experiences.map((exp) => (
                   <article key={exp.role} className="group relative flex gap-5 md:gap-7">
                     <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-white/10 bg-[#0a0a0a] transition-all duration-500 group-hover:border-[#d4af37] group-hover:shadow-[0_0_20px_rgba(212,175,55,0.3)]">
                       {exp.icon}
                     </div>
-                    <div className="glass relative flex-1 overflow-hidden rounded-[1.75rem] border-white/10 p-6 transition-all duration-500 group-hover:-translate-y-1 group-hover:border-[#d4af37]/30 md:p-7">
+                    <div className="glass relative flex-1 overflow-hidden rounded-[1.75rem] border-white/10 p-7 transition-all duration-500 group-hover:-translate-y-1 group-hover:border-[#d4af37]/30 md:p-9">
                       <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/5 blur-3xl transition-colors duration-500 group-hover:bg-[#d4af37]/10" />
                       <div className="relative">
                         <div className="flex flex-wrap items-start justify-between gap-2">
@@ -319,19 +330,23 @@ export default function Experience() {
               </div>
             </div>
           </motion.section>
+        </section>
 
-          <div className="flex flex-col gap-6 lg:col-span-5">
+        {/* Education & credentials — distinct band */}
+        <section aria-label="Education and credentials" className="relative mb-24 overflow-hidden rounded-[2.5rem] border border-blue-400/25 bg-gradient-to-br from-[#071120] via-[#0a0f1a] to-[#0d0d0d] p-8 md:mb-28 md:p-12">
+          <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />
+          <div className="relative">
+          <SectionHeader eyebrow="03B · Education" title="Education & credentials" text="Degrees and certifications — kept separate from the work history so each story breathes." />
             <motion.section
               {...fadeUp}
               transition={{ duration: 0.55, delay: 0.22 }}
-              className="glass rounded-[2rem] border-white/10 p-7 md:p-8"
             >
-              <h2 className="mb-6 flex items-center gap-3 text-xl font-black text-white">
+              <h2 className="sr-only">
                 <GraduationCap size={20} className="text-[#d4af37]" /> Education & credentials
               </h2>
-              <div className="space-y-6">
+              <div className="grid gap-6 md:grid-cols-2 md:gap-8">
                 {education.map((item) => (
-                  <div key={item.title} className="border-b border-white/5 pb-6 last:border-0 last:pb-0">
+                  <div key={item.title} className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition-all duration-300 hover:border-blue-400/35 md:p-7">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <h3 className="font-black leading-snug text-white">{item.title}</h3>
                       <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-widest text-[#d4af37]">
@@ -356,12 +371,14 @@ export default function Experience() {
                 ))}
               </div>
             </motion.section>
+          </div>
+        </section>
 
-
+        <div className="mb-24 grid grid-cols-1 gap-8 md:mb-28 lg:grid-cols-2">
             <motion.section
               {...fadeUp}
               transition={{ duration: 0.55, delay: 0.26 }}
-              className="relative overflow-hidden rounded-[2rem] border border-blue-400/20 bg-gradient-to-br from-[#071120] via-[#0a0a0a] to-[#141005] p-7 md:p-8"
+              className="relative overflow-hidden rounded-[2rem] border border-blue-400/20 bg-gradient-to-br from-[#071120] via-[#0a0a0a] to-[#141005] p-8 md:p-10"
             >
               <h2 className="mb-2 text-xl font-black text-white">Threads through it all</h2>
               <p className="mb-6 text-sm leading-relaxed text-gray-400">
@@ -384,7 +401,7 @@ export default function Experience() {
             <motion.section
               {...fadeUp}
               transition={{ duration: 0.55, delay: 0.3 }}
-              className="glass rounded-[2rem] border-white/10 p-7 md:p-8"
+              className="glass rounded-[2rem] border-white/10 p-8 md:p-10"
             >
               <h2 className="mb-3 text-xl font-black text-white">Want the proof?</h2>
               <p className="text-sm leading-relaxed text-gray-400">
@@ -406,20 +423,20 @@ export default function Experience() {
                 </Link>
               </div>
             </motion.section>
-          </div>
         </div>
+
+        {/* Commendations */}
+        <section aria-label="Commendations and recognition" className="mb-20 md:mb-24">
+          <SectionHeader eyebrow="03C · Recognition" title="Commendations & recognition" text="Kind words from the people I’ve worked for — and the awards that came with them." />
             <motion.section
               {...fadeUp}
               transition={{ duration: 0.55, delay: 0.24 }}
-              className="glass mt-6 rounded-[2rem] border-white/10 p-7 md:p-8"
+              className="glass rounded-[2rem] border-white/10 p-8 md:p-10"
             >
-              <h2 className="mb-2 flex items-center gap-3 text-xl font-black text-white">
+              <h2 className="sr-only">
                 <Sparkles size={20} className="text-[#d4af37]" /> Commendations &amp; recognition
               </h2>
-              <p className="mb-6 text-sm leading-relaxed text-gray-400">
-                Kind words from the people I’ve worked for — and the awards that came with them.
-              </p>
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid gap-6 md:grid-cols-2">
                 {[
                   {
                     quote: 'I do love your talent Joshua… GREAT JOB!',
@@ -447,7 +464,7 @@ export default function Experience() {
                 ].map((item) => (
                   <figure
                     key={item.quote}
-                    className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-all duration-300 hover:border-[#d4af37]/35"
+                    className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition-all duration-300 hover:border-[#d4af37]/35 md:p-7"
                   >
                     <blockquote className="text-sm italic leading-relaxed text-gray-200">
                       “{item.quote}”
@@ -472,6 +489,7 @@ export default function Experience() {
                 )}
               </div>
             </motion.section>
+        </section>
         <NextChapter chapter="04 · Projects" title="See what I built along the way" text="Seven shipped projects — offline Mandarin translator, ESP32 security, YOLO pedestrian safety, and more." to="/projects" cta="Continue to Projects" />
       </div>
     </div>
