@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Download, Printer, Sparkles } from 'lucide-react';
+import { Download, Lock, Sparkles } from 'lucide-react';
 
 const sections = [
   {
@@ -134,6 +134,7 @@ const skills = [
 
 export default function Resume() {
   const [showForm, setShowForm] = useState(false);
+  const [unlocked, setUnlocked] = useState(false);
   const [status, setStatus] = useState('');
   const [form, setForm] = useState({
     firstName: '',
@@ -181,6 +182,7 @@ export default function Resume() {
       // Download still proceeds; details may not have been recorded.
     }
     setStatus('Thank you — your download is starting.');
+    setUnlocked(true);
     downloadPdf();
   };
 
@@ -224,12 +226,6 @@ export default function Resume() {
               className="flex items-center gap-2 rounded-xl bg-[#d4af37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-black shadow-lg shadow-[#d4af37]/20 transition-all hover:bg-white"
             >
               <Download size={15} /> Download PDF
-            </button>
-            <button
-              onClick={() => window.print()}
-              className="glass flex items-center gap-2 rounded-xl border-white/15 px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-gray-200 transition-all hover:border-[#d4af37]/40 hover:text-[#f3cf7a]"
-            >
-              <Printer size={15} /> Print
             </button>
           </div>
         </motion.div>
