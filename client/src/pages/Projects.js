@@ -55,6 +55,8 @@ export default function Projects() {
       ],
       features: ["Auto Arm/Disarm", "PIR Motion Detection", "Buzzer + LED Alarm"],
       tech: ["ESP32-CAM", "Reed Switch", "PIR Sensor", "C++"],
+      github: "https://github.com/Iooping/SmartHome-Security-ESP32CAM",
+      showSource: true,
       showDeploy: false,
       showSource: false
     },
