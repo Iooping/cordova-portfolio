@@ -46,15 +46,15 @@ export default function Projects() {
       title: "ESP32-CAM Security Protocol",
       category: "AIoT / Hardware",
       icon: <Shield className="text-[#d4af37]" size={28} />,
-      status: "Active Deployment",
-      description: "Engineered a presence-based monitoring matrix utilizing ESP32-CAM and magnetic reed switches.",
+      status: "Completed — Presented Jan 2026",
+      description: "Smart home security with ESP32-CAM, reed switch, and PIR motion sensing — auto-arms when the door closes, alarms on intrusion.",
       extendedDetails: [
         "The core objective of this system was to implement security monitoring without compromising privacy. By utilizing a frame-differencing algorithm directly on the ESP32 microcontroller, the system detects motion mathematically without saving or transmitting raw image data.",
-        "Integrated with magnetic reed switches, the system establishes a multi-layered logic gate: the camera processing only activates when the physical door state changes. This significantly reduces power consumption and thermal load on the ESP32-CAM module.",
-        "Alerts are routed through physical GPIO triggers (buzzers/LEDs) for immediate localized feedback, making it a robust, standalone edge-computing solution."
+        "Three input sensors work together: a reed switch detects door state to automatically arm/disarm the system, a PIR sensor detects motion while armed, and the ESP32-CAM monitors ambient light for low-light accuracy.",
+        "On intrusion, three outputs respond: buzzer alarm, red LED visual alert, and ESP32-CAM surveillance capture. Finished and presented as a 4th-year group project in January 2026, with demo video and presentation deck."
       ],
-      features: ["GPIO Alert Logic", "Frame-Differencing", "Automated Night Protocol"],
-      tech: ["ESP32-CAM", "C++", "Sensors", "IoT"],
+      features: ["Auto Arm/Disarm", "PIR Motion Detection", "Buzzer + LED Alarm"],
+      tech: ["ESP32-CAM", "Reed Switch", "PIR Sensor", "C++"],
       showDeploy: false,
       showSource: false
     },
