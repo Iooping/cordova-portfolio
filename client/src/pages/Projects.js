@@ -82,16 +82,17 @@ export default function Projects() {
       title: "Dynamic Pedestrian Matrix",
       category: "Engineering Research",
       icon: <Zap className="text-green-400" size={28} />,
-      status: "Prototyping Phase",
-      description: "Developing a dynamic line-by-line illumination system targeted at night-time pedestrian safety.",
+      status: "Capstone — Defended May 2026",
+      description: "Dynamic line-by-line illumination for night-time pedestrian safety — Raspberry Pi 4, NoIR night vision, custom YOLO11n detection (best mAP@0.5: 0.983).",
       extendedDetails: [
         "This capstone engineering project focuses on reducing low-light accident probabilities through reactive hardware. The system utilizes a grid of sensors to detect pedestrian presence and movement vectors.",
-        "Upon detection, an Arduino-based logic controller sequences power to dynamic ground-level illumination arrays. Instead of static lighting, the system illuminates line-by-line, creating a highly visible, active warning zone for approaching vehicles.",
-        "Current development involves stress-testing the power distribution relays and optimizing the sensor array for varied weather conditions."
+        "A Raspberry Pi 4 with a NoIR camera runs a custom-trained YOLO11n model to detect pedestrians at night, then sequences dynamic ground-level illumination line-by-line — creating a highly visible, active warning zone for approaching vehicles instead of static lighting.",
+        "Defended at CHMSU in May 2026. Training results, analysis scripts, and documentation are on GitHub."
       ],
-      features: ["Dynamic Illumination", "Sensor Integration", "Hardware Design"],
-      tech: ["Arduino", "Power Systems", "C++", "Relays"],
-      showSource: false
+      features: ["Dynamic Illumination", "YOLO11n Detection", "Night Vision"],
+      tech: ["Raspberry Pi 4", "YOLO11n", "Python", "NoIR Camera"],
+      github: "https://github.com/Iooping/FollowMeLight-Thesis",
+      showSource: true
     },
     {
      id: "SYS-05",
