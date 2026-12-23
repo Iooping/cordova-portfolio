@@ -347,7 +347,7 @@ export default function Resume() {
             <p className="mt-3 text-[15px] leading-relaxed">
               TOEIC Listening &amp; Reading — 935, ETS (Mar 2026) · Workforce Manager Certificate — Top 5% Performer, Pro5.ai (Sep 2024) · Google
               Professional Certificates: UX Design, IT Support, Business Intelligence,
-              Cybersecurity (2025) · EF SET English C1 Advanced, 70/100 (Aug 2025) · Cisco
+              Cybersecurity, AI Essentials (2024–2025) · Agile Project Management, HP LIFE (Mar 2025) · Advanced Commands in Linux (May 2025) · EF SET English C1 Advanced, 70/100 (Aug 2025) · Cisco
               Networking Basics (Aug 2025) · MATLAB Data Analysis, MathWorks (Nov 2024)
             </p>
             <p className="mt-2 text-[15px] leading-relaxed text-gray-600">

@@ -108,14 +108,14 @@ const education = [
     title: 'BS Computer Engineering',
     entity: 'Carlos Hilado Memorial State University',
     date: '2022 – 2026',
-    text: 'Capstone: “Pedestrian Lane with Dynamic Line-by-Line Illumination for Night-Time Safety” — Raspberry Pi 4, NoIR night vision, and a custom YOLO11n detection model, defended May 2026.',
+    text: 'Capstone: “Pedestrian Lane with Dynamic Line-by-Line Illumination for Night-Time Safety” — Raspberry Pi 4, NoIR night vision, and a custom YOLO11n detection model, defended May 2026. ICpEP School Edition Business Manager, AY 2025–2026.',
     tags: ['Embedded Systems', 'Computer Vision', 'AIoT'],
   },
   {
     title: 'Google Professional Certificates',
     entity: 'Google',
     date: 'Completed',
-    text: 'UX Design, Cybersecurity, IT Support, and Business Intelligence — plus TOEIC Listening & Reading 935 (ETS, Mar 2026), EF SET English C1 Advanced, Cisco Networking Basics, MATLAB Data Analysis, LinkedIn Learning project-management certificates, and Top 5% Performer recognition as a Workforce Manager via Pro5.ai. GDG Bacolod: DevFest 2023–2025, Build with AI 2025–2026, I/O Extended 2025.',
+    text: 'UX Design, Cybersecurity, IT Support, Business Intelligence, and AI Essentials — plus Agile Project Management (HP LIFE), Advanced Commands in Linux, TOEIC Listening & Reading 935 (ETS, Mar 2026), EF SET English C1 Advanced, Cisco Networking Basics, MATLAB Data Analysis, LinkedIn Learning project-management certificates, and Top 5% Performer recognition as a Workforce Manager via Pro5.ai. GDG Bacolod: DevFest 2023–2025, Build with AI 2025–2026, I/O Extended 2025.',
     tags: ['UX Design', 'Cybersecurity', 'IT Support', 'Business Intelligence'],
   },
 ];
