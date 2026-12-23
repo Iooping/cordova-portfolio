@@ -2,60 +2,64 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Minimalist direction (Josh, 2026-12-24): cream, ink, one deep-blue accent.
-   Serif display type, small-caps labels, hairlines, whitespace. */
-
-@layer base {
-  html { scroll-behavior: smooth; }
-  body {
-    @apply bg-[#FAF7F2] text-[#1C1A17] antialiased;
-    margin: 0;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  }
-  h1, h2, h3 {
-    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-  ::selection { background: rgba(36,64,124,.16); }
-  ::-webkit-scrollbar { width: 10px; }
-  ::-webkit-scrollbar-track { background: #FAF7F2; }
-  ::-webkit-scrollbar-thumb { background: #D8CFBC; border-radius: 8px; }
+/* ============================================================
+   FROM SCRATCH — Editorial Minimal (2026-12-24)
+   Cream paper, ink, one deep blue. Serif display, small-caps
+   labels, hairline rules, numbered index rows. No cards, no
+   glow, no gradients. Layout is a magazine, not a dashboard.
+   ============================================================ */
+:root{
+  --paper:#FAF7F2; --ink:#1C1A17; --ink2:#45413A; --muted:#6B6459;
+  --line:#DDD3BF; --line-soft:#E7DFCE; --blue:#24407C; --sand:#F1EADD;
 }
-
-@layer components {
-  .glass {
-    background: #FFFFFF;
-    border: 1px solid #E3DCCE;
-    box-shadow: 0 1px 3px rgba(28,26,23,.04);
-  }
-  .gold-glow { text-shadow: none; }
-  .gradient-border { border: 1px solid #E3DCCE; }
-  .circuit-bg { background-image: none; }
-  .shine { position: relative; }
+@layer base{
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.6}
+  h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.01em}
+  ::selection{background:rgba(36,64,124,.18)}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 }
-
-.hero-giant {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(3.4rem, 10vw, 8.5rem);
-  line-height: 1.02;
-  letter-spacing: -0.015em;
-  font-weight: 500;
+@layer components{
+  .wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+  @media(min-width:768px){.wrap{padding:0 2.5rem}}
+  .kicker{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--blue);font-weight:600}
+  .kicker-ink{color:var(--muted)}
+  .rule{border:0;border-top:1px solid var(--line)}
+  .rule-thick{border:0;border-top:3px solid var(--ink)}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;
+    padding:.28rem .8rem;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--ink);color:var(--paper);
+    padding:.8rem 1.6rem;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;
+    text-decoration:none;border:1px solid var(--ink);transition:background .25s,color .25s}
+  .btn:hover{background:var(--blue);border-color:var(--blue)}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+  .textlink{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+  /* numbered index rows */
+  .index-row{display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;width:100%;text-align:left;
+    padding:1.6rem 0;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;
+    cursor:pointer;transition:background .25s,padding-left .25s}
+  @media(min-width:768px){.index-row{grid-template-columns:5rem 1fr 13rem;gap:2rem;padding:2rem 0}}
+  .index-row:hover{background:#fff;padding-left:.75rem}
+  .index-num{font-family:Georgia,serif;font-size:1rem;color:var(--muted);padding-top:.35rem}
+  .index-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.12}
+  /* legacy class names still used by gated Resume — flatten them */
+  .glass{background:#fff;border:1px solid var(--line-soft);box-shadow:none}
+  .gold-glow,.nav-active-glow{text-shadow:none;box-shadow:none}
+  .gradient-border{border:1px solid var(--line)}
+  .circuit-bg{background-image:none}
+  .shine{position:relative}
+  .hero-giant{font-family:'Playfair Display',Georgia,serif;font-size:clamp(3.2rem,10vw,8rem);line-height:.98;font-weight:500}
+  .hero-giant-zh{font-size:clamp(2.2rem,6vw,4.5rem);line-height:1.1}
+  .pill-nav{background:var(--paper);box-shadow:none}
+  .worlds-slider{touch-action:pan-y}
 }
-.hero-giant-zh {
-  font-size: clamp(2.6rem, 7vw, 5.5rem);
-  line-height: 1.05;
-  letter-spacing: .06em;
-  font-weight: 500;
-}
-.pill-nav {
-  background: rgba(250,247,242,.92);
-  box-shadow: 0 1px 0 #E3DCCE, 0 10px 30px rgba(28,26,23,.06);
-}
-.nav-active-glow { box-shadow: none; }
-.worlds-slider { touch-action: pan-y; }
-.worlds-slider:focus-visible { outline: 2px solid #24407C; outline-offset: 3px; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+.fade-up{animation:fadeUp .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fade-up{animation:none}
+  *{transition:none!important}
 }

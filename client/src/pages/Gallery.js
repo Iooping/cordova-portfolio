@@ -1,239 +1,109 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, Calendar, Tag, X, ArrowUpRight, Image as ImageIcon } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
 import { galleryCategories, galleryEntries } from '../data/galleryData';
-import { AmbientBackground, PageHeader, StatRow, NextChapter } from '../components/PageChrome';
+import { PageHeader, StatRow, NextChapter } from '../components/PageChrome';
 
-function GalleryImage({ src, alt, className }) {
-  const [hasError, setHasError] = useState(false);
-
-  if (hasError || !src) {
+function Cover({ entry, className }) {
+  const [err, setErr] = useState(false);
+  if (err || !entry.coverImage) {
     return (
-      <div
-        role="img"
-        aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#F3EEE5] via-[#F7F3EC] to-[#F3EEE5] border-b border-[#E3DCCE] text-gray-600 ${className}`}
-      >
-        <ImageIcon size={32} className="text-[#24407C]/50 mb-2" />
-        <span className="text-[10px] font-mono uppercase tracking-widest text-[#6B6459]">
-          Field Log
-        </span>
+      <div role="img" aria-label={entry.title}
+        className={`flex items-center justify-center bg-[#F1EADD] text-[.65rem] uppercase tracking-[.3em] text-[#6B6459] ${className}`}>
+        Field Log
       </div>
     );
   }
-
-  return (
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      onError={() => setHasError(true)}
-      className={className}
-    />
-  );
+  return <img src={entry.coverImage} alt={entry.title} loading="lazy" decoding="async"
+    onError={() => setErr(true)} className={className} />;
 }
 
 export default function Gallery() {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [selectedEntry, setSelectedEntry] = useState(null);
-
-  const filteredEntries =
-    activeCategory === "All"
-      ? galleryEntries
-      : galleryEntries.filter((entry) => entry.category === activeCategory);
+  const [cat, setCat] = useState('All');
+  const [selected, setSelected] = useState(null);
+  const entries = cat === 'All' ? galleryEntries : galleryEntries.filter((e) => e.category === cat);
 
   useEffect(() => {
-    document.body.style.overflow = selectedEntry ? 'hidden' : 'unset';
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [selectedEntry]);
+    document.body.style.overflow = selected ? 'hidden' : 'unset';
+    const onKey = (e) => { if (e.key === 'Escape') setSelected(null); };
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = 'unset'; window.removeEventListener('keydown', onKey); };
+  }, [selected]);
 
   return (
-    <div className="relative overflow-hidden py-4 md:py-6">
-      <AmbientBackground />
+    <div>
+      <PageHeader chapter="05" eyebrow="Gallery · 相簿" title="Journey" accent="field logs"
+        chips={['Career & Awards', 'Events & Seminars', 'Academic & R&D', 'Travels']}>
+        Milestones across engineering, community, career, and travels — from Bacolod community
+        events to relocating to Taiwan. Open any entry to read the full story.
+      </PageHeader>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-1 md:px-2">
-        <PageHeader
-          chapter="Chapter 05"
-          eyebrow="Gallery // 相簿"
-          title="Journey"
-          accent="field logs"
-          chips={['Career & Awards', 'Events & Seminars', 'Academic & R&D', 'Travels']}
-        >
-          Milestones across engineering, community, career, and travels — from Bacolod
-          community events to relocating to Taiwan. Open any card to read the full story.
-        </PageHeader>
+      <StatRow stats={[
+        { value: '8', label: 'Field logs', detail: 'Stories behind the milestones' },
+        { value: '2', label: 'Countries', detail: 'Philippines → Taiwan' },
+        { value: '2025–26', label: 'Seasons covered', detail: 'DevFest to INTENSE relocation' },
+        { value: '4', label: 'Categories', detail: 'Career, events, research, travels' },
+      ]} />
 
-        <StatRow
-          stats={[
-            { value: '8', label: 'Field logs', detail: 'Stories behind the milestones' },
-            { value: '2', label: 'Countries', detail: 'Philippines → Taiwan' },
-            { value: '2025–26', label: 'Seasons covered', detail: 'DevFest to INTENSE relocation' },
-            { value: '4', label: 'Categories', detail: 'Career, events, research, travels' },
-          ]}
-        />
-
-        {/* Category Filter Tabs */}
-        <div className="mb-7 flex flex-wrap gap-3">
-          {galleryCategories.map((category) => {
-            const isActive = activeCategory === category;
-            return (
-              <button
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                className={`px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-widest transition-all duration-300 border ${
-                  isActive
-                    ? 'bg-[#24407C] text-[#FAF7F2] font-semibold border-[#24407C] shadow-lg shadow-[#1C1A17]/10'
-                    : 'glass text-[#6B6459] border-[#E3DCCE] hover:border-[#24407C]/40 hover:text-[#1C1A17]'
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Gallery Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <AnimatePresence mode="popLayout">
-            {filteredEntries.map((entry) => (
-              <motion.article
-                layout
-                key={entry.id}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35 }}
-                onClick={() => setSelectedEntry(entry)}
-                className="glass group rounded-[2rem] border-[#E3DCCE] hover:border-[#24407C]/40 transition-all duration-500 hover:-translate-y-2 hover:shadow-sm flex flex-col overflow-hidden cursor-pointer"
-              >
-                {/* Cover Photo */}
-                <div className="relative h-56 w-full overflow-hidden bg-[#FAF7F2]">
-                  <GalleryImage
-                    src={entry.coverImage}
-                    alt={entry.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF] via-transparent to-transparent opacity-80" />
-
-                  {/* Category Pill */}
-                  <span className="absolute top-4 left-4 text-[10px] font-mono uppercase tracking-widest bg-[#FAF7F2]/80 backdrop-blur-md text-[#24407C] px-3 py-1.5 rounded-full border border-[#24407C]/30">
-                    {entry.category}
-                  </span>
-                </div>
-
-                {/* Card Body */}
-                <div className="p-7 flex flex-col flex-grow">
-                  <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono text-[#6B6459] mb-3">
-                    <span className="flex items-center gap-1.5">
-                      <Calendar size={12} className="text-[#24407C]" />
-                      {entry.date}
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <MapPin size={12} className="text-[#24407C]" />
-                      {entry.location}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl font-semibold text-[#1C1A17] group-hover:text-[#35579E] transition-colors leading-snug mb-3">
-                    {entry.title}
-                  </h3>
-
-                  <p className="text-[#6B6459] text-sm leading-relaxed mb-6 flex-grow">
-                    {entry.excerpt}
-                  </p>
-
-                  <div className="pt-4 border-t border-[#E3DCCE] flex items-center justify-between text-xs font-mono text-[#6B6459] group-hover:text-[#24407C] transition-colors">
-                    <span>Read Field Log</span>
-                    <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-        <NextChapter chapter="06 · Contact" title="Enjoyed the journey? Say kumusta" text="Semiconductor equipment, AIoT, automation, or life in Taiwan — my inbox is open." to="/contact" cta="Continue to Contact" />
+      <div className="mb-10 flex flex-wrap gap-x-7 gap-y-3 border-b border-[#DDD3BF] pb-4" role="group" aria-label="Filter by category">
+        {galleryCategories.map((c) => (
+          <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)}
+            className={`text-[.72rem] font-semibold uppercase tracking-[.22em] ${cat === c ? 'text-[#24407C] underline underline-offset-8' : 'text-[#6B6459] hover:text-[#1C1A17]'}`}>
+            {c}
+          </button>
+        ))}
       </div>
 
-      {/* Full Blog Entry Modal */}
-      <AnimatePresence>
-        {selectedEntry && (
-          <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 sm:p-6">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedEntry(null)}
-              className="absolute inset-0 bg-[#FAF7F2]/85 backdrop-blur-md cursor-pointer"
-            />
+      <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        {entries.map((e, i) => (
+          <article key={e.id}>
+            <button type="button" onClick={() => setSelected(e)} className="group block w-full text-left" aria-haspopup="dialog">
+              <Cover entry={e} className="aspect-[4/3] w-full object-cover" />
+              <p className="kicker kicker-ink mt-4">
+                {String(i + 1).padStart(2, '0')} · {e.category}
+              </p>
+              <h2 className="mt-1 text-2xl leading-snug group-hover:text-[#24407C]">{e.title}</h2>
+              <p className="mt-1 text-sm text-[#6B6459]">{e.date} · {e.location}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#45413A]">{e.excerpt}</p>
+            </button>
+          </article>
+        ))}
+      </div>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="glass relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-[2rem] border-[#E3DCCE] shadow-2xl shadow-[#1C1A17]/10"
-            >
-              {/* Close Button */}
-              <button
-                onClick={() => setSelectedEntry(null)}
-                className="absolute top-5 right-5 z-20 p-2.5 bg-[#FAF7F2]/70 hover:bg-[#24407C] text-[#1C1A17] hover:text-[#FAF7F2] rounded-full border border-[#E3DCCE] transition-colors"
-              >
-                <X size={20} />
-              </button>
+      <NextChapter chapter="06 · Contact" title="Let’s connect"
+        text="Semiconductor equipment, AIoT systems, automation, and life in Taiwan."
+        to="/contact" cta="Open contact" />
 
-              {/* Hero Image */}
-              <div className="relative h-64 sm:h-80 w-full bg-[#FAF7F2]">
-                <GalleryImage
-                  src={selectedEntry.coverImage}
-                  alt={selectedEntry.title}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF] via-[#F7F3EC]/20 to-transparent" />
+      {selected && (
+        <div className="fixed inset-0 z-[200] flex items-end justify-center bg-[#1C1A17]/60 sm:items-center sm:p-6"
+          onClick={() => setSelected(null)}>
+          <div role="dialog" aria-modal="true" aria-label={selected.title}
+            className="max-h-[92vh] w-full max-w-3xl overflow-y-auto bg-[#FAF7F2]"
+            onClick={(e) => e.stopPropagation()}>
+            <Cover entry={selected} className="aspect-[16/9] w-full object-cover" />
+            <div className="p-7 md:p-12">
+              <div className="flex items-start justify-between gap-6">
+                <div>
+                  <p className="kicker">{selected.id} · {selected.category}</p>
+                  <h2 className="mt-3 text-4xl leading-tight">{selected.title}</h2>
+                  <p className="mt-2 text-sm uppercase tracking-[.2em] text-[#6B6459]">
+                    {selected.date} · {selected.location}
+                  </p>
+                </div>
+                <button type="button" onClick={() => setSelected(null)} aria-label="Close entry"
+                  className="shrink-0 border border-[#DDD3BF] p-2 hover:bg-white"><X size={20} /></button>
               </div>
-
-              {/* Blog Content */}
-              <div className="p-8 md:p-10 -mt-12 relative z-10">
-                <div className="flex flex-wrap items-center gap-3 mb-4">
-                  <span className="text-[10px] font-mono uppercase tracking-widest bg-[#24407C]/15 text-[#24407C] px-3 py-1 rounded-full border border-[#24407C]/30">
-                    {selectedEntry.category}
-                  </span>
-                  <span className="text-xs font-mono text-[#6B6459] flex items-center gap-1.5">
-                    <Calendar size={13} className="text-[#24407C]" /> {selectedEntry.date}
-                  </span>
-                  <span className="text-xs font-mono text-[#6B6459] flex items-center gap-1.5">
-                    <MapPin size={13} className="text-[#24407C]" /> {selectedEntry.location}
-                  </span>
-                </div>
-
-                <h2 className="text-2xl md:text-4xl font-semibold text-[#1C1A17] mb-6 leading-tight">
-                  {selectedEntry.title}
-                </h2>
-
-                <div className="space-y-5 text-[#45413A] leading-relaxed text-sm md:text-base mb-8">
-                  {selectedEntry.story.map((paragraph, idx) => (
-                    <p key={idx}>{paragraph}</p>
-                  ))}
-                </div>
-
-                {/* Tags */}
-                <div className="pt-6 border-t border-[#E3DCCE] flex flex-wrap items-center gap-2">
-                  <Tag size={14} className="text-[#24407C] mr-1" />
-                  {selectedEntry.tags.map((tag, idx) => (
-                    <span
-                      key={idx}
-                      className="text-xs font-mono border border-[#E3DCCE] px-3 py-1 rounded-lg bg-[#FAF7F2]/60 text-[#6B6459]"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
+              <div className="mt-6 space-y-4 leading-relaxed text-[#45413A]">
+                {(Array.isArray(selected.story) ? selected.story : [selected.story]).map((p, i) => <p key={i}>{p}</p>)}
               </div>
-            </motion.div>
+              {selected.tags && (
+                <div className="mt-8 flex flex-wrap gap-2 border-t border-[#DDD3BF] pt-6">
+                  {selected.tags.map((t) => <span key={t} className="pill">{t}</span>)}
+                </div>
+              )}
+            </div>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,100 +1,8 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { AmbientBackground, NextChapter } from '../components/PageChrome';
-import {
-  ArrowRight,
-  BookOpen,
-  BrainCircuit,
-  Camera,
-  ChefHat,
-  Code2,
-  Cpu,
-  Database,
-  Factory,
-  GraduationCap,
-  Heart,
-  Languages,
-  MapPin,
-  Sparkles,
-  Trophy,
-  Workflow,
-} from 'lucide-react';
-
-const fadeUp = {
-  initial: { opacity: 0, y: 18 },
-  animate: { opacity: 1, y: 0 },
-};
-
-const chips = [
-  'INTENSE Scholar',
-  'Equipment Engineering',
-  'BS Computer Engineering',
-  'Mandarin Learner',
-];
-
-const stats = [
-  { value: '2', label: 'Countries, one journey', detail: 'Bacolod → Kaohsiung' },
-  { value: '5+', label: 'Years in operations', detail: 'Working since Grade 12' },
-  { value: '2,000+', label: 'People supported', detail: 'Real-time workforce analytics' },
-  { value: '10', label: 'Interns led', detail: 'Project Manager at iReply' },
-];
-
-const journey = [
-  {
-    period: 'Where it started',
-    title: 'Bacolod City, Philippines',
-    text: 'I started working in the BPO industry in Grade 12 and grew from Tier 1 Technical Support into real-time analytics, risk operations, and workforce management. That taught me how large systems behave when real people depend on them.',
-  },
-  {
-    period: 'Engineering foundation',
-    title: 'BS Computer Engineering — CHMSU',
-    text: 'At Carlos Hilado Memorial State University, I built the hardware and software side: embedded systems, AIoT prototypes, full-stack tools, and a capstone pedestrian-safety system using Raspberry Pi vision and dynamic illumination.',
-  },
-  {
-    period: 'February – April 2026',
-    title: 'Systems Engineering Internship — iReply',
-    text: 'I led a 10-member intern team as Project Manager, building a centralized digital signage and public-address controller that connects a React CMS, a Node.js/Firebase backend, and Raspberry Pi endpoints.',
-  },
-  {
-    period: 'September 2026 — now',
-    title: 'Kaohsiung, Taiwan — INTENSE Program',
-    text: 'As an INTENSE Program scholar backed by Taiwan’s Ministry of Education and ASE, I’m pursuing post-baccalaureate Equipment Engineering at Cheng Shiu University — now studying semiconductor processes at the microscopic level while learning Mandarin and building a life in Taiwan.',
-  },
-];
-
-const competencies = [
-  {
-    icon: <Factory size={20} />,
-    name: 'Semiconductor Processes',
-    desc: 'Photolithography, PVD/CVD thin films, plasma etching, ion implantation',
-  },
-  {
-    icon: <Cpu size={20} />,
-    name: 'Packaging & Equipment',
-    desc: 'Electronic packaging, interconnects, equipment engineering fundamentals',
-  },
-  {
-    icon: <Code2 size={20} />,
-    name: 'Embedded & AIoT',
-    desc: 'ESP32, Raspberry Pi, sensors, C++, edge hardware prototypes',
-  },
-  {
-    icon: <Workflow size={20} />,
-    name: 'Software & Automation',
-    desc: 'React, Node.js, Python, workflow architecture, SOPs, systems of record',
-  },
-  {
-    icon: <Database size={20} />,
-    name: 'Data & Operations',
-    desc: 'SQL, ETL, Looker, real-time reporting, workforce analytics',
-  },
-  {
-    icon: <BrainCircuit size={20} />,
-    name: 'AI Workflows',
-    desc: 'LangChain, Gemini API, RAG pipelines, agentic automation',
-  },
-];
+import { ArrowRight } from 'lucide-react';
+import { PageHeader, StatRow, SectionHead, NextChapter } from '../components/PageChrome';
+import { aboutJourney, competencies, humanSide } from '../data/content';
 
 const nowLearning = [
   'Semiconductor packaging & processing',
@@ -103,315 +11,118 @@ const nowLearning = [
   'How equipment, process, and people meet on the fab floor',
 ];
 
-const humanSide = [
-  {
-    icon: <Trophy size={18} />,
-    title: 'On the court',
-    text: 'Volleyball and badminton — my reset button after long study days.',
-  },
-  {
-    icon: <ChefHat size={18} />,
-    title: 'In the kitchen',
-    text: 'I invent recipes. Chicken Inasal and Sinigang from home; 水餃 and 牛肉麵 in Taiwan.',
-  },
-  {
-    icon: <Camera size={18} />,
-    title: 'Under the sky',
-    text: 'Mountains, beaches, unfamiliar cities — and astrophotography when the night is clear.',
-  },
-  {
-    icon: <Heart size={18} />,
-    title: 'On paper',
-    text: 'Drawing and painting, plus games with friends when the schedule allows.',
-  },
+const facts = [
+  ['Now', 'Post-Baccalaureate Equipment Engineering, Cheng Shiu University'],
+  ['Program', 'INTENSE — Ministry of Education × ASE'],
+  ['Degree', 'BS Computer Engineering, CHMSU'],
+  ['From', 'Bacolod City, Negros Occidental, Philippines'],
+  ['Languages', 'English · Filipino · Mandarin (learning)'],
 ];
 
 export default function About() {
   return (
-    <div className="relative overflow-hidden py-4 md:py-6">
-      <AmbientBackground />
+    <div>
+      <PageHeader chapter="02" eyebrow="About Me · 關於我" title="Kumusta, I’m Joshua" accent="柯亞哲"
+        chips={['INTENSE Scholar', 'Equipment Engineering', 'BS Computer Engineering', 'Mandarin Learner']}>
+        A Computer Engineer from Bacolod City, now based in Kaohsiung, Taiwan — learning how
+        semiconductors are made, and how the equipment behind them works. My path runs from
+        enterprise operations and AIoT prototypes to the fab floor.
+      </PageHeader>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-1 md:px-2">
-        {/* Header */}
-        <motion.div {...fadeUp} transition={{ duration: 0.55 }} className="mb-8">
-          <div className="mb-3 flex items-center gap-3">
-            <Sparkles size={16} className="text-[#24407C]" />
-            <span className=" rounded-full bg-[#24407C] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#FAF7F2]">Chapter 02</span>
-            <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#24407C]">
-              About Me // 關於我
-            </span>
+      <div className="grid gap-12 lg:grid-cols-[1fr_20rem]">
+        <section className="max-w-2xl space-y-5 text-[1.05rem] leading-relaxed text-[#45413A]">
+          <h2 className="text-3xl text-[#1C1A17] md:text-4xl">From operations floors to the fab floor</h2>
+          <p>My journey is a bit unconventional. I worked while studying — scaling from technical
+            support to real-time analytics for operations supporting 2,000+ employees across the
+            Philippines and El Salvador, including risk and threat management for VISA/STAR
+            chargebacks. So I don’t just know how to build technology; I understand how enterprise
+            systems behave at scale, and how real people use them under pressure.</p>
+          <p>That systems mindset now points at semiconductors. At Cheng Shiu University I’m studying
+            equipment engineering — photolithography, thin films, etching, packaging, and
+            interconnects — while bringing my background in automation, data, and AIoT hardware with me.</p>
+          <p>The goal is simple to say and hard to earn: become an equipment engineer who understands
+            the machine, the process, the data, and the people — in English, and increasingly, in Mandarin.</p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Link to="/projects" className="btn">See my projects <ArrowRight size={15} /></Link>
+            <Link to="/gallery" className="btn btn-ghost">Journey gallery</Link>
           </div>
-          <h1 className="text-4xl font-semibold leading-[0.95] tracking-tighter md:text-6xl">
-            Kumusta, I’m Joshua{' '}
-            <span className=" bg-gradient-to-r from-[#24407C] via-[#35579E] to-[#24407C] bg-clip-text text-transparent">
-              柯亞哲
-            </span>
-          </h1>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#45413A] md:text-lg">
-            A Computer Engineer from Bacolod City, now based in{' '}
-            <span className="font-bold text-[#1C1A17]">Kaohsiung, Taiwan</span>, learning how
-            semiconductors are made — and how the equipment behind them works. My path runs
-            from enterprise operations and AIoT prototypes to the fab floor.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2.5">
-            {chips.map((chip) => (
-              <span
-                key={chip}
-                className="rounded-full border border-[#24407C]/30 bg-[#24407C]/10 px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-[#35579E]"
-              >
-                {chip}
-              </span>
+        </section>
+        <aside className="border-t-[3px] border-[#1C1A17] pt-6">
+          <h2 className="serif text-2xl">Joshua C. Cordova</h2>
+          <p className="mt-1 text-sm text-[#6B6459]">Equipment Engineering student &amp; Computer Engineer</p>
+          <p className="kicker mt-4">In Taiwan · Studying &amp; Building</p>
+          <dl className="mt-6">
+            {facts.map(([k, v]) => (
+              <div key={k} className="border-t border-[#E7DFCE] py-3">
+                <dt className="kicker kicker-ink">{k}</dt>
+                <dd className="mt-1 text-sm leading-relaxed">{v}</dd>
+              </div>
             ))}
-            <span className="flex items-center gap-1.5 rounded-full border border-[#E3DCCE] bg-[#FFFFFF] px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-[#45413A]">
-              <MapPin size={12} className="text-[#24407C]" /> Kaohsiung, Taiwan
-            </span>
-          </div>
-        </motion.div>
+          </dl>
+        </aside>
+      </div>
 
-        {/* Story + identity card */}
-        <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <motion.section
-            {...fadeUp}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className="glass relative overflow-hidden rounded-[2rem] border-[#E3DCCE] p-7 md:p-9 lg:col-span-7"
-          >
-            <h2 className="relative mb-4 text-2xl font-semibold tracking-tight text-[#1C1A17]">
-              From operations floors to the fab floor
-            </h2>
-            <div className="relative space-y-4 leading-relaxed text-[#45413A]">
-              <p>
-                My journey is a bit unconventional. I worked while studying — scaling from
-                technical support to real-time analytics for operations supporting{' '}
-                <span className="font-semibold text-[#1C1A17]">2,000+ employees</span> across the
-                Philippines and El Salvador, including risk and threat management for
-                VISA/STAR chargebacks. So I don’t just know how to build technology; I
-                understand how enterprise systems behave at scale, and how real people use
-                them under pressure.
-              </p>
-              <p>
-                That systems mindset now points at semiconductors. At{' '}
-                <span className="font-semibold text-[#1C1A17]">Cheng Shiu University</span> through
-                the <span className="font-semibold text-[#1C1A17]">INTENSE Program</span> with{' '}
-                <span className="font-semibold text-[#1C1A17]">ASE</span>, I’m studying equipment
-                engineering — photolithography, thin films, etching, packaging, and
-                interconnects — while bringing my background in automation, data, and AIoT
-                hardware with me.
-              </p>
-              <p>
-                The goal is simple to say and hard to earn: become an equipment engineer who
-                understands the machine, the process, the data, and the people — in English,
-                and increasingly, in Mandarin.
-              </p>
+      <div className="pt-14">
+        <StatRow stats={[
+          { value: '2', label: 'Countries, one journey', detail: 'Bacolod → Kaohsiung' },
+          { value: '5+', label: 'Years in operations', detail: 'Working since Grade 12' },
+          { value: '2,000+', label: 'People supported', detail: 'Real-time workforce analytics' },
+          { value: '10', label: 'Interns led', detail: 'Project Manager at iReply' },
+        ]} />
+      </div>
+
+      <section className="py-8 md:py-12">
+        <SectionHead no="02A" label="Journey" title="The road so far" />
+        {aboutJourney.map((j, i) => (
+          <article key={j.title} className="grid gap-2 border-t border-[#DDD3BF] py-8 md:grid-cols-[5rem_16rem_1fr] md:gap-8">
+            <p className="serif text-lg text-[#6B6459]">{String(i + 1).padStart(2, '0')}</p>
+            <div>
+              <p className="kicker kicker-ink">{j.period}</p>
+              <h3 className="mt-1 text-2xl leading-tight">{j.title}</h3>
             </div>
-            <div className="relative mt-7 flex flex-wrap gap-3">
-              <Link
-                to="/projects"
-                className="flex items-center gap-2 rounded-xl bg-[#24407C] px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-[#FAF7F2] shadow-lg shadow-[#1C1A17]/10 transition-all hover:bg-[#1C1A17]"
-              >
-                See my projects <ArrowRight size={15} />
-              </Link>
-              <Link
-                to="/gallery"
-                className="glass flex items-center gap-2 rounded-xl border-[#E3DCCE] px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-[#3E3A33] transition-all hover:border-[#24407C]/40 hover:text-[#35579E]"
-              >
-                Journey gallery <ArrowRight size={15} />
-              </Link>
-            </div>
-          </motion.section>
+            <p className="max-w-2xl leading-relaxed text-[#45413A]">{j.text}</p>
+          </article>
+        ))}
+        <div className="border-t border-[#DDD3BF]" />
+      </section>
 
-          <motion.aside
-            {...fadeUp}
-            transition={{ duration: 0.55, delay: 0.16 }}
-            className="relative overflow-hidden rounded-[2rem] border border-[#24407C]/25 bg-gradient-to-br from-[#F3EEE5] via-[#F7F3EC] to-[#EDE6D8] p-7 md:p-8 lg:col-span-5"
-          >
-            <div className="relative flex items-start gap-5">
-              <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-3xl border border-[#24407C]/40 bg-[#24407C]/10 shadow-sm">
-                <span className="text-2xl font-semibold tracking-tighter text-[#35579E]">JC</span>
-                <span className="text-[10px] font-bold tracking-[0.3em] text-[#6B6459]">柯亞哲</span>
-              </div>
-              <div>
-                <h2 className="text-xl font-semibold leading-tight text-[#1C1A17]">
-                  Joshua C. Cordova
-                </h2>
-                <p className="mt-1 text-sm leading-relaxed text-[#6B6459]">
-                  Equipment Engineering student & Computer Engineer
-                </p>
-                <span className="mt-3 inline-flex items-center gap-2 rounded-full border border-green-400/30 bg-green-400/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-green-300">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-400" />
-                  In Taiwan · Studying & Building
-                </span>
-              </div>
-            </div>
-
-            <dl className="relative mt-7 space-y-3.5 text-sm">
-              {[
-                ['Now', 'Post-Baccalaureate Equipment Engineering, Cheng Shiu University'],
-                ['Program', 'INTENSE — Ministry of Education × ASE'],
-                ['Degree', 'BS Computer Engineering, CHMSU'],
-                ['From', 'Bacolod City, Negros Occidental, Philippines'],
-                ['Languages', 'English · Filipino · Mandarin (learning)'],
-              ].map(([label, value]) => (
-                <div
-                  key={label}
-                  className="flex gap-4 border-b border-[#E3DCCE] pb-3 last:border-0 last:pb-0"
-                >
-                  <dt className="w-24 shrink-0 font-mono text-[11px] uppercase tracking-widest text-[#24407C]">
-                    {label}
-                  </dt>
-                  <dd className="leading-relaxed text-[#3E3A33]">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </motion.aside>
-        </div>
-
-        {/* Stats */}
-        <motion.section
-          {...fadeUp}
-          transition={{ duration: 0.55, delay: 0.2 }}
-          className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4"
-          aria-label="Journey highlights"
-        >
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="glass rounded-3xl border-[#E3DCCE] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#24407C]/35 md:p-6"
-            >
-              <p className=" text-3xl font-semibold tracking-tight text-[#35579E] md:text-4xl">
-                {stat.value}
-              </p>
-              <p className="mt-1.5 text-sm font-bold text-[#1C1A17]">{stat.label}</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-[#6B6459]">{stat.detail}</p>
+      <section className="py-8 md:py-12">
+        <SectionHead no="02B" label="Competencies" title="What I bring" />
+        <div className="grid gap-x-10 gap-y-0 sm:grid-cols-2 lg:grid-cols-3">
+          {competencies.map((c) => (
+            <div key={c.name} className="border-t border-[#DDD3BF] py-6">
+              <h3 className="text-xl">{c.name}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#45413A]">{c.desc}</p>
             </div>
           ))}
-        </motion.section>
+        </div>
+      </section>
 
-        {/* Journey timeline + now learning */}
-        <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <motion.section
-            {...fadeUp}
-            transition={{ duration: 0.55, delay: 0.24 }}
-            className="glass rounded-[2rem] border-[#E3DCCE] p-7 md:p-9 lg:col-span-7"
-          >
-            <h2 className="mb-7 flex items-center gap-3 text-xl font-semibold text-[#1C1A17]">
-              <GraduationCap size={20} className="text-[#24407C]" /> The journey so far
-            </h2>
-            <ol className="relative space-y-7 border-l border-[#24407C]/25 pl-7">
-              {journey.map((step) => (
-                <li key={step.title} className="relative">
-                  <span className="absolute -left-[35px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-[#E3DCCE] bg-[#24407C] shadow-sm" />
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#24407C]">
-                    {step.period}
-                  </p>
-                  <h3 className="mt-1 font-semibold text-[#1C1A17]">{step.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#6B6459]">{step.text}</p>
-                </li>
-              ))}
-            </ol>
-          </motion.section>
-
-          <div className="flex flex-col gap-6 lg:col-span-5">
-            <motion.section
-              {...fadeUp}
-              transition={{ duration: 0.55, delay: 0.28 }}
-              className="rounded-[2rem] border border-[#C9D2E4] bg-gradient-to-br from-[#F3EEE5] via-[#F7F3EC] to-[#EDE6D8] p-7 md:p-8"
-            >
-              <h2 className="mb-5 flex items-center gap-3 text-xl font-semibold text-[#1C1A17]">
-                <BookOpen size={20} className="text-[#35579E]" /> Right now, I’m learning
-              </h2>
-              <ul className="space-y-3.5">
-                {nowLearning.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-[#45413A]">
-                    <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#24407C]" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 flex items-center gap-2 rounded-2xl border border-[#E3DCCE] bg-[#FFFFFF] px-4 py-3 text-sm text-[#45413A]">
-                <Languages size={16} className="shrink-0 text-[#24407C]" />
-                你好，我是柯亞哲。很高興認識你！
-                <span className="text-xs text-[#6B6459]">(still practicing!)</span>
-              </p>
-            </motion.section>
-
-            <motion.section
-              {...fadeUp}
-              transition={{ duration: 0.55, delay: 0.32 }}
-              className="glass flex-1 rounded-[2rem] border-[#E3DCCE] p-7 md:p-8"
-            >
-              <h2 className="mb-3 text-xl font-semibold text-[#1C1A17]">Where this is going</h2>
-              <p className="text-sm leading-relaxed text-[#6B6459]">
-                I want to work where hardware, process, and software meet — semiconductor
-                equipment and packaging, with automation and data as force multipliers. If
-                you’re building in that space in Taiwan, I’d love to connect.
-              </p>
-              <Link
-                to="/contact"
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#24407C] px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-[#FAF7F2] transition-all hover:bg-[#1C1A17]"
-              >
-                Let’s connect <ArrowRight size={15} />
-              </Link>
-            </motion.section>
+      <section className="grid gap-12 py-8 md:grid-cols-2 md:py-12">
+        <div>
+          <h2 className="text-3xl">Right now I’m learning</h2>
+          <ul className="mt-5">
+            {nowLearning.map((n) => (
+              <li key={n} className="border-t border-[#E7DFCE] py-3 text-[#45413A]">— {n}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="text-3xl">Beyond the engineering</h2>
+          <div className="mt-5 grid gap-6 sm:grid-cols-2">
+            {humanSide.map((h) => (
+              <div key={h.title} className="border-t border-[#E7DFCE] pt-4">
+                <h3 className="text-lg">{h.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-[#45413A]">{h.text}</p>
+              </div>
+            ))}
           </div>
         </div>
+      </section>
 
-        {/* Competencies */}
-        <motion.section
-          {...fadeUp}
-          transition={{ duration: 0.55, delay: 0.36 }}
-          className="mb-6"
-        >
-          <h2 className="mb-5 font-mono text-sm uppercase tracking-[0.25em] text-[#6B6459]">
-            Core competencies
-          </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {competencies.map((skill) => (
-              <div
-                key={skill.name}
-                className="glass group flex gap-4 rounded-3xl border-[#E3DCCE] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#24407C]/35"
-              >
-                <div className="h-fit shrink-0 rounded-2xl bg-[#FAF7F2]/80 p-3 text-[#6B6459] transition-all group-hover:text-[#24407C] group-hover:shadow-sm">
-                  {skill.icon}
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold tracking-wide text-[#1C1A17]">{skill.name}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#6B6459]">{skill.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </motion.section>
-
-        {/* Human side */}
-        <motion.section
-          {...fadeUp}
-          transition={{ duration: 0.55, delay: 0.4 }}
-          className="relative overflow-hidden rounded-[2rem] border border-[#E3DCCE] bg-gradient-to-r from-[#F3EEE5] via-[#F7F3EC] to-[#EDE6D8] p-7 md:p-9"
-        >
-          <h2 className="relative mb-2 flex items-center gap-3 text-xl font-semibold text-[#1C1A17]">
-            <Heart size={20} className="text-[#35579E]" /> Beyond the engineering
-          </h2>
-          <p className="relative mb-6 max-w-2xl text-sm leading-relaxed text-[#6B6459]">
-            The work matters, but so does the life around it. A few things that keep me
-            curious, grounded, and happily fed:
-          </p>
-          <div className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {humanSide.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-3xl border border-[#E3DCCE] bg-white/[0.04] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#24407C]/35"
-              >
-                <div className="mb-3 w-fit rounded-xl bg-[#24407C]/10 p-2.5 text-[#35579E]">
-                  {item.icon}
-                </div>
-                <h3 className="text-sm font-semibold text-[#1C1A17]">{item.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#6B6459]">{item.text}</p>
-              </div>
-            ))}
-          </div>
-        </motion.section>
-        <NextChapter chapter="03 · Experience" title="Now the receipts: five years of work" text="Support queues to real-time analytics to the fab floor — every role, with commendations." to="/experience" cta="Continue to Experience" />
-      </div>
+      <NextChapter chapter="03 · Experience" title="The work, in order"
+        text="Professional experience, education, and recognition — separated and complete."
+        to="/experience" cta="Open experience" />
     </div>
   );
 }
