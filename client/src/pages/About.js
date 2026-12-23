@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { AmbientBackground, NextChapter } from '../components/PageChrome';
 import {
   ArrowRight,
   BookOpen,
@@ -128,28 +129,14 @@ const humanSide = [
 export default function About() {
   return (
     <div className="relative overflow-hidden py-4 md:py-6">
-      {/* Warm ambient background — layered, not a void */}
-      <div className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-[#d4af37]/15 blur-[110px]" />
-      <div className="pointer-events-none absolute top-1/3 -left-24 h-[380px] w-[380px] rounded-full bg-blue-500/15 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-0 right-1/4 h-[320px] w-[320px] rounded-full bg-orange-400/10 blur-[130px]" />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.35]"
-        style={{
-          backgroundImage:
-            'radial-gradient(rgba(212,175,55,0.14) 1px, transparent 1px)',
-          backgroundSize: '28px 28px',
-          maskImage:
-            'linear-gradient(to bottom, black 0%, transparent 45%, transparent 70%, black 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to bottom, black 0%, transparent 45%, transparent 70%, black 100%)',
-        }}
-      />
+      <AmbientBackground />
 
       <div className="relative z-10 mx-auto max-w-7xl px-1 md:px-2">
         {/* Header */}
         <motion.div {...fadeUp} transition={{ duration: 0.55 }} className="mb-8">
           <div className="mb-3 flex items-center gap-3">
             <Sparkles size={16} className="text-[#d4af37]" />
+            <span className="animate-pulse-ring rounded-full bg-[#d4af37] px-3 py-1 font-mono text-[10px] font-black uppercase tracking-widest text-black">Chapter 02</span>
             <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#d4af37]">
               About Me // 關於我
             </span>
@@ -426,6 +413,7 @@ export default function About() {
             ))}
           </div>
         </motion.section>
+        <NextChapter chapter="03 · Experience" title="Now the receipts: five years of work" text="Support queues to real-time analytics to the fab floor — every role, with commendations." to="/experience" cta="Continue to Experience" />
       </div>
     </div>
   );

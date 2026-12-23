@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, CheckCircle, AlertCircle, FileText, Factory, Cpu, Languages, MapPin } from 'lucide-react';
-import { AmbientBackground, PageHeader } from '../components/PageChrome';
+import { AmbientBackground, PageHeader, NextChapter } from '../components/PageChrome';
 
 export default function Contact() {
   const [status, setStatus] = useState('idle');
@@ -73,6 +73,7 @@ export default function Contact() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-1 md:px-2">
         <PageHeader
+          chapter="Chapter 06"
           eyebrow="Contact // 聯絡"
           title="Let’s"
           accent="connect"
@@ -225,6 +226,9 @@ export default function Contact() {
             {CONTACT_EMAIL}
           </a>
         </p>
+        <NextChapter chapter="Back to 01 · Home" title="Restart the journey"
+          text="Or grab the gated resume — a fair trade: your details for the full document."
+          to="/resume" cta="Check resume" />
       </div>
     </div>
   );

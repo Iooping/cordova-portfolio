@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, Calendar, Tag, X, ArrowUpRight, Image as ImageIcon } from 'lucide-react';
 import { galleryCategories, galleryEntries } from '../data/galleryData';
-import { AmbientBackground, PageHeader, StatRow } from '../components/PageChrome';
+import { AmbientBackground, PageHeader, StatRow, NextChapter } from '../components/PageChrome';
 
 function GalleryImage({ src, alt, className }) {
   const [hasError, setHasError] = useState(false);
@@ -56,6 +56,7 @@ export default function Gallery() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-1 md:px-2">
         <PageHeader
+          chapter="Chapter 05"
           eyebrow="Gallery // 相簿"
           title="Journey"
           accent="field logs"
@@ -153,6 +154,7 @@ export default function Gallery() {
             ))}
           </AnimatePresence>
         </motion.div>
+        <NextChapter chapter="06 · Contact" title="Enjoyed the journey? Say kumusta" text="Semiconductor equipment, AIoT, automation, or life in Taiwan — my inbox is open." to="/contact" cta="Continue to Contact" />
       </div>
 
       {/* Full Blog Entry Modal */}

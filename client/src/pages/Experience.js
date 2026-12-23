@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { AmbientBackground, NextChapter } from '../components/PageChrome';
 import {
   Activity,
   ArrowRight,
@@ -142,28 +143,14 @@ const threads = [
 export default function Experience() {
   return (
     <div className="relative overflow-hidden py-4 md:py-6">
-      {/* Warm ambient background, matching About */}
-      <div className="pointer-events-none absolute -top-24 left-0 h-[420px] w-[420px] rounded-full bg-[#d4af37]/15 blur-[110px]" />
-      <div className="pointer-events-none absolute top-1/3 -right-24 h-[380px] w-[380px] rounded-full bg-blue-500/15 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-0 left-1/4 h-[320px] w-[320px] rounded-full bg-orange-400/10 blur-[130px]" />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.35]"
-        style={{
-          backgroundImage:
-            'radial-gradient(rgba(212,175,55,0.14) 1px, transparent 1px)',
-          backgroundSize: '28px 28px',
-          maskImage:
-            'linear-gradient(to bottom, black 0%, transparent 40%, transparent 75%, black 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to bottom, black 0%, transparent 40%, transparent 75%, black 100%)',
-        }}
-      />
+      <AmbientBackground />
 
       <div className="relative z-10 mx-auto max-w-7xl px-1 md:px-2">
         {/* Header */}
         <motion.div {...fadeUp} transition={{ duration: 0.55 }} className="mb-8">
           <div className="mb-3 flex items-center gap-3">
             <Sparkles size={16} className="text-[#d4af37]" />
+            <span className="animate-pulse-ring rounded-full bg-[#d4af37] px-3 py-1 font-mono text-[10px] font-black uppercase tracking-widest text-black">Chapter 03</span>
             <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#d4af37]">
               Experience // 經歷
             </span>
@@ -485,6 +472,7 @@ export default function Experience() {
                 )}
               </div>
             </motion.section>
+        <NextChapter chapter="04 · Projects" title="See what I built along the way" text="Seven shipped projects — offline Mandarin translator, ESP32 security, YOLO pedestrian safety, and more." to="/projects" cta="Continue to Projects" />
       </div>
     </div>
   );

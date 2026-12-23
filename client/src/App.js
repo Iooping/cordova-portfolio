@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, NavLink } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Cpu } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 
 // Page Imports
 import Home from './pages/Home';
@@ -12,23 +12,33 @@ import Contact from './pages/Contact';
 import Gallery from './pages/Gallery';
 import Resume from './pages/Resume';
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [pathname]);
+  return null;
+}
+
 function App() {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Projects', path: '/projects' },
-    { name: 'Experience', path: '/experience' },
-    { name: 'Gallery', path: '/gallery' },
-    { name: 'Contact', path: '/contact' },
+    { name: 'Home', path: '/', chapter: '01' },
+    { name: 'About', path: '/about', chapter: '02' },
+    { name: 'Experience', path: '/experience', chapter: '03' },
+    { name: 'Projects', path: '/projects', chapter: '04' },
+    { name: 'Gallery', path: '/gallery', chapter: '05' },
+    { name: 'Contact', path: '/contact', chapter: '06' },
   ];
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
 
   return (
     <Router>
-      <div className="min-h-screen bg-[#050505] text-white font-sans selection:bg-[#d4af37]/30">
+      <ScrollToTop />
+      <div className="min-h-screen bg-[#06080d] text-white font-sans selection:bg-[#d4af37]/30">
         {/* Navigation Bar */}
         <nav className="fixed top-0 w-full z-[100] glass border-b border-white/10 px-6 py-4">
+          <motion.div style={{ scaleX: progress }} className="absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r from-[#d4af37] via-[#f3cf7a] to-blue-500" />
           <div className="max-w-7xl mx-auto flex justify-between items-center">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2 text-[#d4af37] font-bold tracking-tighter text-xl gold-glow">
@@ -48,7 +58,7 @@ function App() {
                       : 'hover:text-[#d4af37] transition-all'
                   }
                 >
-                  {link.name}
+                  <span className="mr-1.5 font-mono text-[9px] text-blue-300/80">{link.chapter}</span>{link.name}
                 </NavLink>
               ))}
             </div>
@@ -80,7 +90,7 @@ function App() {
                       onClick={() => setIsOpen(false)}
                       className="text-lg font-bold tracking-widest uppercase hover:text-[#d4af37]"
                     >
-                      {link.name}
+                      <span className="mr-2 font-mono text-xs text-blue-300">{link.chapter}</span>{link.name}
                     </Link>
                   ))}
                 </div>
@@ -90,7 +100,7 @@ function App() {
         </nav>
 
         {/* Dynamic Content Area */}
-        <main className="pt-28 pb-20 md:pt-32 p-6 md:p-8">
+        <main className="pt-28 pb-28 md:pt-32 p-6 md:p-8">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />

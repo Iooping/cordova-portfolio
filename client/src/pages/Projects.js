@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bot, Shield, Zap, ExternalLink, Code2, X, MonitorCloud, ArrowUpRight, FolderOpen, GraduationCap, Languages } from 'lucide-react';
-import { AmbientBackground, PageHeader, StatRow } from '../components/PageChrome';
+import { AmbientBackground, PageHeader, StatRow, NextChapter } from '../components/PageChrome';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -160,6 +160,7 @@ export default function Projects() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-1 md:px-2">
         <PageHeader
+          chapter="Chapter 04"
           eyebrow="Projects // 專案"
           title="Things I’ve"
           accent="built & shipped"
@@ -227,6 +228,7 @@ export default function Projects() {
             </motion.div>
           ))}
         </motion.div>
+        <NextChapter chapter="05 · Gallery" title="The journey, in field logs" text="Graduation, DevFest, capstone defense, relocating to Taiwan — the photos behind the milestones." to="/gallery" cta="Continue to Gallery" />
       </div>
 
       {/* 🟢 Popup Modal */}

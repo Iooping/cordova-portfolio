@@ -14,7 +14,7 @@ import {
   MapPin,
   Trophy,
 } from 'lucide-react';
-import { AmbientBackground, PageHeader, StatRow } from '../components/PageChrome';
+import { AmbientBackground, PageHeader, StatRow, NextChapter } from '../components/PageChrome';
 
 const stats = [
   { value: '2', label: 'Countries, one journey', detail: 'Bacolod → Kaohsiung' },
@@ -87,7 +87,8 @@ export default function Home() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-1 md:px-2">
         <PageHeader
-          eyebrow="Home // 首頁"
+          chapter="Chapter 01"
+          eyebrow="Home // 首頁 — start the journey"
           title="Building systems,"
           accent="learning semiconductors"
           chips={[
@@ -198,12 +199,14 @@ export default function Home() {
           transition={{ duration: 0.55, delay: 0.2 }}
           className="glass mb-6 rounded-[2rem] border-white/10 p-7 md:p-9"
         >
-          <h2 className="mb-6 text-xl font-black text-white">The journey so far</h2>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-blue-300">Follow the path ↓</p>
+          <h2 className="mb-8 text-2xl font-black text-white">The journey so far — Bacolod to the fab floor</h2>
+          <div className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <span className="pointer-events-none absolute left-0 right-0 top-5 hidden h-px bg-gradient-to-r from-[#d4af37] via-blue-500 to-[#d4af37] opacity-50 lg:block" />
             {journey.map((step, index) => (
               <div key={step.place} className="relative">
-                <span className="gold-glow text-4xl font-black text-[#d4af37]/35">
-                  {String(index + 1).padStart(2, '0')}
+                <span className="animate-pulse-ring relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#d4af37] to-blue-600 font-mono text-sm font-black text-black">
+                  {index + 1}
                 </span>
                 <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#d4af37]">
                   {step.place}
@@ -309,6 +312,10 @@ export default function Home() {
             </motion.section>
           </div>
         </div>
+
+        <NextChapter chapter="02 · About" title="Meet the person behind the systems"
+          text="The full story — working through college, leading teams, and crossing an ocean to study semiconductors."
+          to="/about" cta="Continue to About" />
       </div>
     </div>
   );
