@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Printer, Sparkles } from 'lucide-react';
+import { Download, Printer, Sparkles } from 'lucide-react';
 
 const sections = [
   {
@@ -133,6 +133,60 @@ const skills = [
 ];
 
 export default function Resume() {
+  const [showForm, setShowForm] = useState(false);
+  const [status, setStatus] = useState('');
+  const [form, setForm] = useState({
+    firstName: '',
+    lastName: '',
+    phone: '',
+    email: '',
+    company: '',
+    role: '',
+  });
+
+  const track = (name) => {
+    if (typeof window !== 'undefined' && window.va) window.va('event', { name });
+  };
+
+  const downloadPdf = async () => {
+    const { default: resumePdfBase64 } = await import('../data/resumePdf');
+    const bytes = Uint8Array.from(atob(resumePdfBase64), (c) => c.charCodeAt(0));
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Joshua_Cordova_Resume.pdf';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const submitForm = async (e) => {
+    e.preventDefault();
+    setStatus('Sending…');
+    track('resume_download_request');
+    try {
+      await fetch('https://formsubmit.co/ajax/joshuacondezcordova29@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: 'Resume download — ' + form.firstName + ' ' + form.lastName + ' (' + form.company + ')',
+          'First name': form.firstName,
+          'Last name': form.lastName,
+          Phone: form.phone,
+          Email: form.email,
+          Company: form.company,
+          Role: form.role,
+        }),
+      });
+    } catch (err) {
+      // Download still proceeds; details may not have been recorded.
+    }
+    setStatus('Thank you — your download is starting.');
+    downloadPdf();
+  };
+
+  const field =
+    'w-full rounded-xl border border-white/15 bg-[#050505]/60 px-4 py-3 text-sm text-gray-100 placeholder:text-gray-500 focus:border-[#d4af37]/60 focus:outline-none';
+
   return (
     <div className="relative overflow-hidden py-4 md:py-6">
       <div className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-[#d4af37]/15 blur-[110px]" />
@@ -164,13 +218,49 @@ export default function Resume() {
               PDF straight from your browser.
             </p>
           </div>
-          <button
-            onClick={() => window.print()}
-            className="flex items-center gap-2 rounded-xl bg-[#d4af37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-black shadow-lg shadow-[#d4af37]/20 transition-all hover:bg-white"
-          >
-            <Printer size={15} /> Print / Save PDF
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <button
+              onClick={() => setShowForm((v) => !v)}
+              className="flex items-center gap-2 rounded-xl bg-[#d4af37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-black shadow-lg shadow-[#d4af37]/20 transition-all hover:bg-white"
+            >
+              <Download size={15} /> Download PDF
+            </button>
+            <button
+              onClick={() => window.print()}
+              className="glass flex items-center gap-2 rounded-xl border-white/15 px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-gray-200 transition-all hover:border-[#d4af37]/40 hover:text-[#f3cf7a]"
+            >
+              <Printer size={15} /> Print
+            </button>
+          </div>
         </motion.div>
+
+        {showForm && (
+          <form
+            onSubmit={submitForm}
+            className="glass mb-6 rounded-[1.5rem] border-white/10 p-6 md:p-8"
+          >
+            <h2 className="text-lg font-black text-white">A fair trade 🤝</h2>
+            <p className="mt-1 text-sm leading-relaxed text-gray-400">
+              Tell me who’s downloading and the PDF is yours. I’ll only use this to know
+              who’s interested in my work — no spam, ever.
+            </p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <input required aria-label="First name" placeholder="First name *" className={field} value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} />
+              <input required aria-label="Last name" placeholder="Last name *" className={field} value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} />
+              <input required aria-label="Phone number" type="tel" placeholder="Phone number *" className={field} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+              <input required aria-label="Email" type="email" placeholder="Email *" className={field} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+              <input required aria-label="Company" placeholder="Company / organization *" className={field} value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} />
+              <input required aria-label="Your role" placeholder="Your role (e.g. Recruiter, Hiring Manager) *" className={field} value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} />
+            </div>
+            <button
+              type="submit"
+              className="mt-5 flex items-center gap-2 rounded-xl bg-[#d4af37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-black transition-all hover:bg-white"
+            >
+              <Download size={15} /> Send &amp; download resume
+            </button>
+            {status && <p className="mt-3 text-sm text-[#f3cf7a]">{status}</p>}
+          </form>
+        )}
 
         <motion.article
           initial={{ opacity: 0, y: 18 }}
