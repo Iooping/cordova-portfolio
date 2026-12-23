@@ -67,7 +67,7 @@ export default function Gallery() {
 
         <StatRow
           stats={[
-            { value: '7', label: 'Field logs', detail: 'Stories behind the milestones' },
+            { value: '8', label: 'Field logs', detail: 'Stories behind the milestones' },
             { value: '2', label: 'Countries', detail: 'Philippines → Taiwan' },
             { value: '2025–26', label: 'Seasons covered', detail: 'DevFest to INTENSE relocation' },
             { value: '4', label: 'Categories', detail: 'Career, events, research, travels' },
