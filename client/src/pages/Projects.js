@@ -1,12 +1,32 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, Shield, Zap, ExternalLink, Code2, X, MonitorCloud, ArrowUpRight, FolderOpen, GraduationCap } from 'lucide-react';
+import { Bot, Shield, Zap, ExternalLink, Code2, X, MonitorCloud, ArrowUpRight, FolderOpen, GraduationCap, Languages } from 'lucide-react';
 import { AmbientBackground, PageHeader, StatRow } from '../components/PageChrome';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   const projects = [
+    {
+      id: "SYS-08",
+      title: "TingDong 聽懂",
+      category: "Personal Software / Mobile",
+      icon: <Languages className="text-sky-400" size={28} />,
+      status: "Shipped · Android",
+      description: "An offline English ⇄ Taiwan Mandarin translator for Android — type or speak, hear it back, no signal required.",
+      extendedDetails: [
+        "TingDong 聽懂 — 'understand by listening' — is the translator I built for my own life in Kaohsiung. It translates between English and Taiwan Mandarin in Traditional characters, entirely on-device, so it works in airplane mode, on the MRT, or anywhere the signal doesn't reach.",
+        "You can type or speak: Mandarin speech is recognized offline and converted to Traditional characters, translations can be read aloud, and the input and result sit side by side so a conversation never has to wait on a loading spinner.",
+        "It's built with Kotlin and Jetpack Compose, using on-device ML Kit translation and Vosk speech recognition. The source is public on GitHub and the Android APK is available from the releases page — there's more ahead."
+      ],
+      features: ["Offline Translation", "Mandarin Voice Input", "Text-to-Speech", "Traditional Characters"],
+      tech: ["Kotlin", "Jetpack Compose", "ML Kit", "Vosk", "Offline-first"],
+      link: "https://github.com/Iooping/TingDong/releases",
+      github: "https://github.com/Iooping/TingDong",
+      deployLabel: "Download APK",
+      showDeploy: true,
+      showSource: true
+    },
     {
       id: "SYS-06",
       title: "File Assistant",
@@ -143,17 +163,17 @@ export default function Projects() {
           eyebrow="Projects // 專案"
           title="Things I’ve"
           accent="built & shipped"
-          chips={['Personal Software', 'AIoT Hardware', 'Generative AI', 'Engineering Research', 'Enterprise Systems']}
+          chips={['Personal Software', 'Mobile Apps', 'AIoT Hardware', 'Generative AI', 'Engineering Research', 'Enterprise Systems']}
         >
-          Personal desktop software, hardware prototypes, AI agents, and enterprise systems — each one built to solve a
+          Personal desktop and mobile software, hardware prototypes, AI agents, and enterprise systems — each one built to solve a
           real problem. Click any project to open its full story, tech stack, and key features.
         </PageHeader>
 
         <StatRow
           stats={[
-            { value: '6', label: 'Projects', detail: 'Software, hardware, AI, enterprise' },
+            { value: '7', label: 'Projects', detail: 'Software, mobile, hardware, AI' },
             { value: '10', label: 'Interns led', detail: 'Signage & PA controller team' },
-            { value: '4', label: 'Domains', detail: 'Desktop · AIoT · GenAI · Full-stack' },
+            { value: '5', label: 'Domains', detail: 'Desktop · Mobile · AIoT · GenAI · Full-stack' },
             { value: '2025–26', label: 'Built across', detail: 'Bacolod → Kaohsiung chapter' },
           ]}
         />
@@ -291,7 +311,7 @@ export default function Projects() {
   {/* Conditional Deploy Button */}
   {selectedProject.showDeploy && selectedProject.link && selectedProject.link !== '#' && (
     <a href={selectedProject.link} target="_blank" rel="noopener noreferrer" className="flex-1 md:flex-none flex items-center justify-center gap-2 bg-[#d4af37] text-black hover:bg-white text-xs font-black uppercase tracking-widest px-8 py-4 rounded-xl transition-all">
-      <ExternalLink size={16} /> Deploy Module
+      <ExternalLink size={16} /> {selectedProject.deployLabel || 'Deploy Module'}
     </a>
   )}
 

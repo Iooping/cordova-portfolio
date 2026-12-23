@@ -20,7 +20,7 @@ const stats = [
   { value: '2', label: 'Countries, one journey', detail: 'Bacolod → Kaohsiung' },
   { value: '5+', label: 'Years working', detail: 'Operations, analytics, engineering' },
   { value: '2,000+', label: 'People supported', detail: 'Real-time workforce analytics' },
-  { value: '4', label: 'Projects built', detail: 'Hardware, AI, enterprise systems' },
+  { value: '7', label: 'Projects built', detail: 'Desktop, mobile, AI, hardware' },
 ];
 
 const journey = [
