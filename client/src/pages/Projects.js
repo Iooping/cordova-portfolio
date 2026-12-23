@@ -63,8 +63,8 @@ export default function Projects() {
       title: "CAIC AI Agent",
       category: "Generative AI",
       icon: <Bot className="text-blue-400" size={28} />,
-      status: "Iterative Beta",
-      description: "Founder-led architecture for a client-facing automation agent leveraging LangChain and the Gemini API.",
+      status: "Relaunched · Live",
+      description: "Founder-led architecture for a client-facing automation agent leveraging LangChain and the Gemini API. Relaunched December 2026 as the Cordova AI Creatives agency site.",
       extendedDetails: [
         "CAIC is designed to bridge the gap between complex LLM capabilities and streamlined customer service. Built utilizing LangChain, the agent connects directly to the Gemini API to parse, analyze, and respond to user inquiries in real-time.",
         "A major engineering focus was placed on 'Prompt Modularity'. By structuring the system's context window with strict, brand-aligned constraints, the agent provides highly deterministic and safe outputs, eliminating hallucination risks common in standard chatbots.",
@@ -72,8 +72,10 @@ export default function Projects() {
       ],
       features: ["RAG Architecture", "Prompt Modularity", "Multimodal Hooks"],
       tech: ["LangChain", "Gemini API", "Python", "Node.js"],
-      showDeploy: false,
-      showSource: false
+      link: "https://iooping.github.io/CAiC/",
+      github: "https://github.com/Iooping/CAiC",
+      showDeploy: true,
+      showSource: true
     },
     {
       id: "SYS-03",
