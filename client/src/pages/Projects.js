@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, Shield, Zap, ExternalLink, Code2, X, MonitorCloud, ArrowUpRight, FolderOpen, GraduationCap, Languages } from 'lucide-react';
+import { Bot, Shield, Zap, ExternalLink, Code2, X, MonitorCloud, ArrowUpRight, FolderOpen, GraduationCap, Languages, LayoutGrid, List } from 'lucide-react';
 import { AmbientBackground, PageHeader, StatRow, NextChapter } from '../components/PageChrome';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [view, setView] = useState('bento'); // 'bento' | 'index'
 
   const projects = [
     {
@@ -179,55 +180,119 @@ export default function Projects() {
           ]}
         />
 
-        {/* Project Grid */}
-        <motion.div variants={containerVariants} initial="hidden" animate="visible" className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {projects.map((project, index) => (
-            <motion.div 
-              key={index} 
-              variants={cardVariants}
-              onClick={() => setSelectedProject(project)}
-              className="glass group relative p-8 rounded-[2rem] border-white/10 hover:border-[#d4af37]/40 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(212,175,55,0.15)] flex flex-col h-full cursor-pointer overflow-hidden"
+        {/* Bento ⇄ Index toggle */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-blue-300">
+            04 · Browse the work — {view === 'bento' ? 'bento grid' : 'hover index'}
+          </p>
+          <div className="glass inline-flex rounded-full border-white/10 p-1" role="group" aria-label="Project layout">
+            {[
+              { key: 'bento', label: 'Bento Grid', icon: <LayoutGrid size={14} /> },
+              { key: 'index', label: 'Hover Index', icon: <List size={14} /> },
+            ].map((opt) => (
+              <button
+                key={opt.key}
+                type="button"
+                aria-pressed={view === opt.key}
+                onClick={() => setView(opt.key)}
+                className={view === opt.key
+                  ? 'nav-active-glow inline-flex items-center gap-2 rounded-full bg-[#d4af37] px-4 py-2 text-[11px] font-black uppercase tracking-widest text-black transition-all'
+                  : 'inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-gray-300 transition-all hover:text-[#f3cf7a]'}
+              >
+                {opt.icon} {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <AnimatePresence mode="wait" initial={false}>
+          {view === 'bento' ? (
+            <motion.div
+              key="bento"
+              variants={containerVariants} initial="hidden" animate="visible" exit={{ opacity: 0, y: -12 }}
+              className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4"
             >
-              <div className="absolute inset-0 bg-gradient-to-b from-[#d4af37]/0 to-[#d4af37]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-              <div className="flex justify-between items-start mb-6 relative z-10">
-                <div className="p-4 bg-[#050505]/60 rounded-2xl border border-white/5 group-hover:bg-[#d4af37]/10 transition-all">
-                  {project.icon}
-                </div>
-                <span className="text-[9px] font-bold uppercase tracking-widest bg-[#050505]/60 text-[#d4af37] px-3 py-1.5 rounded-full border border-white/10">
-                  {project.status}
-                </span>
-              </div>
-
-              <div className="flex-grow relative z-10">
-                <p className="text-[#d4af37] text-[10px] font-mono uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
-                  <Code2 size={12} /> {project.category}
-                </p>
-                <h3 className="text-2xl font-black mb-4 text-white group-hover:text-[#f3cf7a] transition-colors leading-tight">{project.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed mb-5">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {project.tech.slice(0, 4).map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-md border border-white/10 bg-[#050505]/50 px-2 py-1 font-mono text-[10px] text-gray-300"
-                    >
-                      {t}
+              {projects.map((project, index) => (
+                <motion.div
+                  key={project.id}
+                  variants={cardVariants}
+                  onClick={() => setSelectedProject(project)}
+                  className={`glass shine group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[2rem] border-white/10 p-8 transition-all duration-500 hover:-translate-y-2 hover:border-[#d4af37]/40 hover:shadow-[0_20px_40px_-15px_rgba(212,175,55,0.15)] ${index === 0 ? 'md:col-span-2 xl:col-span-2' : ''} ${index === 5 ? 'xl:col-span-2' : ''}`}
+                >
+                  <span aria-hidden="true" className="text-outline-gold pointer-events-none absolute -right-2 top-3 select-none text-7xl font-black opacity-50">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#d4af37]/0 to-[#d4af37]/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none" />
+                  <div className="relative z-10 mb-6 flex items-start justify-between">
+                    <div className="rounded-2xl border border-white/5 bg-[#050505]/60 p-4 transition-all group-hover:bg-[#d4af37]/10">
+                      {project.icon}
+                    </div>
+                    <span className="rounded-full border border-white/10 bg-[#050505]/60 px-3 py-1.5 text-[9px] font-bold uppercase tracking-widest text-[#d4af37]">
+                      {project.status}
                     </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-auto pt-6 border-t border-white/10 relative z-10">
-                <p className="flex items-center justify-between text-xs font-mono text-gray-400 transition-colors group-hover:text-[#d4af37]">
-                  <span>Read the story</span>
-                  <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </p>
-              </div>
+                  </div>
+                  <div className="relative z-10 flex-grow">
+                    <p className="mb-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#d4af37]">
+                      <Code2 size={12} /> {project.id} · {project.category}
+                    </p>
+                    <h3 className={`mb-4 font-black leading-tight text-white transition-colors group-hover:text-[#f3cf7a] ${index === 0 ? 'text-3xl md:text-4xl' : 'text-2xl'}`}>{project.title}</h3>
+                    <p className="mb-5 text-sm leading-relaxed text-gray-400">{project.description}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.tech.slice(0, index === 0 ? 5 : 4).map((t) => (
+                        <span key={t} className="rounded-md border border-white/10 bg-[#050505]/50 px-2 py-1 font-mono text-[10px] text-gray-300">{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="relative z-10 mt-auto border-t border-white/10 pt-6">
+                    <p className="flex items-center justify-between font-mono text-xs text-gray-400 transition-colors group-hover:text-[#d4af37]">
+                      <span>Read the story</span>
+                      <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
             </motion.div>
-          ))}
-        </motion.div>
+          ) : (
+            <motion.div
+              key="index"
+              initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.35 }}
+              className="glass overflow-hidden rounded-[2rem] border-white/10"
+            >
+              {projects.map((project, index) => (
+                <div
+                  key={project.id}
+                  onClick={() => setSelectedProject(project)}
+                  className="group relative flex cursor-pointer items-center gap-4 border-b border-white/5 px-5 py-5 transition-all duration-300 last:border-b-0 hover:bg-gradient-to-r hover:from-[#d4af37]/10 hover:via-white/[0.03] hover:to-blue-500/10 sm:gap-6 sm:px-7"
+                >
+                  <span className="font-mono text-sm font-black text-[#d4af37]">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="hidden shrink-0 rounded-2xl border border-white/5 bg-[#050505]/60 p-3 transition-all group-hover:bg-[#d4af37]/10 sm:block">{project.icon}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-lg font-black text-white transition-all group-hover:translate-x-1 group-hover:text-[#f3cf7a] sm:text-2xl">{project.title}</span>
+                    <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.2em] text-gray-400">{project.id} · {project.category} · {project.status}</span>
+                    <span className="mt-2 hidden flex-wrap gap-1.5 md:flex">
+                      {project.tech.slice(0, 4).map((t) => (
+                        <span key={t} className="rounded-md border border-white/10 bg-[#050505]/50 px-2 py-0.5 font-mono text-[10px] text-gray-300">{t}</span>
+                      ))}
+                    </span>
+                  </span>
+                  {(project.github || project.link) && (
+                    <a
+                      href={project.github || project.link}
+                      target="_blank" rel="noopener noreferrer"
+                      aria-label={`Open ${project.title} externally`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="shrink-0 rounded-full border border-white/10 bg-white/5 p-2.5 text-gray-300 transition-all hover:border-[#d4af37]/50 hover:text-[#f3cf7a]"
+                    >
+                      <ExternalLink size={15} />
+                    </a>
+                  )}
+                  <ArrowUpRight size={18} className="shrink-0 text-gray-500 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#d4af37]" />
+                </div>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
         <NextChapter chapter="05 · Gallery" title="The journey, in field logs" text="Graduation, DevFest, capstone defense, relocating to Taiwan — the photos behind the milestones." to="/gallery" cta="Continue to Gallery" />
       </div>
 

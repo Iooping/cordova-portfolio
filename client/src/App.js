@@ -37,9 +37,10 @@ function App() {
       <ScrollToTop />
       <div className="min-h-screen bg-[#06080d] text-white font-sans selection:bg-[#d4af37]/30">
         {/* Navigation Bar */}
-        <nav className="fixed top-0 w-full z-[100] glass border-b border-white/10 px-6 py-4">
-          <motion.div style={{ scaleX: progress }} className="absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r from-[#d4af37] via-[#f3cf7a] to-blue-500" />
-          <div className="max-w-7xl mx-auto flex justify-between items-center">
+        <nav className="fixed inset-x-0 top-3 z-[100] px-3 sm:top-4 sm:px-5">
+          <div className="pill-nav glass relative mx-auto max-w-6xl rounded-full border-white/10 px-4 py-2.5 sm:px-6">
+          <motion.div style={{ scaleX: progress }} className="absolute inset-x-8 bottom-0 h-[3px] rounded-full origin-left bg-gradient-to-r from-[#d4af37] via-[#f3cf7a] to-blue-500" />
+          <div className="flex items-center justify-between gap-3">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2 text-[#d4af37] font-bold tracking-tighter text-xl gold-glow">
               <Cpu size={20} />
@@ -47,15 +48,15 @@ function App() {
             </Link>
 
             {/* Desktop Links (Hidden on Mobile) */}
-            <div className="hidden md:flex gap-8 text-[10px] font-medium uppercase tracking-[0.2em]">
+            <div className="hidden items-center gap-1 text-[10px] font-medium uppercase tracking-[0.18em] lg:flex">
               {navLinks.map((link) => (
                 <NavLink
                   key={link.path}
                   to={link.path}
                   className={({ isActive }) =>
                     isActive
-                      ? 'text-[#d4af37] border-b border-[#d4af37]/60 pb-1 transition-all'
-                      : 'hover:text-[#d4af37] transition-all'
+                      ? 'nav-active-glow rounded-full bg-[#d4af37]/15 px-3.5 py-2 text-[#f3cf7a] ring-1 ring-[#d4af37]/60 transition-all'
+                      : 'rounded-full px-3.5 py-2 text-gray-300 transition-all hover:bg-white/5 hover:text-[#f3cf7a]'
                   }
                 >
                   <span className="mr-1.5 font-mono text-[9px] text-blue-300/80">{link.chapter}</span>{link.name}
@@ -66,7 +67,7 @@ function App() {
             {/* Mobile Toggle Button */}
             <button
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
-              className="md:hidden text-white p-2" 
+              className="text-white p-2 lg:hidden" 
               onClick={() => setIsOpen(!isOpen)}
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -80,7 +81,7 @@ function App() {
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                className="md:hidden absolute top-full left-0 w-full bg-[#050505]/95 backdrop-blur-xl border-b border-white/10 overflow-hidden"
+                className="absolute inset-x-0 top-[calc(100%+0.5rem)] overflow-hidden rounded-3xl border border-white/10 bg-[#050505]/95 backdrop-blur-xl lg:hidden"
               >
                 <div className="flex flex-col p-6 gap-6">
                   {navLinks.map((link) => (
@@ -97,10 +98,11 @@ function App() {
               </motion.div>
             )}
           </AnimatePresence>
+          </div>
         </nav>
 
         {/* Dynamic Content Area */}
-        <main className="pt-28 pb-28 md:pt-32 p-6 md:p-8">
+        <main className="p-6 pb-28 pt-28 md:p-8 md:pt-32">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
