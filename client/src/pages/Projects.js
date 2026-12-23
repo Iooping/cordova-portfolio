@@ -12,7 +12,7 @@ export default function Projects() {
       id: "SYS-08",
       title: "TingDong 聽懂",
       category: "Personal Software / Mobile",
-      icon: <Languages className="text-sky-400" size={28} />,
+      icon: <Languages className="text-[#24407C]" size={28} />,
       status: "Shipped · Android",
       description: "An offline English ⇄ Taiwan Mandarin translator for Android — type or speak, hear it back, no signal required.",
       extendedDetails: [
@@ -32,7 +32,7 @@ export default function Projects() {
       id: "SYS-06",
       title: "File Assistant",
       category: "Personal Software / Desktop",
-      icon: <FolderOpen className="text-sky-400" size={28} />,
+      icon: <FolderOpen className="text-[#24407C]" size={28} />,
       status: "Shipped · Public Source",
       description: "A Windows desktop app that tames messy folders — smart sorting, storage analytics, and external-drive organization with undo.",
       extendedDetails: [
@@ -66,7 +66,7 @@ export default function Projects() {
       id: "SYS-01",
       title: "ESP32-CAM Security Protocol",
       category: "AIoT / Hardware",
-      icon: <Shield className="text-[#d4af37]" size={28} />,
+      icon: <Shield className="text-[#24407C]" size={28} />,
       status: "Completed — Presented Jan 2026",
       description: "Smart home security with ESP32-CAM, reed switch, and PIR motion sensing — auto-arms when the door closes, alarms on intrusion.",
       extendedDetails: [
@@ -85,7 +85,7 @@ export default function Projects() {
       id: "SYS-02",
       title: "CAIC AI Agent",
       category: "Generative AI",
-      icon: <Bot className="text-blue-400" size={28} />,
+      icon: <Bot className="text-[#24407C]" size={28} />,
       status: "Relaunched · Live",
       description: "Founder-led architecture for a client-facing automation agent leveraging LangChain and the Gemini API. Relaunched December 2026 as the Cordova AI Creatives agency site.",
       extendedDetails: [
@@ -182,10 +182,10 @@ export default function Projects() {
 
         {/* Bento ⇄ Index toggle */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-blue-300">
+          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-[#24407C]">
             04 · Browse the work — {view === 'bento' ? 'bento grid' : 'hover index'}
           </p>
-          <div className="glass inline-flex rounded-full border-white/10 p-1" role="group" aria-label="Project layout">
+          <div className="glass inline-flex rounded-full border-[#E3DCCE] p-1" role="group" aria-label="Project layout">
             {[
               { key: 'bento', label: 'Bento Grid', icon: <LayoutGrid size={14} /> },
               { key: 'index', label: 'Hover Index', icon: <List size={14} /> },
@@ -196,8 +196,8 @@ export default function Projects() {
                 aria-pressed={view === opt.key}
                 onClick={() => setView(opt.key)}
                 className={view === opt.key
-                  ? 'nav-active-glow inline-flex items-center gap-2 rounded-full bg-[#d4af37] px-4 py-2 text-[11px] font-black uppercase tracking-widest text-black transition-all'
-                  : 'inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-gray-300 transition-all hover:text-[#f3cf7a]'}
+                  ? 'nav-active-glow inline-flex items-center gap-2 rounded-full bg-[#24407C] px-4 py-2 text-[11px] font-semibold uppercase tracking-widest text-[#FAF7F2] transition-all'
+                  : 'inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-[#45413A] transition-all hover:text-[#35579E]'}
               >
                 {opt.icon} {opt.label}
               </button>
@@ -217,34 +217,34 @@ export default function Projects() {
                   key={project.id}
                   variants={cardVariants}
                   onClick={() => setSelectedProject(project)}
-                  className={`glass shine group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[2rem] border-white/10 p-8 transition-all duration-500 hover:-translate-y-2 hover:border-[#d4af37]/40 hover:shadow-[0_20px_40px_-15px_rgba(212,175,55,0.15)] ${index === 0 ? 'md:col-span-2 xl:col-span-2' : ''} ${index === 5 ? 'xl:col-span-2' : ''}`}
+                  className={`glass  group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[2rem] border-[#E3DCCE] p-8 transition-all duration-500 hover:-translate-y-2 hover:border-[#24407C]/40 hover:shadow-sm ${index === 0 ? 'md:col-span-2 xl:col-span-2' : ''} ${index === 5 ? 'xl:col-span-2' : ''}`}
                 >
-                  <span aria-hidden="true" className="text-outline-gold pointer-events-none absolute -right-2 top-3 select-none text-7xl font-black opacity-50">
+                  <span aria-hidden="true" className="text-[#E3DCCE] pointer-events-none absolute -right-2 top-3 select-none text-7xl font-semibold opacity-50">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <div className="absolute inset-0 bg-gradient-to-b from-[#d4af37]/0 to-[#d4af37]/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#24407C]/0 to-[#24407C]/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none" />
                   <div className="relative z-10 mb-6 flex items-start justify-between">
-                    <div className="rounded-2xl border border-white/5 bg-[#050505]/60 p-4 transition-all group-hover:bg-[#d4af37]/10">
+                    <div className="rounded-2xl border border-[#E3DCCE] bg-[#FAF7F2]/60 p-4 transition-all group-hover:bg-[#24407C]/10">
                       {project.icon}
                     </div>
-                    <span className="rounded-full border border-white/10 bg-[#050505]/60 px-3 py-1.5 text-[9px] font-bold uppercase tracking-widest text-[#d4af37]">
+                    <span className="rounded-full border border-[#E3DCCE] bg-[#FAF7F2]/60 px-3 py-1.5 text-[9px] font-bold uppercase tracking-widest text-[#24407C]">
                       {project.status}
                     </span>
                   </div>
                   <div className="relative z-10 flex-grow">
-                    <p className="mb-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#d4af37]">
+                    <p className="mb-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#24407C]">
                       <Code2 size={12} /> {project.id} · {project.category}
                     </p>
-                    <h3 className={`mb-4 font-black leading-tight text-white transition-colors group-hover:text-[#f3cf7a] ${index === 0 ? 'text-3xl md:text-4xl' : 'text-2xl'}`}>{project.title}</h3>
-                    <p className="mb-5 text-sm leading-relaxed text-gray-400">{project.description}</p>
+                    <h3 className={`mb-4 font-semibold leading-tight text-[#1C1A17] transition-colors group-hover:text-[#35579E] ${index === 0 ? 'text-3xl md:text-4xl' : 'text-2xl'}`}>{project.title}</h3>
+                    <p className="mb-5 text-sm leading-relaxed text-[#6B6459]">{project.description}</p>
                     <div className="flex flex-wrap gap-1.5">
                       {project.tech.slice(0, index === 0 ? 5 : 4).map((t) => (
-                        <span key={t} className="rounded-md border border-white/10 bg-[#050505]/50 px-2 py-1 font-mono text-[10px] text-gray-300">{t}</span>
+                        <span key={t} className="rounded-md border border-[#E3DCCE] bg-[#FAF7F2]/50 px-2 py-1 font-mono text-[10px] text-[#45413A]">{t}</span>
                       ))}
                     </div>
                   </div>
-                  <div className="relative z-10 mt-auto border-t border-white/10 pt-6">
-                    <p className="flex items-center justify-between font-mono text-xs text-gray-400 transition-colors group-hover:text-[#d4af37]">
+                  <div className="relative z-10 mt-auto border-t border-[#E3DCCE] pt-6">
+                    <p className="flex items-center justify-between font-mono text-xs text-[#6B6459] transition-colors group-hover:text-[#24407C]">
                       <span>Read the story</span>
                       <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </p>
@@ -257,22 +257,22 @@ export default function Projects() {
               key="index"
               initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.35 }}
-              className="glass overflow-hidden rounded-[2rem] border-white/10"
+              className="glass overflow-hidden rounded-[2rem] border-[#E3DCCE]"
             >
               {projects.map((project, index) => (
                 <div
                   key={project.id}
                   onClick={() => setSelectedProject(project)}
-                  className="group relative flex cursor-pointer items-center gap-4 border-b border-white/5 px-5 py-5 transition-all duration-300 last:border-b-0 hover:bg-gradient-to-r hover:from-[#d4af37]/10 hover:via-white/[0.03] hover:to-blue-500/10 sm:gap-6 sm:px-7"
+                  className="group relative flex cursor-pointer items-center gap-4 border-b border-[#E3DCCE] px-5 py-5 transition-all duration-300 last:border-b-0 hover:bg-gradient-to-r hover:from-[#24407C]/10 hover:via-[#E3DCCE]/[0.03] hover:to-[#35579E] sm:gap-6 sm:px-7"
                 >
-                  <span className="font-mono text-sm font-black text-[#d4af37]">{String(index + 1).padStart(2, '0')}</span>
-                  <span className="hidden shrink-0 rounded-2xl border border-white/5 bg-[#050505]/60 p-3 transition-all group-hover:bg-[#d4af37]/10 sm:block">{project.icon}</span>
+                  <span className="font-mono text-sm font-semibold text-[#24407C]">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="hidden shrink-0 rounded-2xl border border-[#E3DCCE] bg-[#FAF7F2]/60 p-3 transition-all group-hover:bg-[#24407C]/10 sm:block">{project.icon}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-lg font-black text-white transition-all group-hover:translate-x-1 group-hover:text-[#f3cf7a] sm:text-2xl">{project.title}</span>
-                    <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.2em] text-gray-400">{project.id} · {project.category} · {project.status}</span>
+                    <span className="block truncate text-lg font-semibold text-[#1C1A17] transition-all group-hover:translate-x-1 group-hover:text-[#35579E] sm:text-2xl">{project.title}</span>
+                    <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.2em] text-[#6B6459]">{project.id} · {project.category} · {project.status}</span>
                     <span className="mt-2 hidden flex-wrap gap-1.5 md:flex">
                       {project.tech.slice(0, 4).map((t) => (
-                        <span key={t} className="rounded-md border border-white/10 bg-[#050505]/50 px-2 py-0.5 font-mono text-[10px] text-gray-300">{t}</span>
+                        <span key={t} className="rounded-md border border-[#E3DCCE] bg-[#FAF7F2]/50 px-2 py-0.5 font-mono text-[10px] text-[#45413A]">{t}</span>
                       ))}
                     </span>
                   </span>
@@ -282,12 +282,12 @@ export default function Projects() {
                       target="_blank" rel="noopener noreferrer"
                       aria-label={`Open ${project.title} externally`}
                       onClick={(e) => e.stopPropagation()}
-                      className="shrink-0 rounded-full border border-white/10 bg-white/5 p-2.5 text-gray-300 transition-all hover:border-[#d4af37]/50 hover:text-[#f3cf7a]"
+                      className="shrink-0 rounded-full border border-[#E3DCCE] bg-[#FFFFFF] p-2.5 text-[#45413A] transition-all hover:border-[#24407C]/50 hover:text-[#35579E]"
                     >
                       <ExternalLink size={15} />
                     </a>
                   )}
-                  <ArrowUpRight size={18} className="shrink-0 text-gray-500 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#d4af37]" />
+                  <ArrowUpRight size={18} className="shrink-0 text-[#6B6459] transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#24407C]" />
                 </div>
               ))}
             </motion.div>
@@ -306,7 +306,7 @@ export default function Projects() {
               animate={{ opacity: 1 }} 
               exit={{ opacity: 0 }} 
               onClick={() => setSelectedProject(null)}
-              className="absolute inset-0 bg-[#050505]/80 backdrop-blur-md cursor-pointer"
+              className="absolute inset-0 bg-[#FAF7F2]/80 backdrop-blur-md cursor-pointer"
             />
 
             {/* Modal Content Box */}
@@ -314,32 +314,32 @@ export default function Projects() {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="glass relative w-full max-w-4xl max-h-[85vh] overflow-y-auto rounded-[2rem] p-8 md:p-12 border-white/20 shadow-2xl shadow-[#d4af37]/10"
+              className="glass relative w-full max-w-4xl max-h-[85vh] overflow-y-auto rounded-[2rem] p-8 md:p-12 border-[#E3DCCE] shadow-2xl shadow-[#1C1A17]/10"
             >
               {/* Close Button */}
               <button 
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-6 right-6 p-2 bg-white/5 hover:bg-[#d4af37]/20 text-gray-400 hover:text-[#d4af37] rounded-full transition-colors"
+                className="absolute top-6 right-6 p-2 bg-[#FFFFFF] hover:bg-[#24407C]/20 text-[#6B6459] hover:text-[#24407C] rounded-full transition-colors"
               >
                 <X size={24} />
               </button>
 
-              <div className="flex items-center gap-4 mb-8 border-b border-white/10 pb-8">
-                <div className="p-4 bg-white/5 rounded-2xl border border-white/10">
+              <div className="flex items-center gap-4 mb-8 border-b border-[#E3DCCE] pb-8">
+                <div className="p-4 bg-[#FFFFFF] rounded-2xl border border-[#E3DCCE]">
                   {selectedProject.icon}
                 </div>
                 <div>
-                  <h2 className="text-3xl md:text-4xl font-black text-white mb-2">{selectedProject.title}</h2>
+                  <h2 className="text-3xl md:text-4xl font-semibold text-[#1C1A17] mb-2">{selectedProject.title}</h2>
                   <div className="flex gap-3 items-center">
-                    <span className="text-[#d4af37] text-[10px] font-mono uppercase tracking-[0.2em]">{selectedProject.id}</span>
+                    <span className="text-[#24407C] text-[10px] font-mono uppercase tracking-[0.2em]">{selectedProject.id}</span>
                     <span className="w-1.5 h-1.5 bg-gray-500 rounded-full" />
-                    <span className="text-gray-400 text-xs font-mono uppercase tracking-widest">{selectedProject.category}</span>
+                    <span className="text-[#6B6459] text-xs font-mono uppercase tracking-widest">{selectedProject.category}</span>
                   </div>
                 </div>
               </div>
 
               {/* Extended Description Paragraphs */}
-              <div className="space-y-6 text-gray-300 leading-relaxed text-sm md:text-base mb-10">
+              <div className="space-y-6 text-[#45413A] leading-relaxed text-sm md:text-base mb-10">
                 {selectedProject.extendedDetails.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
@@ -348,10 +348,10 @@ export default function Projects() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
                 {/* Tech Stack */}
                 <div>
-                  <h4 className="text-[#d4af37] text-xs font-mono uppercase tracking-widest mb-4">Tech Stack Architecture</h4>
+                  <h4 className="text-[#24407C] text-xs font-mono uppercase tracking-widest mb-4">Tech Stack Architecture</h4>
                   <div className="flex flex-wrap gap-2">
                     {selectedProject.tech.map((t, i) => (
-                      <span key={i} className="text-xs font-mono border border-white/10 px-3 py-1.5 rounded-lg bg-[#050505]/50 text-gray-300">
+                      <span key={i} className="text-xs font-mono border border-[#E3DCCE] px-3 py-1.5 rounded-lg bg-[#FAF7F2]/50 text-[#45413A]">
                         {t}
                       </span>
                     ))}
@@ -360,11 +360,11 @@ export default function Projects() {
 
                 {/* Features */}
                 <div>
-                  <h4 className="text-[#d4af37] text-xs font-mono uppercase tracking-widest mb-4">Key Features</h4>
+                  <h4 className="text-[#24407C] text-xs font-mono uppercase tracking-widest mb-4">Key Features</h4>
                   <ul className="space-y-2">
                     {selectedProject.features.map((feature, i) => (
-                      <li key={i} className="flex items-center gap-3 text-sm text-gray-300">
-                        <div className="w-1.5 h-1.5 bg-[#d4af37] rounded-full" />
+                      <li key={i} className="flex items-center gap-3 text-sm text-[#45413A]">
+                        <div className="w-1.5 h-1.5 bg-[#24407C] rounded-full" />
                         {feature}
                       </li>
                     ))}
@@ -373,18 +373,18 @@ export default function Projects() {
               </div>
 
               {/* Action Buttons */}
-<div className="flex flex-wrap gap-4 pt-8 border-t border-white/10">
+<div className="flex flex-wrap gap-4 pt-8 border-t border-[#E3DCCE]">
   
   {/* Conditional Deploy Button */}
   {selectedProject.showDeploy && selectedProject.link && selectedProject.link !== '#' && (
-    <a href={selectedProject.link} target="_blank" rel="noopener noreferrer" className="flex-1 md:flex-none flex items-center justify-center gap-2 bg-[#d4af37] text-black hover:bg-white text-xs font-black uppercase tracking-widest px-8 py-4 rounded-xl transition-all">
+    <a href={selectedProject.link} target="_blank" rel="noopener noreferrer" className="flex-1 md:flex-none flex items-center justify-center gap-2 bg-[#24407C] text-[#FAF7F2] hover:bg-[#1C1A17] text-xs font-semibold uppercase tracking-widest px-8 py-4 rounded-xl transition-all">
       <ExternalLink size={16} /> {selectedProject.deployLabel || 'Deploy Module'}
     </a>
   )}
 
   {/* Conditional View Source Button */}
   {selectedProject.showSource && selectedProject.github && (
-    <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" className="flex-1 md:flex-none flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-black uppercase tracking-widest px-8 py-4 rounded-xl transition-all">
+    <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" className="flex-1 md:flex-none flex items-center justify-center gap-2 bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E3DCCE] text-[#1C1A17] text-xs font-semibold uppercase tracking-widest px-8 py-4 rounded-xl transition-all">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
         <path d="M9 18c-4.51 2-5-2-7-2"></path>

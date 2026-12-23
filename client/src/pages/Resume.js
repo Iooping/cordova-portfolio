@@ -187,12 +187,10 @@ export default function Resume() {
   };
 
   const field =
-    'w-full rounded-xl border border-white/15 bg-[#050505]/60 px-4 py-3 text-sm text-gray-100 placeholder:text-gray-500 focus:border-[#d4af37]/60 focus:outline-none';
+    'w-full rounded-xl border border-[#E3DCCE] bg-[#FAF7F2]/60 px-4 py-3 text-sm text-[#3E3A33] placeholder:text-[#6B6459] focus:border-[#24407C]/60 focus:outline-none';
 
   return (
     <div className="relative overflow-hidden py-4 md:py-6">
-      <div className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-[#d4af37]/15 blur-[110px]" />
-      <div className="pointer-events-none absolute bottom-0 -left-24 h-[380px] w-[380px] rounded-full bg-blue-500/15 blur-[120px]" />
 
       <div className="relative z-10 mx-auto max-w-4xl px-1 md:px-2">
         <motion.div
@@ -203,19 +201,19 @@ export default function Resume() {
         >
           <div>
             <div className="mb-3 flex items-center gap-3">
-              <Sparkles size={16} className="text-[#d4af37]" />
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#d4af37]">
+              <Sparkles size={16} className="text-[#24407C]" />
+              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#24407C]">
                 Resume // 履歷
               </span>
             </div>
-            <h1 className="text-4xl font-black tracking-tighter md:text-5xl">
+            <h1 className="text-4xl font-semibold tracking-tighter md:text-5xl">
               The{' '}
-              <span className="gold-glow bg-gradient-to-r from-[#d4af37] via-[#f3cf7a] to-[#d4af37] bg-clip-text text-transparent">
+              <span className=" bg-gradient-to-r from-[#24407C] via-[#35579E] to-[#24407C] bg-clip-text text-transparent">
                 updated
               </span>{' '}
               resume
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-gray-400">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#6B6459]">
               Current as of December 2026 — Taiwan chapter included. Print it or save it as a
               PDF straight from your browser.
             </p>
@@ -223,7 +221,7 @@ export default function Resume() {
           <div className="flex flex-wrap gap-3">
             <button
               onClick={() => setShowForm((v) => !v)}
-              className="flex items-center gap-2 rounded-xl bg-[#d4af37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-black shadow-lg shadow-[#d4af37]/20 transition-all hover:bg-white"
+              className="flex items-center gap-2 rounded-xl bg-[#24407C] px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-[#FAF7F2] shadow-lg shadow-[#1C1A17]/10 transition-all hover:bg-[#1C1A17]"
             >
               <Download size={15} /> Download PDF
             </button>
@@ -233,10 +231,10 @@ export default function Resume() {
         {showForm && (
           <form
             onSubmit={submitForm}
-            className="glass mb-6 rounded-[1.5rem] border-white/10 p-6 md:p-8"
+            className="glass mb-6 rounded-[1.5rem] border-[#E3DCCE] p-6 md:p-8"
           >
-            <h2 className="text-lg font-black text-white">A fair trade 🤝</h2>
-            <p className="mt-1 text-sm leading-relaxed text-gray-400">
+            <h2 className="text-lg font-semibold text-[#1C1A17]">A fair trade 🤝</h2>
+            <p className="mt-1 text-sm leading-relaxed text-[#6B6459]">
               Tell me who’s downloading and the PDF is yours. I’ll only use this to know
               who’s interested in my work — no spam, ever.
             </p>
@@ -250,11 +248,11 @@ export default function Resume() {
             </div>
             <button
               type="submit"
-              className="mt-5 flex items-center gap-2 rounded-xl bg-[#d4af37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-black transition-all hover:bg-white"
+              className="mt-5 flex items-center gap-2 rounded-xl bg-[#24407C] px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-[#FAF7F2] transition-all hover:bg-[#1C1A17]"
             >
               <Download size={15} /> Send &amp; download resume
             </button>
-            {status && <p className="mt-3 text-sm text-[#f3cf7a]">{status}</p>}
+            {status && <p className="mt-3 text-sm text-[#35579E]">{status}</p>}
           </form>
         )}
 
@@ -262,32 +260,32 @@ export default function Resume() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.1 }}
-          className="rounded-[1.5rem] bg-[#fdfcf8] p-7 text-[#1a1a1a] shadow-2xl md:p-11"
+          className="rounded-[1.5rem] bg-[#FFFFFF] p-7 text-[#1a1a1a] shadow-2xl md:p-11"
         >
           <header className="text-center">
-            <h2 className="text-3xl font-black tracking-tight md:text-4xl">
+            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
               JOSHUA C. CORDOVA <span className="whitespace-nowrap">柯亞哲</span>
             </h2>
-            <p className="mt-2 text-sm font-bold text-[#9a7b1e] md:text-base">
+            <p className="mt-2 text-sm font-bold text-[#24407C] md:text-base">
               Equipment Engineering · Semiconductor &amp; AIoT · Systems Automation
             </p>
             <p className="mt-2 text-sm text-gray-600">
               Kaohsiung, Taiwan ·{' '}
-              <a className="underline decoration-[#d4af37] underline-offset-2" href="mailto:joshuacondezcordova29@gmail.com">
+              <a className="underline decoration-[#24407C] underline-offset-2" href="mailto:joshuacondezcordova29@gmail.com">
                 joshuacondezcordova29@gmail.com
               </a>
             </p>
             <p className="mt-1 text-sm text-gray-600">
-              <a className="underline decoration-[#d4af37] underline-offset-2" href="https://www.linkedin.com/in/joshua-cordova-445442247" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a className="underline decoration-[#24407C] underline-offset-2" href="https://www.linkedin.com/in/joshua-cordova-445442247" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               {' · '}
-              <a className="underline decoration-[#d4af37] underline-offset-2" href="https://github.com/Iooping" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a className="underline decoration-[#24407C] underline-offset-2" href="https://github.com/Iooping" target="_blank" rel="noopener noreferrer">GitHub</a>
               {' · '}
-              <a className="underline decoration-[#d4af37] underline-offset-2" href="https://cordova-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+              <a className="underline decoration-[#24407C] underline-offset-2" href="https://cordova-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio</a>
             </p>
           </header>
 
           <section className="mt-7">
-            <h3 className="border-b-2 border-[#d4af37] pb-1.5 text-sm font-black uppercase tracking-[0.15em] text-[#9a7b1e]">
+            <h3 className="border-b-2 border-[#24407C] pb-1.5 text-sm font-semibold uppercase tracking-[0.15em] text-[#24407C]">
               Summary
             </h3>
             <p className="mt-3 text-[15px] leading-relaxed">
@@ -303,15 +301,15 @@ export default function Resume() {
 
           {sections.map((section) => (
             <section key={section.title} className="mt-7">
-              <h3 className="border-b-2 border-[#d4af37] pb-1.5 text-sm font-black uppercase tracking-[0.15em] text-[#9a7b1e]">
+              <h3 className="border-b-2 border-[#24407C] pb-1.5 text-sm font-semibold uppercase tracking-[0.15em] text-[#24407C]">
                 {section.title}
               </h3>
               <div className="mt-4 space-y-5">
                 {section.items.map((item) => (
                   <div key={item.role}>
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <h4 className="font-black leading-snug">{item.role}</h4>
-                      <span className="whitespace-nowrap text-sm font-bold text-[#9a7b1e]">
+                      <h4 className="font-semibold leading-snug">{item.role}</h4>
+                      <span className="whitespace-nowrap text-sm font-bold text-[#24407C]">
                         {item.date}
                       </span>
                     </div>
@@ -328,7 +326,7 @@ export default function Resume() {
           ))}
 
           <section className="mt-7">
-            <h3 className="border-b-2 border-[#d4af37] pb-1.5 text-sm font-black uppercase tracking-[0.15em] text-[#9a7b1e]">
+            <h3 className="border-b-2 border-[#24407C] pb-1.5 text-sm font-semibold uppercase tracking-[0.15em] text-[#24407C]">
               Technical Skills
             </h3>
             <div className="mt-3 space-y-2 text-[15px] leading-relaxed">
@@ -341,7 +339,7 @@ export default function Resume() {
           </section>
 
           <section className="mt-7">
-            <h3 className="border-b-2 border-[#d4af37] pb-1.5 text-sm font-black uppercase tracking-[0.15em] text-[#9a7b1e]">
+            <h3 className="border-b-2 border-[#24407C] pb-1.5 text-sm font-semibold uppercase tracking-[0.15em] text-[#24407C]">
               Certifications &amp; Development
             </h3>
             <p className="mt-3 text-[15px] leading-relaxed">
@@ -356,7 +354,7 @@ export default function Resume() {
           </section>
 
           <section className="mt-7">
-            <h3 className="border-b-2 border-[#d4af37] pb-1.5 text-sm font-black uppercase tracking-[0.15em] text-[#9a7b1e]">
+            <h3 className="border-b-2 border-[#24407C] pb-1.5 text-sm font-semibold uppercase tracking-[0.15em] text-[#24407C]">
               Languages
             </h3>
             <p className="mt-3 text-[15px] leading-relaxed">

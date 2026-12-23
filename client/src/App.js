@@ -35,14 +35,14 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen bg-[#06080d] text-white font-sans selection:bg-[#d4af37]/30">
+      <div className="min-h-screen bg-[#FAF7F2] text-[#1C1A17] font-sans selection:bg-[#24407C]/30">
         {/* Navigation Bar */}
         <nav className="fixed inset-x-0 top-3 z-[100] px-3 sm:top-4 sm:px-5">
-          <div className="pill-nav glass relative mx-auto max-w-6xl rounded-full border-white/10 px-4 py-2.5 sm:px-6">
-          <motion.div style={{ scaleX: progress }} className="absolute inset-x-8 bottom-0 h-[3px] rounded-full origin-left bg-gradient-to-r from-[#d4af37] via-[#f3cf7a] to-blue-500" />
+          <div className="pill-nav glass relative mx-auto max-w-6xl rounded-full border-[#E3DCCE] px-4 py-2.5 sm:px-6">
+          <motion.div style={{ scaleX: progress }} className="absolute inset-x-8 bottom-0 h-px origin-left bg-[#24407C]" />
           <div className="flex items-center justify-between gap-3">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2 text-[#d4af37] font-bold tracking-tighter text-xl gold-glow">
+            <Link to="/" className="flex items-center gap-2 text-[#24407C] font-bold tracking-tighter text-xl ">
               <Cpu size={20} />
               <span> Joshua C. Cordova CpE</span>
             </Link>
@@ -55,11 +55,11 @@ function App() {
                   to={link.path}
                   className={({ isActive }) =>
                     isActive
-                      ? 'nav-active-glow rounded-full bg-[#d4af37]/15 px-3.5 py-2 text-[#f3cf7a] ring-1 ring-[#d4af37]/60 transition-all'
-                      : 'rounded-full px-3.5 py-2 text-gray-300 transition-all hover:bg-white/5 hover:text-[#f3cf7a]'
+                      ? 'nav-active-glow rounded-full bg-[#24407C]/10 px-3.5 py-2 text-[#24407C] transition-all'
+                      : 'rounded-full px-3.5 py-2 text-[#45413A] transition-all hover:bg-[#FFFFFF] hover:text-[#35579E]'
                   }
                 >
-                  <span className="mr-1.5 font-mono text-[9px] text-blue-300/80">{link.chapter}</span>{link.name}
+                  <span className="mr-1.5 font-mono text-[9px] text-[#24407C]/80">{link.chapter}</span>{link.name}
                 </NavLink>
               ))}
             </div>
@@ -67,7 +67,7 @@ function App() {
             {/* Mobile Toggle Button */}
             <button
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
-              className="text-white p-2 lg:hidden" 
+              className="text-[#1C1A17] p-2 lg:hidden" 
               onClick={() => setIsOpen(!isOpen)}
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -81,7 +81,7 @@ function App() {
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                className="absolute inset-x-0 top-[calc(100%+0.5rem)] overflow-hidden rounded-3xl border border-white/10 bg-[#050505]/95 backdrop-blur-xl lg:hidden"
+                className="absolute inset-x-0 top-[calc(100%+0.5rem)] overflow-hidden rounded-3xl border border-[#E3DCCE] bg-[#FAF7F2]/95 backdrop-blur-xl lg:hidden"
               >
                 <div className="flex flex-col p-6 gap-6">
                   {navLinks.map((link) => (
@@ -89,9 +89,9 @@ function App() {
                       key={link.path} 
                       to={link.path} 
                       onClick={() => setIsOpen(false)}
-                      className="text-lg font-bold tracking-widest uppercase hover:text-[#d4af37]"
+                      className="text-lg font-bold tracking-widest uppercase hover:text-[#24407C]"
                     >
-                      <span className="mr-2 font-mono text-xs text-blue-300">{link.chapter}</span>{link.name}
+                      <span className="mr-2 font-mono text-xs text-[#24407C]">{link.chapter}</span>{link.name}
                     </Link>
                   ))}
                 </div>
@@ -114,15 +114,15 @@ function App() {
             <Route
               path="*"
               element={
-                <div className="glass mx-auto max-w-2xl rounded-[2rem] border-white/10 p-10 text-center">
-                  <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#d4af37]">404</p>
-                  <h1 className="mt-3 text-3xl font-black text-white">This page drifted off course</h1>
-                  <p className="mt-3 text-sm leading-relaxed text-gray-400">
+                <div className="glass mx-auto max-w-2xl rounded-[2rem] border-[#E3DCCE] p-10 text-center">
+                  <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#24407C]">404</p>
+                  <h1 className="mt-3 text-3xl font-semibold text-[#1C1A17]">This page drifted off course</h1>
+                  <p className="mt-3 text-sm leading-relaxed text-[#6B6459]">
                     The page you’re looking for doesn’t exist — but the journey continues back home.
                   </p>
                   <Link
                     to="/"
-                    className="mt-6 inline-block rounded-xl bg-[#d4af37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-black transition-all hover:bg-white"
+                    className="mt-6 inline-block rounded-xl bg-[#24407C] px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-[#FAF7F2] transition-all hover:bg-[#1C1A17]"
                   >
                     Back to Home
                   </Link>
@@ -133,17 +133,17 @@ function App() {
         </main>
 
         {/* System Status Footer */}
-        <footer className="fixed bottom-0 w-full p-4 px-8 border-t border-white/5 bg-[#050505]/80 backdrop-blur-sm flex justify-between items-center text-[10px] font-mono tracking-widest text-gray-500 uppercase z-[90]">
+        <footer className="fixed bottom-0 w-full p-4 px-8 border-t border-[#E3DCCE] bg-[#FAF7F2]/80 backdrop-blur-sm flex justify-between items-center text-[10px] font-mono tracking-widest text-[#6B6459] uppercase z-[90]">
           <div className="flex items-center gap-4">
             <span className="hidden items-center gap-2 sm:flex">
               <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
               Status: Online
             </span>
             <nav aria-label="Social media" className="flex items-center gap-4">
-              <a href="https://www.linkedin.com/in/joshua-cordova-445442247" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#f3cf7a]">LinkedIn</a>
-              <a href="https://github.com/Iooping" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#f3cf7a]">GitHub</a>
-              <a href="https://www.instagram.com/orins.juice/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#f3cf7a]">Instagram</a>
-              <a href="https://www.facebook.com/joshua.cordova29/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#f3cf7a]">Facebook</a>
+              <a href="https://www.linkedin.com/in/joshua-cordova-445442247" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#35579E]">LinkedIn</a>
+              <a href="https://github.com/Iooping" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#35579E]">GitHub</a>
+              <a href="https://www.instagram.com/orins.juice/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#35579E]">Instagram</a>
+              <a href="https://www.facebook.com/joshua.cordova29/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#35579E]">Facebook</a>
             </nav>
           </div>
           <div className="hidden sm:block">

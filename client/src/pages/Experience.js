@@ -34,7 +34,7 @@ const experiences = [
     entity: 'iReply Back Office Services Inc.',
     date: 'Feb – Apr 2026',
     location: 'Bacolod City, PH',
-    icon: <Terminal size={20} className="text-[#d4af37]" />,
+    icon: <Terminal size={20} className="text-[#24407C]" />,
     description:
       'Led a 10-member intern team through a 300-hour software development mentorship. We architected a Remote Digital Signage & PA Controller — a React CMS, Node.js/Firebase state backend, and Raspberry Pi edge players capable of real-time emergency public-address interrupts.',
     highlights: ['10-person team', '300-hour internship', 'Hardware + full-stack'],
@@ -45,7 +45,7 @@ const experiences = [
     entity: 'STAR Network Foundation (via Doneverse)',
     date: 'Oct 2025 – Apr 2026',
     location: 'Remote',
-    icon: <Network size={20} className="text-blue-400" />,
+    icon: <Network size={20} className="text-[#24407C]" />,
     description:
       'Operational backbone for the Reaching & Rooted team: guardian of the Monday.com system of record, technical builds for funnels and order forms in GoHighLevel and Kajabi, and SOPs that turn complex processes into repeatable, scalable workflows.',
     highlights: ['Workflow architecture', 'CRM automation', 'SOP development'],
@@ -144,11 +144,11 @@ function SectionHeader({ eyebrow, title, text }) {
   return (
     <div className="mb-10 md:mb-12">
       <div className="flex items-center gap-4">
-        <span className="font-mono text-xs font-black uppercase tracking-[0.35em] text-[#d4af37]">{eyebrow}</span>
-        <span className="h-px flex-1 bg-gradient-to-r from-[#d4af37]/50 via-white/15 to-transparent" />
+        <span className="font-mono text-xs font-semibold uppercase tracking-[0.35em] text-[#24407C]">{eyebrow}</span>
+        <span className="h-px flex-1 bg-gradient-to-r from-[#24407C]/50 via-[#E3DCCE] to-transparent" />
       </div>
-      <h2 className="mt-4 text-3xl font-black tracking-tight text-white md:text-4xl">{title}</h2>
-      {text ? <p className="mt-3 max-w-2xl leading-relaxed text-gray-400">{text}</p> : null}
+      <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#1C1A17] md:text-4xl">{title}</h2>
+      {text ? <p className="mt-3 max-w-2xl leading-relaxed text-[#6B6459]">{text}</p> : null}
     </div>
   );
 }
@@ -162,21 +162,21 @@ export default function Experience() {
         {/* Header */}
         <motion.div {...fadeUp} transition={{ duration: 0.55 }} className="mb-14 md:mb-16">
           <div className="mb-3 flex items-center gap-3">
-            <Sparkles size={16} className="text-[#d4af37]" />
-            <span className="animate-pulse-ring rounded-full bg-[#d4af37] px-3 py-1 font-mono text-[10px] font-black uppercase tracking-widest text-black">Chapter 03</span>
-            <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#d4af37]">
+            <Sparkles size={16} className="text-[#24407C]" />
+            <span className=" rounded-full bg-[#24407C] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#FAF7F2]">Chapter 03</span>
+            <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#24407C]">
               Experience // 經歷
             </span>
           </div>
-          <h1 className="text-4xl font-black leading-[0.95] tracking-tighter md:text-6xl">
+          <h1 className="text-4xl font-semibold leading-[0.95] tracking-tighter md:text-6xl">
             From support queues{' '}
-            <span className="gold-glow bg-gradient-to-r from-[#d4af37] via-[#f3cf7a] to-[#d4af37] bg-clip-text text-transparent">
+            <span className=" bg-gradient-to-r from-[#24407C] via-[#35579E] to-[#24407C] bg-clip-text text-transparent">
               to semiconductor equipment
             </span>
           </h1>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-300 md:text-lg">
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#45413A] md:text-lg">
             Five years of operations, analytics, and engineering — starting in Bacolod City,
-            now continuing in <span className="font-bold text-white">Kaohsiung, Taiwan</span>.
+            now continuing in <span className="font-bold text-[#1C1A17]">Kaohsiung, Taiwan</span>.
             Every role taught me something I still use.
           </p>
         </motion.div>
@@ -185,24 +185,23 @@ export default function Experience() {
         <motion.section
           {...fadeUp}
           transition={{ duration: 0.55, delay: 0.08 }}
-          className="relative mb-10 overflow-hidden rounded-[2rem] border border-[#d4af37]/30 bg-gradient-to-br from-[#1a1405] via-[#0d0d0d] to-[#071120] p-8 md:p-12"
+          className="relative mb-10 overflow-hidden rounded-[2rem] border border-[#24407C]/30 bg-gradient-to-br from-[#F3EEE5] via-[#F7F3EC] to-[#EDE6D8] p-8 md:p-12"
         >
-          <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#d4af37]/15 blur-3xl" />
           <div className="relative grid grid-cols-1 gap-7 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <span className="inline-flex items-center gap-2 rounded-full border border-green-400/30 bg-green-400/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-green-300">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-400" />
                 Current chapter · Sep 2026 – Present
               </span>
-              <h2 className="mt-4 flex items-start gap-3 text-2xl font-black leading-tight text-white md:text-3xl">
-                <Factory size={28} className="mt-1 shrink-0 text-[#f3cf7a]" />
+              <h2 className="mt-4 flex items-start gap-3 text-2xl font-semibold leading-tight text-[#1C1A17] md:text-3xl">
+                <Factory size={28} className="mt-1 shrink-0 text-[#35579E]" />
                 INTENSE Scholar — Equipment Engineering in Taiwan
               </h2>
-              <p className="mt-3 max-w-2xl leading-relaxed text-gray-300">
+              <p className="mt-3 max-w-2xl leading-relaxed text-[#45413A]">
                 Post-baccalaureate Equipment Engineering at{' '}
-                <span className="font-semibold text-white">Cheng Shiu University</span>, backed
+                <span className="font-semibold text-[#1C1A17]">Cheng Shiu University</span>, backed
                 by Taiwan’s Ministry of Education and{' '}
-                <span className="font-semibold text-white">ASE</span> through the INTENSE
+                <span className="font-semibold text-[#1C1A17]">ASE</span> through the INTENSE
                 Program. I’m transitioning from software and embedded systems into
                 semiconductor manufacturing — learning how chips are packaged, processed, and
                 tested, while adapting to life and Mandarin studies in Kaohsiung.
@@ -218,7 +217,7 @@ export default function Experience() {
                 ].map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#f3cf7a]"
+                    className="rounded-full border border-[#24407C]/30 bg-[#24407C]/10 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#35579E]"
                   >
                     {tag}
                   </span>
@@ -234,12 +233,12 @@ export default function Experience() {
               ].map(([label, value]) => (
                 <div
                   key={label}
-                  className="rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-3.5"
+                  className="rounded-2xl border border-[#E3DCCE] bg-white/[0.04] px-5 py-3.5"
                 >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#d4af37]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#24407C]">
                     {label}
                   </p>
-                  <p className="mt-0.5 text-sm font-bold text-white">{value}</p>
+                  <p className="mt-0.5 text-sm font-bold text-[#1C1A17]">{value}</p>
                 </div>
               ))}
             </div>
@@ -256,13 +255,13 @@ export default function Experience() {
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="glass rounded-3xl border-white/10 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#d4af37]/35 md:p-6"
+              className="glass rounded-3xl border-[#E3DCCE] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#24407C]/35 md:p-6"
             >
-              <p className="gold-glow text-3xl font-black tracking-tight text-[#f3cf7a] md:text-4xl">
+              <p className=" text-3xl font-semibold tracking-tight text-[#35579E] md:text-4xl">
                 {stat.value}
               </p>
-              <p className="mt-1.5 text-sm font-bold text-white">{stat.label}</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-gray-400">{stat.detail}</p>
+              <p className="mt-1.5 text-sm font-bold text-[#1C1A17]">{stat.label}</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-[#6B6459]">{stat.detail}</p>
             </div>
           ))}
         </motion.section>
@@ -276,48 +275,48 @@ export default function Experience() {
             className="mx-auto max-w-4xl"
           >
             <div className="relative">
-              <div className="absolute bottom-4 left-[27px] top-4 w-[2px] bg-gradient-to-b from-[#d4af37] via-white/15 to-transparent" />
+              <div className="absolute bottom-4 left-[27px] top-4 w-[2px] bg-gradient-to-b from-[#24407C] via-[#E3DCCE] to-transparent" />
               <div className="flex flex-col gap-8">
                 {experiences.map((exp) => (
                   <article key={exp.role} className="group relative flex gap-5 md:gap-7">
-                    <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-white/10 bg-[#0a0a0a] transition-all duration-500 group-hover:border-[#d4af37] group-hover:shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+                    <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-[#E3DCCE] bg-[#FAF7F2] transition-all duration-500 group-hover:border-[#24407C] group-hover:shadow-sm">
                       {exp.icon}
                     </div>
-                    <div className="glass relative flex-1 overflow-hidden rounded-[1.75rem] border-white/10 p-7 transition-all duration-500 group-hover:-translate-y-1 group-hover:border-[#d4af37]/30 md:p-9">
-                      <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/5 blur-3xl transition-colors duration-500 group-hover:bg-[#d4af37]/10" />
+                    <div className="glass relative flex-1 overflow-hidden rounded-[1.75rem] border-[#E3DCCE] p-7 transition-all duration-500 group-hover:-translate-y-1 group-hover:border-[#24407C]/30 md:p-9">
+                      <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#FFFFFF] blur-3xl transition-colors duration-500 group-hover:bg-[#24407C]/10" />
                       <div className="relative">
                         <div className="flex flex-wrap items-start justify-between gap-2">
-                          <h3 className="max-w-md text-lg font-black leading-snug text-white transition-colors group-hover:text-[#f3cf7a] md:text-xl">
+                          <h3 className="max-w-md text-lg font-semibold leading-snug text-[#1C1A17] transition-colors group-hover:text-[#35579E] md:text-xl">
                             {exp.role}
                           </h3>
-                          <span className="whitespace-nowrap rounded-full border border-[#d4af37]/25 bg-[#d4af37]/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-[#f3cf7a]">
+                          <span className="whitespace-nowrap rounded-full border border-[#24407C]/25 bg-[#24407C]/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-[#35579E]">
                             {exp.date}
                           </span>
                         </div>
-                        <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold uppercase tracking-widest text-gray-400">
+                        <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold uppercase tracking-widest text-[#6B6459]">
                           {exp.entity}
-                          <span className="flex items-center gap-1 font-mono text-[10px] normal-case tracking-normal text-gray-500">
-                            <MapPin size={11} className="text-[#d4af37]" /> {exp.location}
+                          <span className="flex items-center gap-1 font-mono text-[10px] normal-case tracking-normal text-[#6B6459]">
+                            <MapPin size={11} className="text-[#24407C]" /> {exp.location}
                           </span>
                         </p>
-                        <p className="mt-3.5 text-sm leading-relaxed text-gray-400">
+                        <p className="mt-3.5 text-sm leading-relaxed text-[#6B6459]">
                           {exp.description}
                         </p>
                         <div className="mt-4 flex flex-wrap gap-2">
                           {exp.highlights.map((highlight) => (
                             <span
                               key={highlight}
-                              className="flex items-center gap-1.5 rounded-lg bg-[#d4af37]/10 px-2.5 py-1 text-[11px] font-semibold text-[#f3cf7a]"
+                              className="flex items-center gap-1.5 rounded-lg bg-[#24407C]/10 px-2.5 py-1 text-[11px] font-semibold text-[#35579E]"
                             >
                               <Award size={11} /> {highlight}
                             </span>
                           ))}
                         </div>
-                        <div className="mt-4 flex flex-wrap gap-2 border-t border-white/5 pt-4">
+                        <div className="mt-4 flex flex-wrap gap-2 border-t border-[#E3DCCE] pt-4">
                           {exp.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="rounded-md border border-white/10 bg-[#050505]/50 px-2.5 py-1 font-mono text-[10px] text-gray-300"
+                              className="rounded-md border border-[#E3DCCE] bg-[#FAF7F2]/50 px-2.5 py-1 font-mono text-[10px] text-[#45413A]"
                             >
                               {tag}
                             </span>
@@ -333,8 +332,7 @@ export default function Experience() {
         </section>
 
         {/* Education & credentials — distinct band */}
-        <section aria-label="Education and credentials" className="relative mb-24 overflow-hidden rounded-[2.5rem] border border-blue-400/25 bg-gradient-to-br from-[#071120] via-[#0a0f1a] to-[#0d0d0d] p-8 md:mb-28 md:p-12">
-          <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />
+        <section aria-label="Education and credentials" className="relative mb-24 overflow-hidden rounded-[2.5rem] border border-[#C9D2E4] bg-gradient-to-br from-[#F3EEE5] via-[#F7F3EC] to-[#F3EEE5] p-8 md:mb-28 md:p-12">
           <div className="relative">
           <SectionHeader eyebrow="03B · Education" title="Education & credentials" text="Degrees and certifications — kept separate from the work history so each story breathes." />
             <motion.section
@@ -342,26 +340,26 @@ export default function Experience() {
               transition={{ duration: 0.55, delay: 0.22 }}
             >
               <h2 className="sr-only">
-                <GraduationCap size={20} className="text-[#d4af37]" /> Education & credentials
+                <GraduationCap size={20} className="text-[#24407C]" /> Education & credentials
               </h2>
               <div className="grid gap-6 md:grid-cols-2 md:gap-8">
                 {education.map((item) => (
-                  <div key={item.title} className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition-all duration-300 hover:border-blue-400/35 md:p-7">
+                  <div key={item.title} className="rounded-3xl border border-[#E3DCCE] bg-white/[0.03] p-6 transition-all duration-300 hover:border-[#C9D2E4] md:p-7">
                     <div className="flex flex-wrap items-start justify-between gap-2">
-                      <h3 className="font-black leading-snug text-white">{item.title}</h3>
-                      <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-widest text-[#d4af37]">
+                      <h3 className="font-semibold leading-snug text-[#1C1A17]">{item.title}</h3>
+                      <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-widest text-[#24407C]">
                         {item.date}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs font-bold uppercase tracking-widest text-gray-400">
+                    <p className="mt-1 text-xs font-bold uppercase tracking-widest text-[#6B6459]">
                       {item.entity}
                     </p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-gray-400">{item.text}</p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#6B6459]">{item.text}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {item.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-md border border-white/10 bg-[#050505]/50 px-2.5 py-1 font-mono text-[10px] text-gray-300"
+                          className="rounded-md border border-[#E3DCCE] bg-[#FAF7F2]/50 px-2.5 py-1 font-mono text-[10px] text-[#45413A]"
                         >
                           {tag}
                         </span>
@@ -378,10 +376,10 @@ export default function Experience() {
             <motion.section
               {...fadeUp}
               transition={{ duration: 0.55, delay: 0.26 }}
-              className="relative overflow-hidden rounded-[2rem] border border-blue-400/20 bg-gradient-to-br from-[#071120] via-[#0a0a0a] to-[#141005] p-8 md:p-10"
+              className="relative overflow-hidden rounded-[2rem] border border-[#C9D2E4] bg-gradient-to-br from-[#F3EEE5] via-[#F7F3EC] to-[#EDE6D8] p-8 md:p-10"
             >
-              <h2 className="mb-2 text-xl font-black text-white">Threads through it all</h2>
-              <p className="mb-6 text-sm leading-relaxed text-gray-400">
+              <h2 className="mb-2 text-xl font-semibold text-[#1C1A17]">Threads through it all</h2>
+              <p className="mb-6 text-sm leading-relaxed text-[#6B6459]">
                 Different industries, same habits — the ones I’m bringing into semiconductor
                 equipment engineering:
               </p>
@@ -389,10 +387,10 @@ export default function Experience() {
                 {threads.map((thread) => (
                   <div
                     key={thread.title}
-                    className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-all duration-300 hover:border-[#d4af37]/35"
+                    className="rounded-2xl border border-[#E3DCCE] bg-white/[0.04] p-5 transition-all duration-300 hover:border-[#24407C]/35"
                   >
-                    <h3 className="text-sm font-black text-[#f3cf7a]">{thread.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-gray-400">{thread.text}</p>
+                    <h3 className="text-sm font-semibold text-[#35579E]">{thread.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-[#6B6459]">{thread.text}</p>
                   </div>
                 ))}
               </div>
@@ -401,23 +399,23 @@ export default function Experience() {
             <motion.section
               {...fadeUp}
               transition={{ duration: 0.55, delay: 0.3 }}
-              className="glass rounded-[2rem] border-white/10 p-8 md:p-10"
+              className="glass rounded-[2rem] border-[#E3DCCE] p-8 md:p-10"
             >
-              <h2 className="mb-3 text-xl font-black text-white">Want the proof?</h2>
-              <p className="text-sm leading-relaxed text-gray-400">
+              <h2 className="mb-3 text-xl font-semibold text-[#1C1A17]">Want the proof?</h2>
+              <p className="text-sm leading-relaxed text-[#6B6459]">
                 The projects page shows what I’ve built; the gallery shows the journey behind
                 it — from Bacolod community events to relocating to Taiwan.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link
                   to="/projects"
-                  className="flex items-center gap-2 rounded-xl bg-[#d4af37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-black transition-all hover:bg-white"
+                  className="flex items-center gap-2 rounded-xl bg-[#24407C] px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-[#FAF7F2] transition-all hover:bg-[#1C1A17]"
                 >
                   See projects <ArrowRight size={15} />
                 </Link>
                 <Link
                   to="/contact"
-                  className="glass flex items-center gap-2 rounded-xl border-white/15 px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-gray-200 transition-all hover:border-[#d4af37]/40 hover:text-[#f3cf7a]"
+                  className="glass flex items-center gap-2 rounded-xl border-[#E3DCCE] px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-[#3E3A33] transition-all hover:border-[#24407C]/40 hover:text-[#35579E]"
                 >
                   Let’s connect <ArrowRight size={15} />
                 </Link>
@@ -431,10 +429,10 @@ export default function Experience() {
             <motion.section
               {...fadeUp}
               transition={{ duration: 0.55, delay: 0.24 }}
-              className="glass rounded-[2rem] border-white/10 p-8 md:p-10"
+              className="glass rounded-[2rem] border-[#E3DCCE] p-8 md:p-10"
             >
               <h2 className="sr-only">
-                <Sparkles size={20} className="text-[#d4af37]" /> Commendations &amp; recognition
+                <Sparkles size={20} className="text-[#24407C]" /> Commendations &amp; recognition
               </h2>
               <div className="grid gap-6 md:grid-cols-2">
                 {[
@@ -464,14 +462,14 @@ export default function Experience() {
                 ].map((item) => (
                   <figure
                     key={item.quote}
-                    className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition-all duration-300 hover:border-[#d4af37]/35 md:p-7"
+                    className="rounded-2xl border border-[#E3DCCE] bg-white/[0.04] p-6 transition-all duration-300 hover:border-[#24407C]/35 md:p-7"
                   >
-                    <blockquote className="text-sm italic leading-relaxed text-gray-200">
+                    <blockquote className="text-sm italic leading-relaxed text-[#3E3A33]">
                       “{item.quote}”
                     </blockquote>
                     <figcaption className="mt-3">
-                      <span className="block text-sm font-black text-[#f3cf7a]">{item.name}</span>
-                      <span className="block text-xs text-gray-400">{item.role}</span>
+                      <span className="block text-sm font-semibold text-[#35579E]">{item.name}</span>
+                      <span className="block text-xs text-[#6B6459]">{item.role}</span>
                     </figcaption>
                   </figure>
                 ))}
@@ -481,7 +479,7 @@ export default function Experience() {
                   (badge) => (
                     <span
                       key={badge}
-                      className="flex items-center gap-1.5 rounded-lg bg-[#d4af37]/10 px-2.5 py-1 text-[11px] font-semibold text-[#f3cf7a]"
+                      className="flex items-center gap-1.5 rounded-lg bg-[#24407C]/10 px-2.5 py-1 text-[11px] font-semibold text-[#35579E]"
                     >
                       <Award size={11} /> {badge}
                     </span>

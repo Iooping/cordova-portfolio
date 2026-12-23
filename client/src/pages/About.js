@@ -135,21 +135,21 @@ export default function About() {
         {/* Header */}
         <motion.div {...fadeUp} transition={{ duration: 0.55 }} className="mb-8">
           <div className="mb-3 flex items-center gap-3">
-            <Sparkles size={16} className="text-[#d4af37]" />
-            <span className="animate-pulse-ring rounded-full bg-[#d4af37] px-3 py-1 font-mono text-[10px] font-black uppercase tracking-widest text-black">Chapter 02</span>
-            <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#d4af37]">
+            <Sparkles size={16} className="text-[#24407C]" />
+            <span className=" rounded-full bg-[#24407C] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#FAF7F2]">Chapter 02</span>
+            <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#24407C]">
               About Me // 關於我
             </span>
           </div>
-          <h1 className="text-4xl font-black leading-[0.95] tracking-tighter md:text-6xl">
+          <h1 className="text-4xl font-semibold leading-[0.95] tracking-tighter md:text-6xl">
             Kumusta, I’m Joshua{' '}
-            <span className="gold-glow bg-gradient-to-r from-[#d4af37] via-[#f3cf7a] to-[#d4af37] bg-clip-text text-transparent">
+            <span className=" bg-gradient-to-r from-[#24407C] via-[#35579E] to-[#24407C] bg-clip-text text-transparent">
               柯亞哲
             </span>
           </h1>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-300 md:text-lg">
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#45413A] md:text-lg">
             A Computer Engineer from Bacolod City, now based in{' '}
-            <span className="font-bold text-white">Kaohsiung, Taiwan</span>, learning how
+            <span className="font-bold text-[#1C1A17]">Kaohsiung, Taiwan</span>, learning how
             semiconductors are made — and how the equipment behind them works. My path runs
             from enterprise operations and AIoT prototypes to the fab floor.
           </p>
@@ -157,13 +157,13 @@ export default function About() {
             {chips.map((chip) => (
               <span
                 key={chip}
-                className="rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-[#f3cf7a]"
+                className="rounded-full border border-[#24407C]/30 bg-[#24407C]/10 px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-[#35579E]"
               >
                 {chip}
               </span>
             ))}
-            <span className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-gray-300">
-              <MapPin size={12} className="text-[#d4af37]" /> Kaohsiung, Taiwan
+            <span className="flex items-center gap-1.5 rounded-full border border-[#E3DCCE] bg-[#FFFFFF] px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-[#45413A]">
+              <MapPin size={12} className="text-[#24407C]" /> Kaohsiung, Taiwan
             </span>
           </div>
         </motion.div>
@@ -173,17 +173,16 @@ export default function About() {
           <motion.section
             {...fadeUp}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="glass relative overflow-hidden rounded-[2rem] border-white/10 p-7 md:p-9 lg:col-span-7"
+            className="glass relative overflow-hidden rounded-[2rem] border-[#E3DCCE] p-7 md:p-9 lg:col-span-7"
           >
-            <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#d4af37]/10 blur-3xl" />
-            <h2 className="relative mb-4 text-2xl font-black tracking-tight text-white">
+            <h2 className="relative mb-4 text-2xl font-semibold tracking-tight text-[#1C1A17]">
               From operations floors to the fab floor
             </h2>
-            <div className="relative space-y-4 leading-relaxed text-gray-300">
+            <div className="relative space-y-4 leading-relaxed text-[#45413A]">
               <p>
                 My journey is a bit unconventional. I worked while studying — scaling from
                 technical support to real-time analytics for operations supporting{' '}
-                <span className="font-semibold text-white">2,000+ employees</span> across the
+                <span className="font-semibold text-[#1C1A17]">2,000+ employees</span> across the
                 Philippines and El Salvador, including risk and threat management for
                 VISA/STAR chargebacks. So I don’t just know how to build technology; I
                 understand how enterprise systems behave at scale, and how real people use
@@ -191,9 +190,9 @@ export default function About() {
               </p>
               <p>
                 That systems mindset now points at semiconductors. At{' '}
-                <span className="font-semibold text-white">Cheng Shiu University</span> through
-                the <span className="font-semibold text-white">INTENSE Program</span> with{' '}
-                <span className="font-semibold text-white">ASE</span>, I’m studying equipment
+                <span className="font-semibold text-[#1C1A17]">Cheng Shiu University</span> through
+                the <span className="font-semibold text-[#1C1A17]">INTENSE Program</span> with{' '}
+                <span className="font-semibold text-[#1C1A17]">ASE</span>, I’m studying equipment
                 engineering — photolithography, thin films, etching, packaging, and
                 interconnects — while bringing my background in automation, data, and AIoT
                 hardware with me.
@@ -207,13 +206,13 @@ export default function About() {
             <div className="relative mt-7 flex flex-wrap gap-3">
               <Link
                 to="/projects"
-                className="flex items-center gap-2 rounded-xl bg-[#d4af37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-black shadow-lg shadow-[#d4af37]/20 transition-all hover:bg-white"
+                className="flex items-center gap-2 rounded-xl bg-[#24407C] px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-[#FAF7F2] shadow-lg shadow-[#1C1A17]/10 transition-all hover:bg-[#1C1A17]"
               >
                 See my projects <ArrowRight size={15} />
               </Link>
               <Link
                 to="/gallery"
-                className="glass flex items-center gap-2 rounded-xl border-white/15 px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-gray-200 transition-all hover:border-[#d4af37]/40 hover:text-[#f3cf7a]"
+                className="glass flex items-center gap-2 rounded-xl border-[#E3DCCE] px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-[#3E3A33] transition-all hover:border-[#24407C]/40 hover:text-[#35579E]"
               >
                 Journey gallery <ArrowRight size={15} />
               </Link>
@@ -223,19 +222,18 @@ export default function About() {
           <motion.aside
             {...fadeUp}
             transition={{ duration: 0.55, delay: 0.16 }}
-            className="relative overflow-hidden rounded-[2rem] border border-[#d4af37]/25 bg-gradient-to-br from-[#1a1405] via-[#0d0d0d] to-[#071120] p-7 md:p-8 lg:col-span-5"
+            className="relative overflow-hidden rounded-[2rem] border border-[#24407C]/25 bg-gradient-to-br from-[#F3EEE5] via-[#F7F3EC] to-[#EDE6D8] p-7 md:p-8 lg:col-span-5"
           >
-            <div className="pointer-events-none absolute -bottom-20 -right-10 h-64 w-64 rounded-full bg-blue-500/15 blur-3xl" />
             <div className="relative flex items-start gap-5">
-              <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-3xl border border-[#d4af37]/40 bg-[#d4af37]/10 shadow-[0_0_35px_rgba(212,175,55,0.25)]">
-                <span className="text-2xl font-black tracking-tighter text-[#f3cf7a]">JC</span>
-                <span className="text-[10px] font-bold tracking-[0.3em] text-gray-400">柯亞哲</span>
+              <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-3xl border border-[#24407C]/40 bg-[#24407C]/10 shadow-sm">
+                <span className="text-2xl font-semibold tracking-tighter text-[#35579E]">JC</span>
+                <span className="text-[10px] font-bold tracking-[0.3em] text-[#6B6459]">柯亞哲</span>
               </div>
               <div>
-                <h2 className="text-xl font-black leading-tight text-white">
+                <h2 className="text-xl font-semibold leading-tight text-[#1C1A17]">
                   Joshua C. Cordova
                 </h2>
-                <p className="mt-1 text-sm leading-relaxed text-gray-400">
+                <p className="mt-1 text-sm leading-relaxed text-[#6B6459]">
                   Equipment Engineering student & Computer Engineer
                 </p>
                 <span className="mt-3 inline-flex items-center gap-2 rounded-full border border-green-400/30 bg-green-400/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-green-300">
@@ -255,12 +253,12 @@ export default function About() {
               ].map(([label, value]) => (
                 <div
                   key={label}
-                  className="flex gap-4 border-b border-white/5 pb-3 last:border-0 last:pb-0"
+                  className="flex gap-4 border-b border-[#E3DCCE] pb-3 last:border-0 last:pb-0"
                 >
-                  <dt className="w-24 shrink-0 font-mono text-[11px] uppercase tracking-widest text-[#d4af37]">
+                  <dt className="w-24 shrink-0 font-mono text-[11px] uppercase tracking-widest text-[#24407C]">
                     {label}
                   </dt>
-                  <dd className="leading-relaxed text-gray-200">{value}</dd>
+                  <dd className="leading-relaxed text-[#3E3A33]">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -277,13 +275,13 @@ export default function About() {
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="glass rounded-3xl border-white/10 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#d4af37]/35 md:p-6"
+              className="glass rounded-3xl border-[#E3DCCE] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#24407C]/35 md:p-6"
             >
-              <p className="gold-glow text-3xl font-black tracking-tight text-[#f3cf7a] md:text-4xl">
+              <p className=" text-3xl font-semibold tracking-tight text-[#35579E] md:text-4xl">
                 {stat.value}
               </p>
-              <p className="mt-1.5 text-sm font-bold text-white">{stat.label}</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-gray-400">{stat.detail}</p>
+              <p className="mt-1.5 text-sm font-bold text-[#1C1A17]">{stat.label}</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-[#6B6459]">{stat.detail}</p>
             </div>
           ))}
         </motion.section>
@@ -293,20 +291,20 @@ export default function About() {
           <motion.section
             {...fadeUp}
             transition={{ duration: 0.55, delay: 0.24 }}
-            className="glass rounded-[2rem] border-white/10 p-7 md:p-9 lg:col-span-7"
+            className="glass rounded-[2rem] border-[#E3DCCE] p-7 md:p-9 lg:col-span-7"
           >
-            <h2 className="mb-7 flex items-center gap-3 text-xl font-black text-white">
-              <GraduationCap size={20} className="text-[#d4af37]" /> The journey so far
+            <h2 className="mb-7 flex items-center gap-3 text-xl font-semibold text-[#1C1A17]">
+              <GraduationCap size={20} className="text-[#24407C]" /> The journey so far
             </h2>
-            <ol className="relative space-y-7 border-l border-[#d4af37]/25 pl-7">
+            <ol className="relative space-y-7 border-l border-[#24407C]/25 pl-7">
               {journey.map((step) => (
                 <li key={step.title} className="relative">
-                  <span className="absolute -left-[35px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-[#050505] bg-[#d4af37] shadow-[0_0_14px_rgba(212,175,55,0.7)]" />
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#d4af37]">
+                  <span className="absolute -left-[35px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-[#E3DCCE] bg-[#24407C] shadow-sm" />
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#24407C]">
                     {step.period}
                   </p>
-                  <h3 className="mt-1 font-black text-white">{step.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-gray-400">{step.text}</p>
+                  <h3 className="mt-1 font-semibold text-[#1C1A17]">{step.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#6B6459]">{step.text}</p>
                 </li>
               ))}
             </ol>
@@ -316,40 +314,40 @@ export default function About() {
             <motion.section
               {...fadeUp}
               transition={{ duration: 0.55, delay: 0.28 }}
-              className="rounded-[2rem] border border-blue-400/20 bg-gradient-to-br from-[#071120] via-[#0a0a0a] to-[#141005] p-7 md:p-8"
+              className="rounded-[2rem] border border-[#C9D2E4] bg-gradient-to-br from-[#F3EEE5] via-[#F7F3EC] to-[#EDE6D8] p-7 md:p-8"
             >
-              <h2 className="mb-5 flex items-center gap-3 text-xl font-black text-white">
-                <BookOpen size={20} className="text-[#f3cf7a]" /> Right now, I’m learning
+              <h2 className="mb-5 flex items-center gap-3 text-xl font-semibold text-[#1C1A17]">
+                <BookOpen size={20} className="text-[#35579E]" /> Right now, I’m learning
               </h2>
               <ul className="space-y-3.5">
                 {nowLearning.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-gray-300">
-                    <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#d4af37]" />
+                  <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-[#45413A]">
+                    <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#24407C]" />
                     {item}
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-gray-300">
-                <Languages size={16} className="shrink-0 text-[#d4af37]" />
+              <p className="mt-6 flex items-center gap-2 rounded-2xl border border-[#E3DCCE] bg-[#FFFFFF] px-4 py-3 text-sm text-[#45413A]">
+                <Languages size={16} className="shrink-0 text-[#24407C]" />
                 你好，我是柯亞哲。很高興認識你！
-                <span className="text-xs text-gray-500">(still practicing!)</span>
+                <span className="text-xs text-[#6B6459]">(still practicing!)</span>
               </p>
             </motion.section>
 
             <motion.section
               {...fadeUp}
               transition={{ duration: 0.55, delay: 0.32 }}
-              className="glass flex-1 rounded-[2rem] border-white/10 p-7 md:p-8"
+              className="glass flex-1 rounded-[2rem] border-[#E3DCCE] p-7 md:p-8"
             >
-              <h2 className="mb-3 text-xl font-black text-white">Where this is going</h2>
-              <p className="text-sm leading-relaxed text-gray-400">
+              <h2 className="mb-3 text-xl font-semibold text-[#1C1A17]">Where this is going</h2>
+              <p className="text-sm leading-relaxed text-[#6B6459]">
                 I want to work where hardware, process, and software meet — semiconductor
                 equipment and packaging, with automation and data as force multipliers. If
                 you’re building in that space in Taiwan, I’d love to connect.
               </p>
               <Link
                 to="/contact"
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#d4af37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-black transition-all hover:bg-white"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#24407C] px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-[#FAF7F2] transition-all hover:bg-[#1C1A17]"
               >
                 Let’s connect <ArrowRight size={15} />
               </Link>
@@ -363,21 +361,21 @@ export default function About() {
           transition={{ duration: 0.55, delay: 0.36 }}
           className="mb-6"
         >
-          <h2 className="mb-5 font-mono text-sm uppercase tracking-[0.25em] text-gray-400">
+          <h2 className="mb-5 font-mono text-sm uppercase tracking-[0.25em] text-[#6B6459]">
             Core competencies
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {competencies.map((skill) => (
               <div
                 key={skill.name}
-                className="glass group flex gap-4 rounded-3xl border-white/10 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#d4af37]/35"
+                className="glass group flex gap-4 rounded-3xl border-[#E3DCCE] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#24407C]/35"
               >
-                <div className="h-fit shrink-0 rounded-2xl bg-[#050505]/80 p-3 text-gray-400 transition-all group-hover:text-[#d4af37] group-hover:shadow-[0_0_18px_rgba(212,175,55,0.25)]">
+                <div className="h-fit shrink-0 rounded-2xl bg-[#FAF7F2]/80 p-3 text-[#6B6459] transition-all group-hover:text-[#24407C] group-hover:shadow-sm">
                   {skill.icon}
                 </div>
                 <div>
-                  <h3 className="text-sm font-black tracking-wide text-white">{skill.name}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-gray-400">{skill.desc}</p>
+                  <h3 className="text-sm font-semibold tracking-wide text-[#1C1A17]">{skill.name}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#6B6459]">{skill.desc}</p>
                 </div>
               </div>
             ))}
@@ -388,13 +386,12 @@ export default function About() {
         <motion.section
           {...fadeUp}
           transition={{ duration: 0.55, delay: 0.4 }}
-          className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-r from-[#141005] via-[#0d0d0d] to-[#071120] p-7 md:p-9"
+          className="relative overflow-hidden rounded-[2rem] border border-[#E3DCCE] bg-gradient-to-r from-[#F3EEE5] via-[#F7F3EC] to-[#EDE6D8] p-7 md:p-9"
         >
-          <div className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-[#d4af37]/10 blur-3xl" />
-          <h2 className="relative mb-2 flex items-center gap-3 text-xl font-black text-white">
-            <Heart size={20} className="text-[#f3cf7a]" /> Beyond the engineering
+          <h2 className="relative mb-2 flex items-center gap-3 text-xl font-semibold text-[#1C1A17]">
+            <Heart size={20} className="text-[#35579E]" /> Beyond the engineering
           </h2>
-          <p className="relative mb-6 max-w-2xl text-sm leading-relaxed text-gray-400">
+          <p className="relative mb-6 max-w-2xl text-sm leading-relaxed text-[#6B6459]">
             The work matters, but so does the life around it. A few things that keep me
             curious, grounded, and happily fed:
           </p>
@@ -402,13 +399,13 @@ export default function About() {
             {humanSide.map((item) => (
               <div
                 key={item.title}
-                className="rounded-3xl border border-white/10 bg-white/[0.04] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#d4af37]/35"
+                className="rounded-3xl border border-[#E3DCCE] bg-white/[0.04] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#24407C]/35"
               >
-                <div className="mb-3 w-fit rounded-xl bg-[#d4af37]/10 p-2.5 text-[#f3cf7a]">
+                <div className="mb-3 w-fit rounded-xl bg-[#24407C]/10 p-2.5 text-[#35579E]">
                   {item.icon}
                 </div>
-                <h3 className="text-sm font-black text-white">{item.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-gray-400">{item.text}</p>
+                <h3 className="text-sm font-semibold text-[#1C1A17]">{item.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#6B6459]">{item.text}</p>
               </div>
             ))}
           </div>
