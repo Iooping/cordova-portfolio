@@ -13,15 +13,15 @@ export default function Projects() {
       category: "Personal Software / Mobile",
       icon: <Languages className="text-sky-400" size={28} />,
       status: "Shipped · Android",
-      description: "An offline English ⇄ Taiwan Mandarin translator for Android — sign up once with Google or email, then type or speak and hear it back, no signal required.",
+      description: "An offline English ⇄ Taiwan Mandarin translator for Android — sign up once with Google or email, then type or speak at length and hear it back, no signal required.",
       extendedDetails: [
         "TingDong 聽懂 — 'understand by listening' — is the translator I built for my own life in Kaohsiung. It translates between English and Taiwan Mandarin in Traditional characters, entirely on-device, so it works in airplane mode, on the MRT, or anywhere the signal doesn't reach.",
-        "You can type or speak: Mandarin speech is recognized offline and converted to Traditional characters, translations can be read aloud, and the input and result sit side by side so a conversation never has to wait on a loading spinner.",
-        "Accounts use Firebase Authentication (Google or email/password): sign up once while online, stay signed in offline. It's built with Kotlin and Jetpack Compose, using on-device ML Kit translation and Vosk speech recognition. The source is public on GitHub and the Android APK (v0.7) is available from the releases page — there's more ahead."
+        "You can type or speak: Mandarin speech is recognized offline and converted to Traditional characters, and patient listening waits for an obvious stop instead of cutting you off mid-sentence, so longer speech works in both languages. Translations can be read aloud, and the input and result sit side by side so a conversation never has to wait on a loading spinner.",
+        "Accounts use Firebase Authentication (Google or email/password): sign up once while online, stay signed in offline. It's built with Kotlin and Jetpack Compose, using on-device ML Kit translation and Vosk speech recognition. The source is public on GitHub and the Android APK (v0.7.3) is available from the releases page — there's more ahead."
       ],
-      features: ["Offline Translation", "Google Sign-In", "Mandarin Voice Input", "Text-to-Speech", "Traditional Characters"],
+      features: ["Offline Translation", "Google Sign-In", "Patient Listening", "Mandarin Voice Input", "Text-to-Speech", "Traditional Characters"],
       tech: ["Kotlin", "Jetpack Compose", "ML Kit", "Vosk", "Firebase", "Offline-first"],
-      link: "https://github.com/Iooping/TingDong/releases/tag/v0.7",
+      link: "https://github.com/Iooping/TingDong/releases/tag/v0.7.3",
       github: "https://github.com/Iooping/TingDong",
       deployLabel: "Download APK",
       showDeploy: true,
