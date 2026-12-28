@@ -128,7 +128,7 @@ function App() {
               Status: Online
             </span>
             <nav aria-label="Social media" className="flex items-center gap-4">
-              <a href="https://www.linkedin.com/in/joshua-cordova-445442247" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#f3cf7a]">LinkedIn</a>
+              <a href="https://www.linkedin.com/in/joshua-cordova-tw" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#f3cf7a]">LinkedIn</a>
               <a href="https://github.com/Iooping" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#f3cf7a]">GitHub</a>
               <a href="https://www.instagram.com/orins.juice/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#f3cf7a]">Instagram</a>
               <a href="https://www.facebook.com/joshua.cordova29/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#f3cf7a]">Facebook</a>

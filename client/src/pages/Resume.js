@@ -278,7 +278,7 @@ export default function Resume() {
               </a>
             </p>
             <p className="mt-1 text-sm text-gray-600">
-              <a className="underline decoration-[#d4af37] underline-offset-2" href="https://www.linkedin.com/in/joshua-cordova-445442247" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a className="underline decoration-[#d4af37] underline-offset-2" href="https://www.linkedin.com/in/joshua-cordova-tw" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               {' · '}
               <a className="underline decoration-[#d4af37] underline-offset-2" href="https://github.com/Iooping" target="_blank" rel="noopener noreferrer">GitHub</a>
               {' · '}
