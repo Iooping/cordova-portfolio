@@ -8,6 +8,23 @@ export default function Projects() {
 
   const projects = [
     {
+      id: "SYS-11",
+      title: "XueDong 學懂",
+      category: "Personal Software / Mobile",
+      icon: <GraduationCap className="text-sky-400" size={28} />,
+      status: "Android · Public build coming soon",
+      description: "An offline-first Taiwan Mandarin learning app — a 17-lesson beginner curriculum with Zhuyin + Pinyin, spaced-repetition review, and a full offline dictionary, no signal required.",
+      extendedDetails: [
+        "XueDong 學懂 — 'learn it, understand it' — is the study app I built for learning Taiwan Mandarin (國語, Traditional characters) alongside my degree in Taiwan. It completes the set with TingDong 聽懂 (understand by listening) and KanDong 看懂 (understand by seeing).",
+        "The Path curriculum runs 17 beginner lessons — 294 words and 53 grammar points — with spaced-repetition daily review, mastery tracking, and six quiz types: meaning, listening, reading, tones, grammar fill-in, and sentence application. A 米字格 writing canvas lets you trace characters over a ghost guide and grade yourself into the review queue, and scenario phrases and dialogues cover greetings, convenience stores, ordering food, school, and the MRT.",
+        "Everything runs on-device: the full CC-CEDICT dictionary (~126k entries) is bundled in the app with device text-to-speech, so it works in airplane mode with no internet permission at all. Built with Kotlin and Jetpack Compose in a minimalist geometric design. Public build coming soon — there's more ahead."
+      ],
+      features: ["17-Lesson Curriculum", "Spaced Repetition", "Six Quiz Types", "米字格 Writing Canvas", "Offline Dictionary", "Scenario Phrases"],
+      tech: ["Kotlin", "Jetpack Compose", "Offline-first", "Spaced Repetition"],
+      showDeploy: false,
+      showSource: false
+    },
+    {
       id: "SYS-10",
       title: "KanDong 看懂",
       category: "Personal Software / Mobile",
@@ -211,7 +228,7 @@ export default function Projects() {
 
         <StatRow
           stats={[
-            { value: '9', label: 'Projects', detail: 'Software, mobile, hardware, AI' },
+            { value: '10', label: 'Projects', detail: 'Software, mobile, hardware, AI' },
             { value: '10', label: 'Interns led', detail: 'Signage & PA controller team' },
             { value: '5', label: 'Domains', detail: 'Desktop · Mobile · AIoT · GenAI · Full-stack' },
             { value: '2025–26', label: 'Built across', detail: 'Bacolod → Kaohsiung chapter' },
