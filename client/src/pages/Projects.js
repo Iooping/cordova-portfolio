@@ -1,12 +1,32 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, Shield, Zap, ExternalLink, Code2, X, MonitorCloud, ArrowUpRight, FolderOpen, GraduationCap, Languages } from 'lucide-react';
+import { Bot, Shield, Zap, ExternalLink, Code2, X, MonitorCloud, ArrowUpRight, FolderOpen, GraduationCap, Languages, CircleDot } from 'lucide-react';
 import { AmbientBackground, PageHeader, StatRow } from '../components/PageChrome';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   const projects = [
+    {
+      id: "SYS-09",
+      title: "Wafer Defect Visualizer",
+      category: "Semiconductor / Interactive Web",
+      icon: <CircleDot className="text-amber-400" size={28} />,
+      status: "Live · Interactive Demo",
+      description: "An interactive wafer map that turns defect signatures — edge rings, scratches, clusters, donuts — into live die-yield numbers, connecting process patterns to the tools that cause them.",
+      extendedDetails: [
+        "Built while studying Equipment Engineering in Taiwan, this visualizer makes wafer defect signatures tangible: pick a pattern, tune defect density and die size, and watch yield respond in real time.",
+        "Each signature carries its process story — edge rings point to etch or deposition non-uniformity, scratches to handling, clusters to a particle source, donuts to radial drift — the same pattern-reading fabs use to trace yield loss back to a tool.",
+        "It's a single-page canvas app with no dependencies, live on GitHub Pages with public source."
+      ],
+      features: ["6 Defect Signatures", "Live Yield Stats", "Density & Die-Size Controls", "Process Notes"],
+      tech: ["JavaScript", "Canvas", "Semiconductor Yield", "GitHub Pages"],
+      link: "https://iooping.github.io/wafer-defect-visualizer/",
+      github: "https://github.com/Iooping/wafer-defect-visualizer",
+      deployLabel: "Try Live Demo",
+      showDeploy: true,
+      showSource: true
+    },
     {
       id: "SYS-08",
       title: "TingDong 聽懂",
