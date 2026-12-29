@@ -24,3 +24,16 @@
     text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
   }
 }
+/* Accessibility polish: visible keyboard focus */
+:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
