@@ -8,6 +8,26 @@ export default function Projects() {
 
   const projects = [
     {
+      id: "SYS-10",
+      title: "KanDong 看懂",
+      category: "Personal Software / Mobile",
+      icon: <Languages className="text-sky-400" size={28} />,
+      status: "Shipped · Android",
+      description: "An offline camera character scanner for Traditional Chinese — point your phone at a sign, menu, or textbook and the meaning, example, and usage appear below in real time.",
+      extendedDetails: [
+        "KanDong 看懂 — 'understand by seeing' — is the camera scanner I built for reading Chinese around me in Taiwan, inspired by Pleco's live OCR but fully offline and free.",
+        "A freely adjustable scan box frames exactly what you want to read — even a tall column of vertical writing, which it detects and reads top-to-bottom. Calm mode keeps one line at a time and holds the selected word steady, while the panel below shows Pinyin, Zhuyin, the English meaning, an example sentence, and how to use the word.",
+        "Recognition and the 125,674-entry dictionary run entirely on-device (ML Kit Chinese OCR + CC-CEDICT), so it works in airplane mode with no internet permission at all. Built with Kotlin, Jetpack Compose, and CameraX. The source is public on GitHub and the Android APK (v0.3) is available from the releases page — there's more ahead."
+      ],
+      features: ["Live Camera OCR", "Real-Time Meaning", "Example & Usage", "Vertical Writing", "Calm Mode", "Fully Offline"],
+      tech: ["Kotlin", "Jetpack Compose", "ML Kit OCR", "CameraX", "Offline-first"],
+      link: "https://github.com/Iooping/KanDong/releases/tag/v0.3",
+      github: "https://github.com/Iooping/KanDong",
+      deployLabel: "Download APK",
+      showDeploy: true,
+      showSource: true
+    },
+    {
       id: "SYS-09",
       title: "Wafer Defect Visualizer",
       category: "Semiconductor / Interactive Web",
@@ -191,7 +211,7 @@ export default function Projects() {
 
         <StatRow
           stats={[
-            { value: '7', label: 'Projects', detail: 'Software, mobile, hardware, AI' },
+            { value: '9', label: 'Projects', detail: 'Software, mobile, hardware, AI' },
             { value: '10', label: 'Interns led', detail: 'Signage & PA controller team' },
             { value: '5', label: 'Domains', detail: 'Desktop · Mobile · AIoT · GenAI · Full-stack' },
             { value: '2025–26', label: 'Built across', detail: 'Bacolod → Kaohsiung chapter' },
