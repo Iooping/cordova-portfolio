@@ -12,12 +12,12 @@ export default function Projects() {
       title: "XueDong 學懂",
       category: "Personal Software / Mobile",
       icon: <GraduationCap className="text-sky-400" size={28} />,
-      status: "Shipped · Android",
+      status: "Shipped · Android · v0.10",
       description: "An offline-first Taiwan Mandarin learning app — sign up once, then study the 時代華語 Book 1 path (Intro + Lessons 1–16) with Zhuyin + Pinyin, spaced-repetition review, and a full offline dictionary.",
       extendedDetails: [
         "XueDong 學懂 — 'learn it, understand it' — is the study app I built for learning Taiwan Mandarin (國語, Traditional characters) alongside my degree in Taiwan. It completes the set with TingDong 聽懂 (understand by listening) and KanDong 看懂 (understand by seeing).",
         "The Path curriculum follows 時代華語 Modern Chinese Book 1 — Intro + Lessons 1–16, 781 words and 108 grammar points — with spaced-repetition daily review, mastery tracking, and six quiz types: meaning, listening, reading, tones, grammar fill-in, and sentence application. A 米字格 writing canvas lets you trace characters over a ghost guide and grade yourself into the review queue, and scenario phrases and dialogues cover greetings, convenience stores, ordering food, school, and the MRT.",
-        "Sign up once with Google or email, then learning works offline: the full CC-CEDICT dictionary (~126k entries) is bundled in the app with device text-to-speech, and a first-time demo walks new users through the path, quizzes, and writing canvas. Built with Kotlin and Jetpack Compose. The source is public on GitHub and the Android APK (v0.9) is available from the releases page — there's more ahead."
+        "Sign up once with Google or email, then learning works offline: the full CC-CEDICT dictionary (~126k entries) is bundled in the app with device text-to-speech, and a first-time demo walks new users through the path, quizzes, and writing canvas. Built with Kotlin and Jetpack Compose. The source is public on GitHub and the Android APK (v0.10) is available from the releases page — this series-consistency update matches the icon and styling across TingDong, XueDong, and KanDong exactly."
       ],
       features: ["Book 1 Path (Intro + L1–16)", "Spaced Repetition", "Six Quiz Types", "米字格 Writing Canvas", "Offline Dictionary", "First-Time Demo"],
       tech: ["Kotlin", "Jetpack Compose", "Offline-first", "Spaced Repetition"],
@@ -32,12 +32,12 @@ export default function Projects() {
       title: "KanDong 看懂",
       category: "Personal Software / Mobile",
       icon: <Languages className="text-sky-400" size={28} />,
-      status: "Shipped · Android",
+      status: "Shipped · Android · v0.11",
       description: "An offline camera character scanner for Traditional Chinese — point your phone at a sign, menu, or textbook and the meaning, example, and usage appear below in real time.",
       extendedDetails: [
         "KanDong 看懂 — 'understand by seeing' — is the camera scanner I built for reading Chinese around me in Taiwan, inspired by Pleco's live OCR but fully offline and free.",
         "A freely adjustable scan box frames exactly what you want to read — even a tall column of vertical writing, which it detects and reads top-to-bottom. Calm mode keeps one line at a time and holds the selected word steady, while the panel below shows Pinyin, Zhuyin, the English meaning, an example sentence, and how to use the word.",
-        "Sign up once with Google or email, then scanning works offline: recognition and the 125,674-entry dictionary run entirely on-device (ML Kit Chinese OCR + CC-CEDICT), with a first-time demo, selection-based history, and in-app update checks when online. Built with Kotlin, Jetpack Compose, and CameraX. The source is public on GitHub and the Android APK (v0.10) is available from the releases page — there's more ahead."
+        "Sign up once with Google or email, then scanning works offline: recognition and the 125,674-entry dictionary run entirely on-device (ML Kit Chinese OCR + CC-CEDICT), with a first-time demo, selection-based history, and in-app update checks when online. Built with Kotlin, Jetpack Compose, and CameraX. The source is public on GitHub and the Android APK (v0.11) is available from the releases page — this series-consistency update matches the icon and styling across TingDong, XueDong, and KanDong exactly."
       ],
       features: ["Live Camera OCR", "Real-Time Meaning", "Example & Usage", "Vertical Writing", "Calm Mode", "Fully Offline"],
       tech: ["Kotlin", "Jetpack Compose", "ML Kit OCR", "CameraX", "Offline-first"],
@@ -72,12 +72,12 @@ export default function Projects() {
       title: "TingDong 聽懂",
       category: "Personal Software / Mobile",
       icon: <Languages className="text-sky-400" size={28} />,
-      status: "Shipped · Android",
+      status: "Shipped · Android · v0.7.7",
       description: "An offline English ⇄ Taiwan Mandarin translator for Android — sign up once with Google or email, then type or speak at length and hear it back, no signal required.",
       extendedDetails: [
         "TingDong 聽懂 — 'understand by listening' — is the translator I built for my own life in Kaohsiung. It translates between English and Taiwan Mandarin in Traditional characters, entirely on-device, so it works in airplane mode, on the MRT, or anywhere the signal doesn't reach.",
         "You can type or speak: Mandarin speech is recognized offline and converted to Traditional characters, and patient listening waits for an obvious stop instead of cutting you off mid-sentence, so longer speech works in both languages. Translations can be read aloud, and the input and result sit side by side so a conversation never has to wait on a loading spinner.",
-        "Accounts use Firebase Authentication (Google or email/password): sign up once while online, stay signed in offline. Switchable Pinyin, a first-time demo, and in-app update checks are included. It's built with Kotlin and Jetpack Compose, using on-device ML Kit translation and Vosk speech recognition. The source is public on GitHub and the Android APK (v0.7.6) is available from the releases page — there's more ahead."
+        "Accounts use Firebase Authentication (Google or email/password): sign up once while online, stay signed in offline. Switchable Pinyin, a first-time demo, and in-app update checks are included. It's built with Kotlin and Jetpack Compose, using on-device ML Kit translation and Vosk speech recognition. The source is public on GitHub and the Android APK (v0.7.7) is available from the releases page — this series-consistency update matches the icon and styling across TingDong, XueDong, and KanDong exactly."
       ],
       features: ["Offline Translation", "Google Sign-In", "Patient Listening", "Switchable Pinyin", "First-Time Demo", "Traditional Characters"],
       tech: ["Kotlin", "Jetpack Compose", "ML Kit", "Vosk", "Firebase", "Offline-first"],
